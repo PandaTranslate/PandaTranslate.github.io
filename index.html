@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测速宝 / SpeedBaby — Official Support &amp; Apps</title>
+  <meta name="description" content="测速宝 (SpeedBaby) — 千兆宽带测速与 13 合 1 专业网络诊断工具，支持 iPhone、iPad 与 Mac。" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fb;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #0071e3;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070d19;
+        --surface: #111b2e;
+        --surface-alt: #16233b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #38bdf8;
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 17px; box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+    }
+
+    .lang-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    .hero {
+      position: relative; overflow: hidden; border-radius: 28px; padding: 48px 32px;
+      text-align: center; color: #fff;
+      background: linear-gradient(135deg, #06142e 0%, #0d336e 52%, #0c6296 100%);
+      box-shadow: var(--shadow); margin-bottom: 28px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.32), transparent 70%);
+      top: -120px; right: -80px; pointer-events: none;
+    }
+    .pill {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.45); color: #bae6fd; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero p { max-width: 620px; margin: 0 auto 28px; font-size: 16px; color: rgba(226, 232, 240, 0.9); }
+
+    .cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-size: 15px; font-weight: 700;
+      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary { background: #fff; color: #0b2653; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .section-title { font-size: 20px; font-weight: 700; margin: 34px 0 14px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card, .app-card, .support-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .card-icon { font-size: 24px; margin-bottom: 10px; }
+    .card h3, .app-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card p, .app-card p { font-size: 14px; color: var(--muted); }
+
+    .app-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .app-link {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 999px; background: var(--surface-alt);
+      color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+
+    .support-box { padding: 24px; }
+    .faq-list { display: grid; gap: 14px; margin-top: 8px; }
+    .faq-item strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .faq-item span { font-size: 14px; color: var(--muted); }
+    .contact-bar {
+      margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mail-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+
+    footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: underline; margin: 0 8px; }
+
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="zh"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    span[data-lang="zh"], a[data-lang="zh"] { display: inline-flex; }
+    body.en span[data-lang="zh"], body.en a[data-lang="zh"] { display: none; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⚡</span>
+        <span data-lang="zh">测速宝 · 开发者主页</span>
+        <span data-lang="en">SpeedBaby · Official Site</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button id="btn-zh" class="lang-btn active" type="button" onclick="setLang('zh')">中文</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="pill" data-lang="zh">v4.0 全新发布 · 支持 iPhone / iPad / Mac</div>
+      <div class="pill" data-lang="en">v4.0 NOW AVAILABLE · iPhone / iPad / Mac</div>
+
+      <h1 data-lang="zh">测速宝 — 千兆级精准测速与网络诊断</h1>
+      <h1 data-lang="en">SpeedBaby — Gigabit Speed Test &amp; Network Toolkit</h1>
+
+      <p data-lang="zh">多节点千兆宽带测速、多线程/单线程双模式、自定义 VPS 直连测速，以及 13 合 1 专业网络诊断工具箱，助你一眼看清真实网速与链路健康度。</p>
+      <p data-lang="en">Accurate gigabit speed testing with multi/single-stream modes, global cloud &amp; custom VPS endpoints, and a 13-in-1 network diagnostics toolkit built natively for Apple devices.</p>
+
+      <div class="cta-group">
+        <a class="btn-primary" href="https://apps.apple.com/app/id1332764696" target="_blank" rel="noopener">
+          <span data-lang="zh">前往 App Store 下载</span>
+          <span data-lang="en">Download on the App Store</span>
+        </a>
+        <a class="btn-secondary" href="#support">
+          <span data-lang="zh">技术支持与反馈</span>
+          <span data-lang="en">Support &amp; Contact</span>
+        </a>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-lang="zh">核心功能亮点</h2>
+    <h2 class="section-title" data-lang="en">Core Highlights</h2>
+    <section class="grid">
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3 data-lang="zh">千兆级多节点测速</h3>
+        <h3 data-lang="en">Gigabit Multi-Node Engine</h3>
+        <p data-lang="zh">自动优选低延迟节点，支持多线程测峰值与单线程还原真实体感，实时绘制下行/上行吞吐曲线。</p>
+        <p data-lang="en">Auto-selects low-latency nodes with multi-thread peak &amp; single-stream modes and real-time throughput graphs.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧰</div>
+        <h3 data-lang="zh">13 合 1 网络诊断工具箱</h3>
+        <h3 data-lang="en">13-in-1 Diagnostics Toolkit</h3>
+        <p data-lang="zh">涵盖游戏延迟监控、全屋 Wi-Fi 死角测绘、局域网扫描、HTTP 瀑布图、SSL 证书、TCP 端口与 WOL 唤醒。</p>
+        <p data-lang="en">Includes Game Ping Monitor, Whole-Home Wi-Fi Map, LAN Scanner, HTTP Waterfall, SSL Inspector, Port Scanner &amp; WOL.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3 data-lang="zh">全球云节点 &amp; 自定义 VPS</h3>
+        <h3 data-lang="en">Global Nodes &amp; Custom VPS</h3>
+        <p data-lang="zh">自由切换亚洲、北美、欧洲多地区云节点，Pro 版支持自建 Cloudflare Worker 或任意 HTTPS 服务器直链测速。</p>
+        <p data-lang="en">Switch across Asia, North America, and Europe cloud nodes, or test directly against your own HTTPS / Worker endpoint.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">☁️</div>
+        <h3 data-lang="zh">iCloud 同步与脱敏战报</h3>
+        <h3 data-lang="en">iCloud Sync &amp; Result Posters</h3>
+        <p data-lang="zh">跨设备自动同步历史趋势，一键生成可隐藏公网 IP 的高清测速战报海报与 CSV 记录表。</p>
+        <p data-lang="en">Sync history across iPhone, iPad &amp; Mac, export CSV logs, and share sleek posters with one-tap Hide Public IP.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-lang="zh">更多独立作品</h2>
+    <h2 class="section-title" data-lang="en">More Apps</h2>
+    <section class="apps-grid">
+      <div class="app-card">
+        <div>
+          <h3 data-lang="zh">畅粤 — 离线粤语学习与翻译词典</h3>
+          <h3 data-lang="en">Cantonese — Offline Learning &amp; Translator</h3>
+          <p data-lang="zh">零基础秒懂九声六调，随身离线粤语词典与语音互译工具。</p>
+          <p data-lang="en">Master Cantonese tones offline with instant translation and pronunciation practice.</p>
+        </div>
+        <a class="app-link" href="https://apps.apple.com/app/id6777063645" target="_blank" rel="noopener">
+          <span data-lang="zh">App Store 查看 →</span>
+          <span data-lang="en">View on App Store →</span>
+        </a>
+      </div>
+      <div class="app-card">
+        <div>
+          <h3 data-lang="zh">值当 (Worthy) — 极简资产与物品管理</h3>
+          <h3 data-lang="en">Worthy — Minimal Asset &amp; Item Tracker</h3>
+          <p data-lang="zh">极简记录你的个人物品、购入成本与日均使用价值，清点你的小宝藏。</p>
+          <p data-lang="en">Track your personal items, purchase cost, and cost-per-day value cleanly and privately.</p>
+        </div>
+        <a class="app-link" href="https://apps.apple.com/app/id6759790914" target="_blank" rel="noopener">
+          <span data-lang="zh">App Store 查看 →</span>
+          <span data-lang="en">View on App Store →</span>
+        </a>
+      </div>
+    </section>
+
+    <h2 id="support" class="section-title" data-lang="zh">技术支持与常见问题</h2>
+    <h2 class="section-title" data-lang="en">Support &amp; FAQ</h2>
+    <section class="support-box">
+      <div class="faq-list">
+        <div class="faq-item">
+          <strong data-lang="zh">如何恢复已购买的 Pro 会员？</strong>
+          <strong data-lang="en">How do I restore my Pro purchase?</strong>
+          <span data-lang="zh">打开 App 进入「系统设置 → 恢复 Pro 版本」，使用原购买 Apple ID 即可在 iPhone、iPad 与 Mac 间免费恢复。</span>
+          <span data-lang="en">Open Settings → Restore Pro inside the app with the same Apple ID to restore across iPhone, iPad, and Mac.</span>
+        </div>
+        <div class="faq-item">
+          <strong data-lang="zh">如何管理或取消自动续订订阅？</strong>
+          <strong data-lang="en">How do I manage or cancel a subscription?</strong>
+          <span data-lang="zh">在系统「设置 → Apple ID → 订阅」中，或直接点击 App 内「系统设置 → 管理订阅」即可随时管理或取消。</span>
+          <span data-lang="en">Go to iOS/macOS Settings → Apple ID → Subscriptions, or tap Manage Subscriptions inside the app.</span>
+        </div>
+        <div class="faq-item">
+          <strong data-lang="zh">为什么需要本地网络权限？</strong>
+          <strong data-lang="en">Why does the app request Local Network permission?</strong>
+          <span data-lang="zh">仅用于局域网设备扫描、局域网远程唤醒（WOL）及检测当前路由器网关地址，所有探测均在本地完成。</span>
+          <span data-lang="en">Used strictly for LAN Device Scanner, Wake-on-LAN (WOL), and detecting your local router gateway IP.</span>
+        </div>
+      </div>
+
+      <div class="contact-bar">
+        <div>
+          <strong data-lang="zh">需要人工协助或功能建议？</strong>
+          <strong data-lang="en">Need help or have feature suggestions?</strong>
+          <p style="font-size: 13px; color: var(--muted);" data-lang="zh">欢迎发邮件联系我们，通常会在 24–48 小时内回复。</p>
+          <p style="font-size: 13px; color: var(--muted);" data-lang="en">Email us anytime — we typically respond within 24–48 hours.</p>
+        </div>
+        <a class="mail-btn" href="mailto:speedbaby@foxmail.com">✉️ speedbaby@foxmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 SpeedBaby / 测速宝. All rights reserved.</p>
+      <p style="margin-top: 6px;">
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="mailto:speedbaby@foxmail.com">Support</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+    if (!navigator.language.toLowerCase().startsWith('zh')) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
