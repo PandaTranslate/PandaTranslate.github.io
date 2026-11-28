@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>畅粤 · 隐私政策</title>
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2F7;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0088A3;
+      --accent-2: #D91E63;
+      --border: rgba(15, 23, 42, 0.10);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0A0E1A;
+        --surface: #121829;
+        --surface-alt: #1A2138;
+        --text: #F8FAFC;
+        --muted: #94A3B8;
+        --accent: #00E5FF;
+        --accent-2: #FF2E93;
+        --border: rgba(255, 255, 255, 0.10);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang HK", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #071019;
+    }
+    @media (prefers-color-scheme: light) {
+      .lang-btn.active { color: #FFFFFF; }
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .card p, .card li {
+      margin: 6px 0;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    .card ul {
+      margin: 8px 0 4px;
+      padding-left: 20px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <span class="brand" id="nav-brand">畅粤</span>
+      <div class="lang-group" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-switch="zh-Hans" onclick="setLang('zh-Hans')">简体中文</button>
+        <button class="lang-btn" data-switch="zh-Hant" onclick="setLang('zh-Hant')">繁體中文</button>
+        <button class="lang-btn" data-switch="en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Simplified Chinese -->
+    <div data-lang="zh-Hans">
+      <section class="hero">
+        <h1>隐私政策</h1>
+        <div class="meta">
+          <span>适用产品：畅粤 v1.1（iOS / iPadOS）</span>
+          <span>生效日期：2026-11-28</span>
+          <span>联系邮箱：<a href="mailto:support@cantonese.app">support@cantonese.app</a></span>
+        </div>
+      </section>
+
+      <article class="card">
+        <h2>1. 适用范围与版本信息</h2>
+        <p>本隐私政策适用于由畅粤开发者提供的“畅粤”（iOS 与 iPadOS 版）移动应用程序及其桌面/锁屏小组件（Widget）。请在使用本应用前仔细阅读本政策。</p>
+      </article>
+
+      <article class="card">
+        <h2>2. 零广告、零追踪、零数据收集承诺</h2>
+        <p><strong>畅粤不含任何第三方广告、数据分析、崩溃上报或行为追踪 SDK，不收集、不存储、不出售任何可识别个人身份的数据。</strong></p>
+        <p>应用内也不会请求 iOS 跟踪权限（ATT）或读取广告标识符（IDFA），与 App Store 页面标注的“不收集数据”隐私标签 100% 一致。</p>
+      </article>
+
+      <article class="card">
+        <h2>3. 本地存储与小组件共享</h2>
+        <p>您的词典学习进度、SRS 遗忘曲线记录、连续打卡与勋章记录、收藏夹、翻译与面对面对讲历史、错题统计及语音/外观偏好设置全部仅保存在您的设备本地（通过 Apple SwiftData 与 UserDefaults 存储）。</p>
+        <p>iOS App Group（<code>group.com.whachan.Cantonese</code>）仅用于在您的设备本地向桌面/锁屏小组件同步每日词句与繁简偏好，绝不上传至任何云端或开发者服务器。</p>
+      </article>
+
+      <article class="card">
+        <h2>4. 系统权限逐项透明说明</h2>
+        <ul>
+          <li><strong>麦克风与语音识别权限</strong>：仅在您主动触发离线语音翻译、面对面对讲或发音跟读评测时启用系统 <code>AVAudioEngine</code> 与 <code>SFSpeechRecognizer</code>，优先使用 Apple 设备端离线识别，不向开发者服务器传输任何音频。</li>
+          <li><strong>相册添加权限（仅写入）</strong>：仅在您主动点击“保存到相册”导出学习海报或打卡海报时向系统相册写入图片，绝不读取、访问或扫描您相册中的任何现有照片。</li>
+        </ul>
+        <p>您可随时在 iOS「设置 → 隐私与安全性」中管理或撤回上述授权。</p>
+      </article>
+
+      <article class="card">
+        <h2>5. 极简必要网络请求与内购说明</h2>
+        <p>畅粤核心学习、词典检索、发音评测与翻译功能均可纯离线使用。仅在您主动购买或恢复畅粤 Pro（通过 Apple StoreKit 2），或查看设置页「更多作品」友链（通过 Apple 官方 iTunes 公开接口拉取同开发者应用图标）时，系统才会发起标准网络请求，且不携带任何个人身份信息。</p>
+        <p>所有月度订阅、年度订阅与永久买断均由 Apple App Store 安全处理，开发者无法获取您的银行卡、账单地址或 Apple ID 支付凭据。</p>
+      </article>
+
+      <article class="card">
+        <h2>6. 数据删除权与用户控制</h2>
+        <ul>
+          <li><strong>应用内清除</strong>：您可随时在应用内「设置 → 偏好设置 → 数据管理」一键清除所有翻译历史，或重置 SRS 遗忘曲线与复习进度。</li>
+          <li><strong>彻底删除</strong>：直接从设备卸载畅粤，系统将自动清除全部本地 SwiftData、UserDefaults 及 App Group 存储数据。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>7. 开源归属与联系方式</h2>
+        <p>本应用内置粤语词典基础数据基于 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a>（采用 CC BY-SA 3.0 协议）开源项目整理。</p>
+        <p>若本隐私政策发生更新，我们将在新版本与本页面更新生效日期（当前生效日期：2026-11-28）。如有任何隐私问题或权利请求，请联系：<a href="mailto:support@cantonese.app">support@cantonese.app</a>。</p>
+      </article>
+    </div>
+
+    <!-- Traditional Chinese -->
+    <div data-lang="zh-Hant">
+      <section class="hero">
+        <h1>隱私權政策</h1>
+        <div class="meta">
+          <span>適用產品：暢粵 v1.1（iOS / iPadOS）</span>
+          <span>生效日期：2026-11-28</span>
+          <span>聯絡信箱：<a href="mailto:support@cantonese.app">support@cantonese.app</a></span>
+        </div>
+      </section>
+
+      <article class="card">
+        <h2>1. 適用範圍與版本資訊</h2>
+        <p>本隱私權政策適用於由暢粵開發者提供的「暢粵」（iOS 與 iPadOS 版）流動應用程式及相關桌面／鎖定畫面小工具（Widget）。請在使用本應用前仔細閱讀本政策。</p>
+      </article>
+
+      <article class="card">
+        <h2>2. 零廣告、零追蹤、零數據收集承諾</h2>
+        <p><strong>暢粵不含任何第三方廣告、數據分析、崩潰上報或行為追蹤 SDK，不收集、不儲存、不出售任何可識別個人身份的數據。</strong></p>
+        <p>應用內亦不會請求 iOS 追蹤權限（ATT）或讀取廣告識別碼（IDFA），與 App Store 頁面標註的「不收集數據」隱私標籤 100% 一致。</p>
+      </article>
+
+      <article class="card">
+        <h2>3. 本地存儲與小工具共享</h2>
+        <p>您的詞典學習進度、SRS 遺忘曲線記錄、連續打卡與勳章記錄、收藏夾、翻譯與面對面對講歷史、錯題統計及語音／外觀偏好設置全部僅保存在您的設備本地（透過 Apple SwiftData 與 UserDefaults 存儲）。</p>
+        <p>iOS App Group（<code>group.com.whachan.Cantonese</code>）僅用於在您的設備本地向桌面／鎖定畫面小工具同步每日詞句與繁簡偏好，絕不上傳至任何雲端或開發者伺服器。</p>
+      </article>
+
+      <article class="card">
+        <h2>4. 系統權限逐項透明說明</h2>
+        <ul>
+          <li><strong>麥克風與語音識別權限</strong>：僅在您主動觸發離線語音翻譯、面對面對講或發音跟讀評測時啟用系統 <code>AVAudioEngine</code> 與 <code>SFSpeechRecognizer</code>，優先使用 Apple 設備端離線識別，不向開發者伺服器傳輸任何音訊。</li>
+          <li><strong>相簿加入權限（僅寫入）</strong>：僅在您主動點擊「儲存到相簿」匯出學習海報或打卡海報時向系統相簿寫入圖片，絕不讀取、存取或掃描您相簿中的任何現有照片。</li>
+        </ul>
+        <p>您可隨時於 iOS「設定 → 隱私權與安全性」中管理或撤回上述授權。</p>
+      </article>
+
+      <article class="card">
+        <h2>5. 極簡必要網絡請求與內購說明</h2>
+        <p>暢粵核心學習、詞典檢索、發音評測與翻譯功能均可純離線使用。僅在您主動購買或恢復暢粵 Pro（透過 Apple StoreKit 2），或瀏覽設定頁「更多作品」友鏈（透過 Apple 官方 iTunes 公開介面拉取同開發者應用圖示）時，系統才會發起標準網絡請求，且不攜帶任何個人身份資訊。</p>
+        <p>所有月度訂閱、年度訂閱與永久買斷均由 Apple App Store 安全處理，開發者無法取得您的信用卡、帳單地址或 Apple ID 支付憑據。</p>
+      </article>
+
+      <article class="card">
+        <h2>6. 數據刪除權與用戶控制</h2>
+        <ul>
+          <li><strong>應用內清除</strong>：您可隨時在應用內「設定 → 偏好設置 → 數據管理」一鍵清除所有翻譯歷史，或重置 SRS 遺忘曲線與複習進度。</li>
+          <li><strong>徹底刪除</strong>：直接從設備卸載暢粵，系統將自動清除全部本地 SwiftData、UserDefaults 及 App Group 存儲數據。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>7. 開源歸屬與聯絡方式</h2>
+        <p>本應用內置粵語詞典基礎數據基於 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a>（採用 CC BY-SA 3.0 授權）開源項目整理。</p>
+        <p>若本隱私權政策有所更新，我們將於新版本及本頁面更新生效日期（當前生效日期：2026-11-28）。如有任何隱私疑問或權利請求，請來信至：<a href="mailto:support@cantonese.app">support@cantonese.app</a>。</p>
+      </article>
+    </div>
+
+    <!-- English -->
+    <div data-lang="en">
+      <section class="hero">
+        <h1>Privacy Policy</h1>
+        <div class="meta">
+          <span>Product: CantoFlow v1.1 (iOS / iPadOS)</span>
+          <span>Effective Date: 2026-11-28</span>
+          <span>Contact: <a href="mailto:support@cantonese.app">support@cantonese.app</a></span>
+        </div>
+      </section>
+
+      <article class="card">
+        <h2>1. Scope &amp; Effective Date</h2>
+        <p>This Privacy Policy explains how CantoFlow for iOS and iPadOS and its companion Home/Lock Screen Widget handle information on your device.</p>
+      </article>
+
+      <article class="card">
+        <h2>2. Zero Ads, Zero Tracking &amp; Zero Data Collection</h2>
+        <p><strong>CantoFlow contains zero third-party advertising, analytics, crash-reporting, or behavioral tracking SDKs, and does not collect, store, or sell any personally identifiable data.</strong></p>
+        <p>The app never requests App Tracking Transparency (ATT) permission or accesses advertising identifiers (IDFA), remaining 100% consistent with our App Store "Data Not Collected" privacy label.</p>
+      </article>
+
+      <article class="card">
+        <h2>3. Local Storage &amp; Widget Sharing</h2>
+        <p>Your dictionary progress, SM-2 spaced repetition records, streak check-ins and milestone badges, favorites, translation and face-to-face dialogue history, mistake logs, and speech/appearance preferences remain strictly on your local device (via Apple SwiftData and UserDefaults).</p>
+        <p>The iOS App Group (<code>group.com.whachan.Cantonese</code>) is used exclusively on-device to sync daily phrases and Traditional/Simplified script preferences with your Home/Lock Screen Widget and is never uploaded to any cloud server.</p>
+      </article>
+
+      <article class="card">
+        <h2>4. System Permissions Transparency</h2>
+        <ul>
+          <li><strong>Microphone &amp; Speech Recognition</strong>: System <code>AVAudioEngine</code> and <code>SFSpeechRecognizer</code> are enabled only when you actively initiate offline voice translation, face-to-face dialogue, or pronunciation evaluation, prioritizing Apple on-device offline recognition with zero audio sent to developer servers.</li>
+          <li><strong>Photo Library Add-Only Access</strong>: Used solely to save exported study or streak posters to your Photo Library when you explicitly tap "Save to Photos." CantoFlow never reads, accesses, or scans any existing photos in your library.</li>
+        </ul>
+        <p>You may review or revoke these permissions anytime in iOS Settings &rarr; Privacy &amp; Security.</p>
+      </article>
+
+      <article class="card">
+        <h2>5. Minimal Necessary Network Requests</h2>
+        <p>All core study, dictionary, pronunciation, and translation features operate 100% offline. Standard system requests occur only when you actively purchase or restore CantoFlow Pro (via Apple StoreKit 2) or view the "More Apps" showcase in Settings (fetching companion app icons via Apple's public iTunes Lookup API), without carrying any personal identity data.</p>
+        <p>All purchases are processed securely by Apple App Store; the developer never sees or stores your payment card details or Apple ID billing information.</p>
+      </article>
+
+      <article class="card">
+        <h2>6. Right to Delete Data</h2>
+        <ul>
+          <li><strong>In-App Controls</strong>: Clear all translation history or reset SRS review progress anytime under Settings &rarr; Preferences &rarr; Data Management.</li>
+          <li><strong>Complete Removal</strong>: Uninstalling CantoFlow from your device permanently deletes all local SwiftData, UserDefaults, and App Group data.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>7. Open-Source Attribution &amp; Contact</h2>
+        <p>Dictionary entries incorporate open-source material from <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a> licensed under CC BY-SA 3.0.</p>
+        <p>Updates to this policy update the effective date shown above (2026-11-28). For privacy inquiries, contact <a href="mailto:support@cantonese.app">support@cantonese.app</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span id="footer-copy">© 2026 畅粤 · 暢粵 · CantoFlow</span>
+    <span><a id="terms-link" href="CantoFlow-terms.html">使用条款 / Terms of Use</a></span>
+  </footer>
+
+  <script>
+    const SUPPORTED = ['zh-Hans', 'zh-Hant', 'en'];
+    const TITLES = {
+      'zh-Hans': '畅粤 · 隐私政策',
+      'zh-Hant': '暢粵 · 隱私權政策',
+      'en': 'CantoFlow · Privacy Policy'
+    };
+    const BRANDS = {
+      'zh-Hans': '畅粤',
+      'zh-Hant': '暢粵',
+      'en': 'CantoFlow'
+    };
+    const LINKS = {
+      'zh-Hans': '查看使用条款 →',
+      'zh-Hant': '查看使用條款 →',
+      'en': 'View Terms of Use →'
+    };
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (SUPPORTED.includes(q)) return q;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.includes('hant') || nav.includes('hk') || nav.includes('tw') || nav.includes('mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      return 'en';
+    }
+
+    function setLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+      document.documentElement.lang = lang;
+      document.title = TITLES[lang];
+      document.getElementById('nav-brand').textContent = BRANDS[lang];
+      const termsLink = document.getElementById('terms-link');
+      termsLink.textContent = LINKS[lang];
+      termsLink.href = 'CantoFlow-terms.html?lang=' + encodeURIComponent(lang);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-switch') === lang);
+      });
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    setLang(detectInitialLang());
+  </script>
+</body>
+</html>

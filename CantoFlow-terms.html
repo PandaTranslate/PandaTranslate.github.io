@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>畅粤 · 使用条款</title>
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2F7;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0088A3;
+      --accent-2: #D91E63;
+      --border: rgba(15, 23, 42, 0.10);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0A0E1A;
+        --surface: #121829;
+        --surface-alt: #1A2138;
+        --text: #F8FAFC;
+        --muted: #94A3B8;
+        --accent: #00E5FF;
+        --accent-2: #FF2E93;
+        --border: rgba(255, 255, 255, 0.10);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang HK", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #071019;
+    }
+    @media (prefers-color-scheme: light) {
+      .lang-btn.active { color: #FFFFFF; }
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .card p, .card li {
+      margin: 6px 0;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    .card ul {
+      margin: 8px 0 4px;
+      padding-left: 20px;
+    }
+    .notice {
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <span class="brand" id="nav-brand">畅粤</span>
+      <div class="lang-group" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-switch="zh-Hans" onclick="setLang('zh-Hans')">简体中文</button>
+        <button class="lang-btn" data-switch="zh-Hant" onclick="setLang('zh-Hant')">繁體中文</button>
+        <button class="lang-btn" data-switch="en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Simplified Chinese -->
+    <div data-lang="zh-Hans">
+      <section class="hero">
+        <h1>使用条款</h1>
+        <div class="meta">
+          <span>适用产品：畅粤 v1.1（iOS / iPadOS）</span>
+          <span>生效日期：2026-11-28</span>
+          <span>联系邮箱：<a href="mailto:support@cantonese.app">support@cantonese.app</a></span>
+        </div>
+      </section>
+
+      <article class="card">
+        <h2>1. 服务范围与专业免责声明</h2>
+        <p>畅粤为用户提供纯离线粤语拼音（LSHK 粤拼）、九声六调交互实验室、1,000+ 地道词句学习、SM-2 复习计划、普通话与粤语规则互译、面对面对讲辅助及发音跟读评测功能。</p>
+        <p>应用内的翻译结果、粤拼标注及语音评测分数仅供参考与语言学习使用，不构成专业医疗翻译、临床诊断、法律意见或商务同声传译的准确性保证。</p>
+        <div class="notice">
+          <strong>医疗与护理专题词库特别提示：</strong>应用内“医疗与护理词汇”及“医患沟通”内容<strong>仅用于语言学习与日常沟通辅助参考，不能替代专业医疗翻译、临床诊断或法律建议</strong>。遇到紧急或专业诊疗需求，请务必咨询持证医护人员或专业医学翻译。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. 畅粤 Pro 订阅与永久买断条款（Apple Guideline 3.1.2）</h2>
+        <ul>
+          <li><strong>方案类型</strong>：畅粤 Pro 提供三种方案——「月度自动续期订阅」（按月续期）、「年度自动续期订阅」（含首 3 天免费试用，试用期满后按年续期）以及「一次性永久买断」（非消耗型，无需续费即可长期解锁全部 Pro 权益）。</li>
+          <li><strong>自动续订规则</strong>：确认购买时将向您的 Apple ID 账户扣款。除非您在当前订阅周期结束前至少 24 小时关闭自动续订，否则订阅将自动按同周期价格续期，并在当前周期结束前 24 小时内扣款。</li>
+          <li><strong>免费试用条款</strong>：年度订阅提供首 3 天免费试用；在您正式购买订阅后，任何未使用的免费试用天数将自动作废。</li>
+          <li><strong>管理与取消</strong>：您可随时前往「iOS 设置 → Apple 账户 → 订阅」管理或取消自动续订。</li>
+          <li><strong>退款与恢复购买</strong>：退款由 Apple App Store 依据苹果官方政策统一处理；更换设备或重装应用后，可通过应用内「设置页」或「付费墙」内的「恢复购买」同步权益。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>3. 免费额度与连续打卡奖励规则</h2>
+        <p>免费用户享有基础词库完整学习、每日免费离线翻译（5 次）与发音跟读打分（5 次）额度、每日面对面对讲体验（2 次，按自然日自动重置），以及专业进阶词库前 3 词试学体验；升级畅粤 Pro 可解锁无限次使用与全部专业词库。</p>
+        <p>连续打卡里程碑小奖励（如限定纪念海报皮肤、限时词库体验、当日额外次数等）仅基于您的本地学习行为自动解锁，仅限本人应用内使用，不可转让或折现。</p>
+      </article>
+
+      <article class="card">
+        <h2>4. 知识产权、条款更新与联系方式</h2>
+        <p>畅粤应用程序的源代码、界面设计、交互动效及原创整理学习内容均归开发者所有，受著作权法及国际公约保护；未经书面许可，禁止逆向工程、反编译或商业转售。基础粤语词典内容源自 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a> 开源项目，遵循 <strong>CC BY-SA 3.0</strong> 许可协议。</p>
+        <p>我们可能随版本迭代更新本条款（当前生效日期：2026-11-28），涉及补充许可亦适用 Apple 标准最终用户许可协议（EULA）。联系邮箱：<a href="mailto:support@cantonese.app">support@cantonese.app</a>。</p>
+      </article>
+    </div>
+
+    <!-- Traditional Chinese -->
+    <div data-lang="zh-Hant">
+      <section class="hero">
+        <h1>使用條款</h1>
+        <div class="meta">
+          <span>適用產品：暢粵 v1.1（iOS / iPadOS）</span>
+          <span>生效日期：2026-11-28</span>
+          <span>聯絡信箱：<a href="mailto:support@cantonese.app">support@cantonese.app</a></span>
+        </div>
+      </section>
+
+      <article class="card">
+        <h2>1. 服務範圍與專業免責聲明</h2>
+        <p>暢粵為用戶提供純離線粵語拼音（LSHK 粵拼）、九聲六調互動實驗室、1,000+ 地道詞句學習、SM-2 複習計劃、普通話與粵語規則互譯、面對面對講輔助及發音跟讀評測功能。</p>
+        <p>應用內的翻譯結果、粵拼標註及語音評測分數僅供參考與語言學習使用，不構成專業醫療翻譯、臨床診斷、法律意見或商務口譯之準確性保證。</p>
+        <div class="notice">
+          <strong>醫療與護理專題詞庫特別提示：</strong>應用內「醫療與護理詞彙」及「醫患溝通」內容<strong>僅用於語言學習與日常溝通輔助參考，不能替代專業醫療翻譯、臨床診斷或法律建議</strong>。如遇緊急或專業診療需求，請務必諮詢持牌醫護人員或專業醫學翻譯。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. 暢粵 Pro 訂閱與永久買斷條款（Apple Guideline 3.1.2）</h2>
+        <ul>
+          <li><strong>方案類型</strong>：暢粵 Pro 提供三種方案——「月度自動續期訂閱」（按月續期）、「年度自動續期訂閱」（含首 3 天免費試用，試用期滿後按年續期）以及「一次性永久買斷」（非消耗型，無需續費即可長期解鎖全部 Pro 權益）。</li>
+          <li><strong>自動續訂規則</strong>：確認購買時將向您的 Apple ID 帳戶扣款。除非您在當前訂閱週期結束前至少 24 小時關閉自動續訂，否則訂閱將自動按同週期價格續期，並於當前週期結束前 24 小時內扣款。</li>
+          <li><strong>免費試用條款</strong>：年度訂閱提供首 3 天免費試用；在您正式購買訂閱後，任何尚未使用的免費試用期將自動作廢。</li>
+          <li><strong>管理與取消</strong>：您可隨時前往「iOS 設定 → Apple 帳戶 → 訂閱」管理或取消自動續訂。</li>
+          <li><strong>退款與恢復購買</strong>：退款由 Apple App Store 依據蘋果官方政策統一處理；更換設備或重裝應用後，可透過應用內「設定頁」或「付費牆」內的「恢復購買」同步權益。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>3. 免費額度與連續打卡獎勵規則</h2>
+        <p>免費用戶享有基礎詞庫完整學習、每日免費離線翻譯（5 次）與發音跟讀評分（5 次）額度、每日面對面對講體驗（2 次，按自然日自動重置），以及專業進階詞庫前 3 詞試學體驗；升級暢粵 Pro 可解鎖無限次使用與全部專業詞庫。</p>
+        <p>連續打卡里程碑小獎勵（如限定紀念海報皮膚、限時詞庫體驗、當日額外次數等）僅基於您的本地學習行為自動解鎖，僅限本人應用內使用，不可轉讓或折現。</p>
+      </article>
+
+      <article class="card">
+        <h2>4. 知識產權、條款更新與聯絡方式</h2>
+        <p>暢粵應用程式的原始碼、介面設計、互動動效及原創整理學習內容均歸開發者所有，受著作權法及國際公約保護；未經書面許可，禁止進行逆向工程、反編譯或商業轉售。基礎粵語詞典內容源自 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a> 開源項目，遵循 <strong>CC BY-SA 3.0</strong> 授權條款。</p>
+        <p>我們可能隨版本迭代更新本條款（當前生效日期：2026-11-28），涉及補充授權亦適用 Apple 標準最終用戶授權協議（EULA）。聯絡信箱：<a href="mailto:support@cantonese.app">support@cantonese.app</a>。</p>
+      </article>
+    </div>
+
+    <!-- English -->
+    <div data-lang="en">
+      <section class="hero">
+        <h1>Terms of Use</h1>
+        <div class="meta">
+          <span>Product: CantoFlow v1.1 (iOS / iPadOS)</span>
+          <span>Effective Date: 2026-11-28</span>
+          <span>Contact: <a href="mailto:support@cantonese.app">support@cantonese.app</a></span>
+        </div>
+      </section>
+
+      <article class="card">
+        <h2>1. Scope of Service &amp; Professional Disclaimers</h2>
+        <p>CantoFlow provides offline Cantonese Jyutping (LSHK) phonetics, an interactive 9-tone pitch lab, 1,000+ curated vocabulary and phrase cards, SM-2 spaced repetition review, rule-based Mandarin/Cantonese translation, face-to-face dialogue assistance, and on-device pronunciation practice.</p>
+        <p>Translations, Jyutping annotations, and pronunciation similarity scores are provided strictly for language learning and daily communication reference, and do not guarantee professional legal, commercial, or medical-interpreter accuracy.</p>
+        <div class="notice">
+          <strong>Medical &amp; Nursing Vocabulary Disclaimer:</strong> Content in the "Medical &amp; Nursing" and "Doctor-Patient Communication" decks is <strong>intended solely for language learning and daily communication reference, and cannot substitute for professional medical interpretation, clinical diagnosis, or legal advice</strong>. Always consult licensed healthcare professionals in clinical or emergency settings.
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. CantoFlow Pro Subscriptions &amp; Lifetime Unlock (Apple Guideline 3.1.2)</h2>
+        <ul>
+          <li><strong>Available Plans</strong>: CantoFlow Pro offers three plans: a Monthly auto-renewing subscription, a Yearly auto-renewing subscription (including a 3-day free trial before annual billing begins), and a one-time non-consumable Lifetime unlock.</li>
+          <li><strong>Auto-Renewal</strong>: Payment will be charged to your Apple ID account at confirmation of purchase. Subscriptions automatically renew unless auto-renew is turned off at least 24 hours before the end of the current period; your account will be charged for renewal within 24 hours prior to the end of the current period.</li>
+          <li><strong>Free Trial</strong>: Any unused portion of a 3-day free trial period is forfeited when you purchase a subscription.</li>
+          <li><strong>Manage &amp; Cancel</strong>: You may manage or cancel your subscription anytime in iOS Settings &rarr; Apple Account &rarr; Subscriptions.</li>
+          <li><strong>Refunds &amp; Restore Purchases</strong>: Refunds are handled by Apple App Store under Apple's refund policies. If you reinstall the app or switch devices, tap "Restore Purchases" inside the Paywall or Settings to sync your active entitlements.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>3. Free Quotas &amp; Streak Milestone Rewards</h2>
+        <p>Free users receive full access to foundational vocabulary decks, daily free offline translation (5/day) and pronunciation evaluation (5/day) quotas, daily face-to-face dialogue trials (2/day, resetting each calendar day), and a 3-card preview in Pro decks. Upgrading to CantoFlow Pro unlocks unlimited usage and all Pro decks.</p>
+        <p>Consecutive check-in milestone rewards (such as limited poster skins, temporary deck access, or bonus daily quotas) unlock automatically from your local study activity only, are strictly for personal in-app use, and cannot be transferred or redeemed for cash.</p>
+      </article>
+
+      <article class="card">
+        <h2>4. Intellectual Property, Updates &amp; Contact</h2>
+        <p>All CantoFlow source code, user interface designs, and curated learning materials belong to the developer and are protected by copyright laws; reverse engineering or unauthorized commercial redistribution is prohibited. Foundational dictionary data incorporates material from <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a> under the <strong>CC BY-SA 3.0</strong> license.</p>
+        <p>We may update these Terms with future releases; changes take effect as of the published effective date (2026-11-28), alongside Apple's Standard EULA where applicable. Contact: <a href="mailto:support@cantonese.app">support@cantonese.app</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 畅粤 · 暢粵 · CantoFlow</span>
+    <span><a id="privacy-link" href="CantoFlow-privacy.html">隐私政策 / Privacy Policy</a></span>
+  </footer>
+
+  <script>
+    const SUPPORTED = ['zh-Hans', 'zh-Hant', 'en'];
+    const TITLES = {
+      'zh-Hans': '畅粤 · 使用条款',
+      'zh-Hant': '暢粵 · 使用條款',
+      'en': 'CantoFlow · Terms of Use'
+    };
+    const BRANDS = {
+      'zh-Hans': '畅粤',
+      'zh-Hant': '暢粵',
+      'en': 'CantoFlow'
+    };
+    const LINKS = {
+      'zh-Hans': '查看隐私政策 →',
+      'zh-Hant': '查看隱私權政策 →',
+      'en': 'View Privacy Policy →'
+    };
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (SUPPORTED.includes(q)) return q;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.includes('hant') || nav.includes('hk') || nav.includes('tw') || nav.includes('mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      return 'en';
+    }
+
+    function setLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+      document.documentElement.lang = lang;
+      document.title = TITLES[lang];
+      document.getElementById('nav-brand').textContent = BRANDS[lang];
+      const privacyLink = document.getElementById('privacy-link');
+      privacyLink.textContent = LINKS[lang];
+      privacyLink.href = 'CantoFlow-privacy.html?lang=' + encodeURIComponent(lang);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-switch') === lang);
+      });
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    setLang(detectInitialLang());
+  </script>
+</body>
+</html>
