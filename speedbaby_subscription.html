@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Subscription Information — SpeedBaby Pro</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --pill-bg: #f1f5f9;
+      --note-bg: rgba(2, 132, 199, 0.07);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --pill-bg: #1b2640;
+        --note-bg: rgba(56, 189, 248, 0.10);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    .callout {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-container">
+      <div class="lang-bar" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn" type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" type="button" data-set-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" type="button" data-set-lang="en">English</button>
+        <button class="lang-btn" type="button" data-set-lang="ja">日本語</button>
+        <button class="lang-btn" type="button" data-set-lang="ko">한국어</button>
+        <button class="lang-btn" type="button" data-set-lang="ar">العربية</button>
+      </div>
+
+      <!-- Simplified Chinese -->
+      <article data-lang="zh-Hans">
+        <span class="brand-badge">SPEEDBABY PRO · 订阅说明</span>
+        <h1>测速宝 Pro 订阅与购买说明</h1>
+        <p class="meta">生效日期：2026 年 11 月 30 日 · 适用应用：测速宝（SpeedBaby，App Store ID: 1332764696）· 开发者：WHA CHAN</p>
+        <p>本页面说明 <strong>测速宝 Pro（SpeedBaby Pro）</strong> 的会员方案、核心权益、免费试用规则、自动续费机制及取消与退款方式，遵循 Apple App Store 审核指南 3.1.2。</p>
+
+        <h2>1. 会员方案与价格说明</h2>
+        <ul>
+          <li><strong>SpeedBaby Pro 年度会员（自动续期订阅）</strong>：按年计费，符合条件的新订阅用户可享受 <strong>3 天免费试用</strong>。</li>
+          <li><strong>SpeedBaby Pro 月度会员（自动续期订阅）</strong>：按月计费，灵活按期订阅。</li>
+          <li><strong>SpeedBaby Pro 永久买断（非消耗型内购）</strong>：一次性付费，永久解锁全部 Pro 权益，无后续续费。</li>
+        </ul>
+        <div class="callout">具体价格会因国家/地区及币种而异，请以应用内购买页面及 Apple App Store 结算弹窗实时显示的价格为准。</div>
+
+        <h2>2. Pro 会员专属权益</h2>
+        <ul>
+          <li>无限次完整网络测速，解除每日免费次数限制。</li>
+          <li>全程 <strong>0 广告</strong> 纯净体验，移除所有第三方广告展示。</li>
+          <li>手动选择全球及国内高速测速节点，支持自定义私有/VPS 测速地址。</li>
+          <li>解锁全部专业网络诊断工具：游戏延迟与抖动实时监控、多轮连续测速、全屋 Wi-Fi 死角测绘、蹭网检测、网页打开耗时瀑布图、SSL/TLS 证书检测、TCP 端口扫描与局域网远程唤醒（WOL）。</li>
+          <li>支持 iCloud 私人云同步与完整测速记录导出。</li>
+        </ul>
+
+        <h2>3. 免费试用与自动续费规则</h2>
+        <ul>
+          <li><strong>扣款方式</strong>：确认购买后，费用将直接从您的 Apple 账户扣除。</li>
+          <li><strong>免费试用转正</strong>：年度会员的 3 天免费试用仅适用于符合 Apple 资格条件的新用户。试用期结束前若未取消，系统将自动转为正式年度订阅并扣除全额年费；如在试用期内购买订阅，任何未使用的试用时长将被作废。</li>
+          <li><strong>自动续费</strong>：除非您在当前订阅周期结束前至少 <strong>24 小时</strong>关闭自动续费，否则订阅将自动续期，并在当前周期结束前 24 小时内向您的 Apple 账户扣取下一周期费用。</li>
+        </ul>
+
+        <h2>4. 如何管理、取消订阅与恢复购买</h2>
+        <ul>
+          <li><strong>管理或取消订阅</strong>：打开 iPhone / iPad「设置」→ 点击顶部「Apple 账户」→「订阅」→ 选择「测速宝（SpeedBaby）」即可更改方案或取消自动续费（macOS 请在 App Store 账户设置中管理）。</li>
+          <li><strong>恢复购买与优惠码</strong>：更换设备或重新安装后，可在应用内「系统设置」或付费页点击「恢复购买」免费恢复已购权益，并支持通过官方入口兑换 Apple 订阅优惠码。</li>
+          <li><strong>退款申请</strong>：所有内购款项均由 Apple 直接收取，如需申请退款，请前往 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 按 Apple 官方退款流程办理。</li>
+        </ul>
+
+        <h2>5. 联系支持</h2>
+        <p>如对订阅或权益恢复有任何疑问，请联系：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          相关条款：<a href="speedbaby_termsofservice.html">用户服务协议 (EULA)</a> · <a href="speedbaby_privacypolicy.html">隐私政策</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article data-lang="zh-Hant">
+        <span class="brand-badge">SPEEDBABY PRO · 訂閱說明</span>
+        <h1>測速寶 Pro 訂閱與購買說明</h1>
+        <p class="meta">生效日期：2026 年 11 月 30 日 · 適用應用：測速寶（SpeedBaby，App Store ID: 1332764696）· 開發者：WHA CHAN</p>
+        <p>本頁面說明 <strong>測速寶 Pro（SpeedBaby Pro）</strong> 的會員方案、專屬權益、免費試用規則、自動續訂機制以及取消與退款方式，遵循 Apple App Store 審核指南 3.1.2。</p>
+
+        <h2>1. 會員方案與價格說明</h2>
+        <ul>
+          <li><strong>SpeedBaby Pro 年度會員（自動續期訂閱）</strong>：按年計費，符合條件的新訂閱用戶可享 <strong>3 天免費試用</strong>。</li>
+          <li><strong>SpeedBaby Pro 月度會員（自動續期訂閱）</strong>：按月計費，彈性訂閱。</li>
+          <li><strong>SpeedBaby Pro 永久買斷（非消耗型內購）</strong>：一次性付費，永久解鎖全部 Pro 權益，無後續續訂費用。</li>
+        </ul>
+        <div class="callout">實際價格依國家/地區與幣別而定，請以應用內購買頁面及 Apple App Store 結帳視窗顯示為準。</div>
+
+        <h2>2. Pro 會員專屬權益</h2>
+        <ul>
+          <li>無限次完整網路測速，解除每日免費次數限制。</li>
+          <li>全程 <strong>0 廣告</strong> 純淨體驗，徹底停用所有第三方廣告。</li>
+          <li>手動選擇全球與區域高速測速節點，支援自訂私有/VPS 測速節點。</li>
+          <li>解鎖全部專業網路診斷工具：遊戲延遲與抖動監控、多輪連續測速、全屋 Wi-Fi 死角測繪、蹭網偵測、網頁載入瀑布圖、SSL/TLS 憑證檢測、TCP 連接埠掃描與區域網路遠端喚醒（WOL）。</li>
+          <li>支援 iCloud 私人雲端同步與完整測速紀錄匯出。</li>
+        </ul>
+
+        <h2>3. 免費試用與自動續訂規則</h2>
+        <ul>
+          <li><strong>扣款方式</strong>：確認購買後費用將由您的 Apple 帳號扣除。</li>
+          <li><strong>免費試用轉正</strong>：年度會員的 3 天免費試用僅適用符合 Apple 資格之新用戶。試用結束前若未取消，將自動轉為年度訂閱並收取全額年費；試用期間購買訂閱後，任何未使用的試用時長將作廢。</li>
+          <li><strong>自動續訂</strong>：除非您在目前訂閱週期結束前至少 <strong>24 小時</strong>關閉自動續訂，否則訂閱將自動續期，並於週期結束前 24 小時內收取下一週期費用。</li>
+        </ul>
+
+        <h2>4. 如何管理、取消訂閱與恢復購買</h2>
+        <ul>
+          <li><strong>管理或取消訂閱</strong>：開啟裝置「設定」→「Apple 帳號」→「訂閱項目」→ 選擇「測速寶（SpeedBaby）」即可變更方案或取消自動續訂。</li>
+          <li><strong>恢復購買與優惠碼</strong>：更換裝置或重裝後可於應用內點擊「恢復購買」恢復權益，亦支援兌換 Apple 官方優惠碼。</li>
+          <li><strong>退款申請</strong>：所有付款與退款皆由 Apple 處理，請前往 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交申請。</li>
+        </ul>
+
+        <h2>5. 聯絡支援</h2>
+        <p>如有訂閱或權益問題，請聯絡：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          相關條款：<a href="speedbaby_termsofservice.html">使用者服務條款 (EULA)</a> · <a href="speedbaby_privacypolicy.html">隱私政策</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+
+      <!-- English -->
+      <article data-lang="en">
+        <span class="brand-badge">SPEEDBABY PRO · SUBSCRIPTIONS</span>
+        <h1>SpeedBaby Pro Subscription Information</h1>
+        <p class="meta">Effective Date: November 30, 2026 · App: SpeedBaby (App Store ID: 1332764696) · Developer: WHA CHAN</p>
+        <p>This page outlines the available <strong>SpeedBaby Pro</strong> plans, included benefits, free trial terms, auto-renewal billing rules, and cancellation or refund instructions in accordance with Apple App Store Guideline 3.1.2.</p>
+
+        <h2>1. Available Plans &amp; Pricing</h2>
+        <ul>
+          <li><strong>SpeedBaby Pro Yearly (Auto-Renewable Subscription)</strong>: Billed annually; eligible new subscribers receive a <strong>3-day free trial</strong>.</li>
+          <li><strong>SpeedBaby Pro Monthly (Auto-Renewable Subscription)</strong>: Billed monthly with flexible cancellation.</li>
+          <li><strong>SpeedBaby Pro Lifetime (One-Time Purchase)</strong>: Single one-time payment that permanently unlocks all Pro features with no recurring charges.</li>
+        </ul>
+        <div class="callout">Exact pricing varies by country, region, and local currency. Always refer to the current price displayed on the in-app purchase screen and Apple App Store confirmation sheet.</div>
+
+        <h2>2. Included SpeedBaby Pro Benefits</h2>
+        <ul>
+          <li>Unlimited full speed tests with no daily free quota limits.</li>
+          <li><strong>100% ad-free</strong> experience across the entire App.</li>
+          <li>Manual selection of global &amp; regional speed test servers and custom private/VPS test endpoints.</li>
+          <li>Full access to all Pro diagnostic tools: Game Ping &amp; Jitter Monitor, Multi-Run Average Test, Wi-Fi Room Coverage Mapper, LAN Device Scanner, HTTP Waterfall, SSL/TLS Inspector, TCP Port Scanner, and Wake-on-LAN (WOL).</li>
+          <li>Private iCloud history sync and full CSV export.</li>
+        </ul>
+
+        <h2>3. Free Trial &amp; Auto-Renewal Terms</h2>
+        <ul>
+          <li><strong>Billing</strong>: Payment is charged to your Apple Account upon confirmation of purchase.</li>
+          <li><strong>Free Trial</strong>: The 3-day free trial on the Yearly plan is available to eligible new subscribers. Unless canceled before the trial ends, it automatically converts to a paid annual subscription at the displayed full price. Any unused portion of a free trial is forfeited upon purchasing a subscription.</li>
+          <li><strong>Auto-Renewal</strong>: Subscriptions automatically renew unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>. Your account will be charged for renewal within 24 hours prior to the end of the current period.</li>
+        </ul>
+
+        <h2>4. Manage, Cancel, Restore &amp; Refunds</h2>
+        <ul>
+          <li><strong>Manage or Cancel</strong>: Open device <strong>Settings → Apple Account → Subscriptions → SpeedBaby</strong> to change plans or turn off auto-renewal anytime (or via Mac App Store Account Settings on macOS).</li>
+          <li><strong>Restore &amp; Offer Codes</strong>: Reinstalling or switching devices? Tap <strong>Restore Purchases</strong> inside SpeedBaby Settings or the Paywall to restore Pro access, or redeem official App Store offer codes.</li>
+          <li><strong>Refunds</strong>: All payments and refunds are managed exclusively by Apple. To request a refund, visit <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+        </ul>
+
+        <h2>5. Support Contact</h2>
+        <p>Need help with your subscription? Contact us at <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a>.</p>
+        <div class="footer-links">
+          Related: <a href="speedbaby_termsofservice.html">Terms of Service (EULA)</a> · <a href="speedbaby_privacypolicy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </div>
+      </article>
+
+      <!-- Japanese -->
+      <article data-lang="ja">
+        <span class="brand-badge">SPEEDBABY PRO · サブスクリプション</span>
+        <h1>SpeedBaby Pro サブスクリプションのご案内</h1>
+        <p class="meta">発効日：2026年11月30日 · 対象アプリ：SpeedBaby（App Store ID: 1332764696）· 開発者：WHA CHAN</p>
+        <h2>1. プラン内容</h2>
+        <ul>
+          <li><strong>SpeedBaby Pro 年額プラン（自動更新）</strong>：対象の新規ユーザーは <strong>3日間無料トライアル</strong> を利用できます。</li>
+          <li><strong>SpeedBaby Pro 月額プラン（自動更新）</strong>：1か月ごとの自動更新プランです。</li>
+          <li><strong>SpeedBaby Pro 買い切りプラン（永久利用）</strong>：一度の購入で継続課金なしに全 Pro 機能を利用できます。</li>
+        </ul>
+        <div class="callout">正確な料金は国・地域・通貨により異なります。アプリ内購入画面および App Store の確認画面に表示される最新価格をご確認ください。</div>
+        <h2>2. 自動更新・解約・復元・返金</h2>
+        <ul>
+          <li>現在の期間終了の <strong>24時間前まで</strong> に端末の「設定 → Apple Account → サブスクリプション」で解約しない限り自動更新されます。</li>
+          <li>機種変更や再インストール後はアプリ内の「購入を復元」から復元できます。返金手続きは <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> より Apple へご申請ください。</li>
+        </ul>
+        <p>お問い合わせ：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          関連リンク：<a href="speedbaby_termsofservice.html">利用規約 (EULA)</a> · <a href="speedbaby_privacypolicy.html">プライバシーポリシー</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+
+      <!-- Korean -->
+      <article data-lang="ko">
+        <span class="brand-badge">SPEEDBABY PRO · 구독 안내</span>
+        <h1>SpeedBaby Pro 구독 및 결제 안내</h1>
+        <p class="meta">시행일: 2026년 11월 30일 · 앱: SpeedBaby (App Store ID: 1332764696) · 개발자: WHA CHAN</p>
+        <h2>1. 이용권 안내</h2>
+        <ul>
+          <li><strong>SpeedBaby Pro 연간 구독(자동 갱신)</strong>: 대상 신규 구독자에게 <strong>3일 무료 체험</strong>을 제공합니다.</li>
+          <li><strong>SpeedBaby Pro 월간 구독(자동 갱신)</strong>: 매월 자동 갱신되는 유연한 플랜입니다.</li>
+          <li><strong>SpeedBaby Pro 평생 이용권(일회성 구매)</strong>: 추가 갱신 없이 모든 Pro 기능을 영구적으로 이용합니다.</li>
+        </ul>
+        <div class="callout">국가·통화별 실제 가격은 앱 내 결제 화면 및 Apple App Store 결제 창에 표시된 금액을 기준으로 합니다.</div>
+        <h2>2. 자동 갱신, 취소, 복원 및 환불</h2>
+        <ul>
+          <li>현재 구독 기간 종료 최소 <strong>24시간 전</strong>까지 기기 '설정 → Apple 계정 → 구독'에서 자동 갱신을 끄지 않으면 자동 갱신됩니다.</li>
+          <li>앱 내 '구매 복원'으로 언제든지 권한을 복원할 수 있으며, 환불은 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>에서 Apple 정책에 따라 진행됩니다.</li>
+        </ul>
+        <p>문의: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          관련 문서: <a href="speedbaby_termsofservice.html">이용약관 (EULA)</a> · <a href="speedbaby_privacypolicy.html">개인정보 처리방침</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 표준 EULA</a>
+        </div>
+      </article>
+
+      <!-- Arabic -->
+      <article data-lang="ar">
+        <span class="brand-badge">SPEEDBABY PRO · الاشتراكات</span>
+        <h1>معلومات اشتراك SpeedBaby Pro</h1>
+        <p class="meta">تاريخ السريان: 30 نوفمبر 2026 · التطبيق: SpeedBaby (معرف App Store: 1332764696) · المطور: WHA CHAN</p>
+        <h2>1. الباقات المتاحة</h2>
+        <ul>
+          <li><strong>اشتراك SpeedBaby Pro السنوي (متجدد تلقائياً)</strong>: يتضمن <strong>تجربة مجانية لمدة 3 أيام</strong> للمشتركين الجدد المؤهلين.</li>
+          <li><strong>اشتراك SpeedBaby Pro الشهري (متجدد تلقائياً)</strong>: يُدفع شهرياً مع إمكانية الإلغاء في أي وقت.</li>
+          <li><strong>SpeedBaby Pro مدى الحياة (شراء لمرة واحدة)</strong>: دفعة واحدة تفتح جميع ميزات Pro بشكل دائم دون تجديد.</li>
+        </ul>
+        <div class="callout">تختلف الأسعار حسب البلد والعملة؛ يرجى الرجوع إلى السعر المعروض داخل التطبيق وفي نافذة تأكيد Apple App Store.</div>
+        <h2>2. التجديد التلقائي والإلغاء والاسترداد</h2>
+        <ul>
+          <li>يتجدد الاشتراك تلقائياً ما لم يتم إيقاف التجديد التلقائي قبل نهاية الفترة الحالية بـ <strong>24 ساعة</strong> على الأقل من «الإعدادات ← حساب Apple ← الاشتراكات».</li>
+          <li>يمكنك استعادة المشتريات من داخل التطبيق في أي وقت، وتتم طلبات استرداد الأموال عبر <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+        </ul>
+        <p>للدعم: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          روابط ذات صلة: <a href="speedbaby_termsofservice.html">شروط الاستخدام (EULA)</a> · <a href="speedbaby_privacypolicy.html">سياسة الخصوصية</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">اتفاقية Apple القياسية EULA</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "ar"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        if (s.indexOf("ja") === 0) return "ja";
+        if (s.indexOf("ko") === 0) return "ko";
+        if (s.indexOf("ar") === 0) return "ar";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.documentElement.dir = (code === "ar") ? "rtl" : "ltr";
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === code);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("lang") ? normalize(params.get("lang")) : normalize(navigator.language || navigator.userLanguage);
+      setLang(initial);
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

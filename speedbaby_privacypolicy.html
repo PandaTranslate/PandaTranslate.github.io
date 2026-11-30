@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — SpeedBaby</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --pill-bg: #f1f5f9;
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --pill-bg: #1b2640;
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-container">
+      <div class="lang-bar" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn" type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" type="button" data-set-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" type="button" data-set-lang="en">English</button>
+        <button class="lang-btn" type="button" data-set-lang="ja">日本語</button>
+        <button class="lang-btn" type="button" data-set-lang="ko">한국어</button>
+        <button class="lang-btn" type="button" data-set-lang="ar">العربية</button>
+      </div>
+
+      <!-- Simplified Chinese -->
+      <article data-lang="zh-Hans">
+        <span class="brand-badge">SPEEDBABY · 测速宝</span>
+        <h1>隐私政策</h1>
+        <p class="meta">生效日期：2026 年 11 月 30 日 · 适用应用：测速宝（SpeedBaby，App Store ID: 1332764696）· 开发者：WHA CHAN</p>
+        <p>感谢您使用测速宝（以下简称“本应用”）。我们高度重视您的隐私与数据安全。本隐私政策清晰说明本应用在 iOS、iPadOS 与 macOS 平台上如何处理您的设备权限、网络测速与诊断数据、iCloud 同步、订阅支付及第三方服务。</p>
+
+        <h2>1. 无需账号，不收集个人身份信息</h2>
+        <p>本应用无需注册或登录账号即可使用。我们不会要求您提供姓名、手机号、身份证号或个人住址等身份信息，也没有自建后台数据库来存储您的个人档案。</p>
+
+        <h2>2. 测速记录、本地存储与 iCloud 私人云同步</h2>
+        <ul>
+          <li><strong>本地历史记录</strong>：您完成的网络测速结果（下载/上传速率、多连接/单连接模式、空闲与负载延迟、抖动、丢包率、测试时间、节点名称、网络类型及公网 IP/运营商摘要）仅保存在您的设备本地（通过 Apple SwiftData 存储）。您的自定义测速节点地址、节点缓存与偏好设置亦仅存于本机。</li>
+          <li><strong>iCloud 私人云同步</strong>：若您在设备中开启了 iCloud，本应用会通过您的 Apple 私人 CloudKit 容器（<code>iCloud.com.nike.SpeedBaby</code>）在您本人的 Apple 设备间同步测速历史。该数据归您个人 iCloud 账户所有，开发者无法读取、访问或导出。</li>
+          <li><strong>小组件、灵动岛与 macOS 菜单栏</strong>：最近一次测速快照与基础网络状态仅通过本机 App Group 共享容器在您设备上的小组件、灵动岛与菜单栏间同步，不会上传至开发者服务器。</li>
+        </ul>
+
+        <h2>3. 网络测速与直连式专业诊断</h2>
+        <ul>
+          <li><strong>全球测速节点与自动匹配</strong>：发起测速时，本应用会向边缘测速节点（包括 Cloudflare Edge、国内及全球公开云测速节点、M-Lab NDT7，或您自行配置的自定义服务器地址）及公开 GeoIP 服务发起标准网络请求，仅用于按实时延迟自动匹配高速节点并测量带宽与连接质量。</li>
+          <li><strong>直连式网络工具</strong>：当您主动使用全球 Ping、路由追踪、DNS 查询、IP 归属与子网计算、SSL/TLS 证书检测、HTTP 瀑布流分析、游戏延迟监控、全屋 Wi-Fi 死角测绘、流媒体画质测速、TCP 端口扫描、蹭网检测或局域网唤醒（WOL）时，所有探测均由您的设备直接发往您指定的目标地址或公开标准接口，不会经由开发者服务器中转或保存。</li>
+        </ul>
+
+        <h2>4. 系统权限说明</h2>
+        <ul>
+          <li><strong>位置权限（使用期间）</strong>：仅用于遵循 iOS 系统安全要求读取当前连接的 Wi-Fi 名称（SSID）与 BSSID。我们不使用 GPS 匹配测速节点，不在后台追踪位置，也不出售位置信息。</li>
+          <li><strong>本地网络权限</strong>：仅在您主动使用蹭网检测（局域网设备扫描）、全屋 Wi-Fi 测绘、TCP 端口扫描或局域网唤醒（WOL）时访问当前局域网，结果仅留在本机展示。</li>
+          <li><strong>App 跟踪透明度（ATT）</strong>：仅面向免费用户请求，用于支持第三方广告展示。您可随时拒绝或在系统「设置 → 隐私与安全性 → 跟踪」中关闭；订阅或买断 <strong>测速宝 Pro</strong> 后，本应用将完全停用并移除所有广告。</li>
+        </ul>
+
+        <h2>5. 第三方服务与支付</h2>
+        <ul>
+          <li><strong>Apple App Store（StoreKit 2）</strong>：所有订阅、3 天免费试用、永久买断、官方优惠码兑换及恢复购买均由 Apple 官方直接处理。开发者不会接触或存储您的支付方式或 Apple 账户密码。</li>
+          <li><strong>Google AdMob</strong>：免费版本可能展示由 Google AdMob 提供的广告，AdMob 可能会根据您的 ATT 授权状态收集设备标识符（如 IDFA）、广告交互数据及粗略位置用于广告展示与频控。Pro 会员不会加载任何广告。</li>
+          <li><strong>Firebase Analytics 与 Crashlytics</strong>：用于匿名功能使用统计、崩溃日志诊断与稳定性改进，不包含您的个人身份档案，且不用于跨应用广告跟踪。</li>
+        </ul>
+
+        <h2>6. 您的数据控制与删除权</h2>
+        <ul>
+          <li>您可随时在应用内「历史测速」页面单条删除或一键清空所有本地及 iCloud 测速记录，并随时清除自定义测速节点。</li>
+          <li>您可随时在系统设置中撤销位置、本地网络、灵动岛或跟踪权限。</li>
+          <li>卸载本应用即可清除本机数据，云端备份可在系统「设置 → Apple 账户 → iCloud」中管理或删除。</li>
+        </ul>
+
+        <h2>7. 未成年人隐私</h2>
+        <p>本应用并非面向 13 周岁以下儿童设计，我们不会有意收集未成年人的个人身份信息。如您认为我们意外获取了相关信息，请联系我们及时删除。</p>
+
+        <h2>8. 政策更新与联系我们</h2>
+        <p>我们可能随产品更新或法规变化修订本隐私政策，并在本页面及应用内公布最新生效日期。如有疑问，请联系：</p>
+        <p><strong>联系邮箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          相关条款：<a href="speedbaby_termsofservice.html">用户服务协议 (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article data-lang="zh-Hant">
+        <span class="brand-badge">SPEEDBABY · 測速寶</span>
+        <h1>隱私政策</h1>
+        <p class="meta">生效日期：2026 年 11 月 30 日 · 適用應用：測速寶（SpeedBaby，App Store ID: 1332764696）· 開發者：WHA CHAN</p>
+        <p>感謝您使用測速寶（以下簡稱「本應用」）。我們高度重視您的隱私與資料安全。本隱私政策清晰說明本應用在 iOS、iPadOS 與 macOS 平台上如何處理您的裝置權限、網路測速與診斷資料、iCloud 同步、訂閱支付及第三方服務。</p>
+
+        <h2>1. 無需帳號，不收集個人身份資訊</h2>
+        <p>本應用無需註冊或登入帳號即可使用。我們不會要求您提供姓名、電話號碼、身分證號或住址等身份資訊，亦無自建後台資料庫儲存您的個人檔案。</p>
+
+        <h2>2. 測速記錄、本機儲存與 iCloud 私人雲端同步</h2>
+        <ul>
+          <li><strong>本機歷史記錄</strong>：您完成的網路測速結果（下載/上傳速率、多連線/單連線模式、閒置與負載延遲、抖動、遺失率、測試時間、節點名稱、網路類型及公網 IP/電信業者摘要）僅儲存在您的裝置本機（透過 Apple SwiftData 儲存）。您的自訂測速節點、節點快取與偏好設定亦僅存於本機。</li>
+          <li><strong>iCloud 私人雲端同步</strong>：若您在裝置開啟了 iCloud，本應用會透過您的 Apple 私人 CloudKit 容器（<code>iCloud.com.nike.SpeedBaby</code>）在您本人的 Apple 裝置間同步測速歷史。開發者無法讀取、存取或匯出您的私人 iCloud 資料。</li>
+          <li><strong>桌面小工具、即時動態與 macOS 選單列</strong>：最近一次測速快照與基礎網路狀態僅透過本機 App Group 共享容器在您的裝置上同步，不會上傳至開發者伺服器。</li>
+        </ul>
+
+        <h2>3. 網路測速與直連式專業診斷</h2>
+        <ul>
+          <li><strong>全球測速節點與自動配對</strong>：發起測速時，本應用會向邊緣測速節點（包括 Cloudflare Edge、區域及全球公開雲端測速節點、M-Lab NDT7，或您自行填寫的自訂伺服器位址）及公開 GeoIP 服務發起標準網路請求，僅用於按即時延遲自動配對高速節點並測量頻寬品質。</li>
+          <li><strong>直連式網路工具</strong>：當您主動使用全球 Ping、路由追蹤、DNS 查詢、IP 歸屬與子網計算、SSL/TLS 憑證檢測、HTTP 瀑布流分析、遊戲延遲監控、全屋 Wi-Fi 死角測繪、串流畫質測速、TCP 連接埠掃描、蹭網偵測或區域網路喚醒（WOL）時，所有探測均由您的裝置直接發往目標位址或公開標準介面，不經由開發者伺服器中轉或保存。</li>
+        </ul>
+
+        <h2>4. 系統權限說明</h2>
+        <ul>
+          <li><strong>位置權限（使用期間）</strong>：僅用於遵循 iOS 系統安全要求讀取目前連線的 Wi-Fi 名稱（SSID）與 BSSID。我們不使用 GPS 配對測速節點，不在背景追蹤位置，亦不出售位置資料。</li>
+          <li><strong>本機網路權限</strong>：僅在您主動使用蹭網偵測（區域網路裝置掃描）、全屋 Wi-Fi 測繪、TCP 連接埠掃描或區域網路喚醒（WOL）時存取目前區域網路，結果僅留於本機顯示。</li>
+          <li><strong>App 追蹤透明度（ATT）</strong>：僅面向免費使用者請求，用於支援第三方廣告顯示。您可隨時拒絕或在系統「設定 → 隱私權與安全性 → 追蹤」中關閉；訂閱或買斷 <strong>測速寶 Pro</strong> 後，本應用將完全停用所有廣告。</li>
+        </ul>
+
+        <h2>5. 第三方服務與支付</h2>
+        <ul>
+          <li><strong>Apple App Store（StoreKit 2）</strong>：所有訂閱、3 天免費試用、永久買斷、官方優惠碼兌換及恢復購買均由 Apple 官方直接處理。開發者不會接觸或儲存您的付款方式或 Apple 帳號密碼。</li>
+          <li><strong>Google AdMob</strong>：免費版本可能顯示由 Google AdMob 提供的廣告，AdMob 可能會依您的 ATT 授權狀態收集裝置識別碼（如 IDFA）、廣告互動資料與概略位置用於廣告展示與頻控。Pro 會員不會載入任何廣告。</li>
+          <li><strong>Firebase Analytics 與 Crashlytics</strong>：用於匿名功能使用統計、當機日誌診斷與穩定性改進，不包含個人身份檔案，亦不用於跨應用廣告追蹤。</li>
+        </ul>
+
+        <h2>6. 您的資料控制與刪除權</h2>
+        <ul>
+          <li>您可隨時在應用內「歷史測速」頁面單筆刪除或一鍵清空所有本機與 iCloud 測速記錄，並隨時清除自訂節點。</li>
+          <li>您可隨時在系統設定中撤銷位置、本機網路、即時動態或追蹤權限。</li>
+          <li>解除安裝本應用即可清除本機資料，雲端備份可在系統「設定 → Apple 帳號 → iCloud」中管理或刪除。</li>
+        </ul>
+
+        <h2>7. 未成年人隱私</h2>
+        <p>本應用並非面向 13 週歲以下兒童設計，我們不會有意收集未成年人的個人身份資訊。如您認為我們意外獲取相關資訊，請聯絡我們及時刪除。</p>
+
+        <h2>8. 政策更新與聯絡我們</h2>
+        <p>我們可能隨產品更新或法規變化修訂本隱私政策，並於本頁面及應用內公布最新生效日期。如有疑問，請聯絡：</p>
+        <p><strong>聯絡信箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          相關條款：<a href="speedbaby_termsofservice.html">使用者服務條款 (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+
+      <!-- English -->
+      <article data-lang="en">
+        <span class="brand-badge">SPEEDBABY</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective Date: November 30, 2026 · App: SpeedBaby (App Store ID: 1332764696) · Developer: WHA CHAN</p>
+        <p>Thank you for using SpeedBaby (the "App"). Your privacy and data security matter to us. This Privacy Policy explains how SpeedBaby handles device permissions, network speed test and diagnostic data, iCloud sync, subscriptions, and third-party services on iOS, iPadOS, and macOS.</p>
+
+        <h2>1. No Account Required &amp; No Personal Identity Collection</h2>
+        <p>SpeedBaby works without registration or login. We do not ask for your name, phone number, government ID, or physical address, and we do not operate a developer-hosted backend storing personal user profiles.</p>
+
+        <h2>2. Speed Test History, Local Storage &amp; Private iCloud Sync</h2>
+        <ul>
+          <li><strong>On-Device Storage</strong>: Completed speed test results (download/upload throughput, multi/single connection mode, idle and loaded ping, jitter, packet loss, timestamp, node name, network type, and public IP/ISP summary) are stored locally on your device via Apple SwiftData. Custom test endpoints, cached node lists, and preferences also remain on your device.</li>
+          <li><strong>Private iCloud Sync</strong>: If iCloud is enabled on your device, your test history syncs across your own Apple devices through your private Apple CloudKit container (<code>iCloud.com.nike.SpeedBaby</code>). The developer cannot read, access, or export your private iCloud data.</li>
+          <li><strong>Widgets, Dynamic Island &amp; macOS Menu Bar</strong>: Your latest test snapshot and basic network state are shared locally through an on-device App Group container strictly to render Widgets, Live Activities, and the macOS Menu Bar monitor.</li>
+        </ul>
+
+        <h2>3. Speed Tests &amp; Direct On-Device Diagnostics</h2>
+        <ul>
+          <li><strong>Global Test Nodes &amp; Auto-Routing</strong>: When you run a speed test, the App connects directly to edge speed test endpoints (including Cloudflare Edge, regional and global public cloud mirrors, M-Lab NDT7, or your custom server URL) and public GeoIP lookups solely to select a low-latency server and measure throughput.</li>
+          <li><strong>Direct Network Diagnostics</strong>: When you use Global Ping, Traceroute, DNS Lookup, IP/Subnet Lookup, SSL/TLS Inspector, HTTP Waterfall, Game Ping Monitor, Wi-Fi Room Coverage, Streaming Quality, TCP Port Scanner, LAN Device Scanner, or Wake-on-LAN, all requests are sent directly from your device to your chosen targets or public resolvers without proxying through developer servers.</li>
+        </ul>
+
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Location (When In Use)</strong>: Used solely to read the current Wi-Fi SSID and BSSID as required by iOS. We never use GPS to select speed test servers, never track location in the background, and never sell location data.</li>
+          <li><strong>Local Network</strong>: Used solely when you run LAN Device Scanner, Wi-Fi Room Coverage, TCP Port Scanner, or Wake-on-LAN on your local network. Scan results stay on your device.</li>
+          <li><strong>App Tracking Transparency (ATT)</strong>: Requested only for free users to support third-party advertising. You may deny or revoke permission anytime in iOS Settings. All ads are completely disabled for <strong>SpeedBaby Pro</strong> users.</li>
+        </ul>
+
+        <h2>5. Third-Party Services &amp; Payments</h2>
+        <ul>
+          <li><strong>Apple App Store (StoreKit 2)</strong>: All subscriptions, 3-day free trials, lifetime purchases, offer code redemptions, and purchase restorations are processed exclusively by Apple. We never see or store your payment credentials.</li>
+          <li><strong>Google AdMob</strong>: Free users may see ads served by Google AdMob, which may collect device identifiers (subject to your ATT choice), ad interactions, and coarse location for ad delivery and frequency capping. Pro users receive a 100% ad-free experience.</li>
+          <li><strong>Firebase Analytics &amp; Crashlytics</strong>: Used for anonymous usage diagnostics, crash reporting, and stability improvements; data does not contain personal identity profiles and is not used for cross-app ad tracking.</li>
+        </ul>
+
+        <h2>6. Your Data Controls &amp; Deletion Rights</h2>
+        <ul>
+          <li>You can delete individual records or clear all local and iCloud history directly inside the App (History → Clear All) and remove custom endpoints anytime.</li>
+          <li>You can revoke Location, Local Network, Live Activities, or Tracking permissions anytime in device Settings.</li>
+          <li>Uninstalling the App deletes local data; cloud backups can be managed or deleted under Settings → Apple Account → iCloud.</li>
+        </ul>
+
+        <h2>7. Children's Privacy</h2>
+        <p>SpeedBaby is not directed to children under 13, and we do not knowingly collect personal information from children. If you believe such data was inadvertently collected, please contact us for prompt deletion.</p>
+
+        <h2>8. Policy Updates &amp; Contact Us</h2>
+        <p>We may update this Privacy Policy as features or regulations evolve and publish the latest effective date here and inside the App. Questions or requests:</p>
+        <p><strong>Email</strong>: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          Related: <a href="speedbaby_termsofservice.html">Terms of Service (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </div>
+      </article>
+
+      <!-- Japanese -->
+      <article data-lang="ja">
+        <span class="brand-badge">SPEEDBABY</span>
+        <h1>プライバシーポリシー</h1>
+        <p class="meta">発効日：2026年11月30日 · 対象アプリ：SpeedBaby（App Store ID: 1332764696）· 開発者：WHA CHAN</p>
+        <p>SpeedBaby（以下「本アプリ」）をご利用いただきありがとうございます。本プライバシーポリシーでは、iOS・iPadOS・macOS 版における権限、通信速度測定データ、iCloud 同期、課金および外部サービスの取り扱いについて説明します。</p>
+
+        <h2>1. アカウント不要・個人識別情報の非収集</h2>
+        <p>本アプリはアカウント登録やログインなしで利用できます。氏名・電話番号・住所等の個人識別情報を要求することはなく、開発者独自のユーザーデータベースも運用していません。</p>
+
+        <h2>2. 測定履歴・ローカル保存・iCloud プライベート同期</h2>
+        <ul>
+          <li><strong>端末内保存</strong>：測定結果（下り/上り速度、Ping、ジッター、パケットロス、測定日時、サーバー名、回線種別、IP/プロバイダ概要）およびカスタムノード設定は、Apple SwiftData により端末内にのみ保存されます。</li>
+          <li><strong>iCloud 同期</strong>：iCloud が有効な場合、履歴はお客様個人のプライベート CloudKit コンテナ（<code>iCloud.com.nike.SpeedBaby</code>）を通じてご自身の Apple 端末間で同期されます。開発者が閲覧・取得することはできません。</li>
+          <li><strong>ウィジェット・ライブアクティビティ・macOS メニューバー</strong>：最新のスナップショットは端末内の App Group 経由でのみ共有されます。</li>
+        </ul>
+
+        <h2>3. 速度測定およびネットワーク診断通信</h2>
+        <p>速度測定や各種診断ツール（Ping、ルート追跡、DNS、IP/サブネット、SSL/TLS、HTTP ウォーターフォール、ゲーム遅延監視、Wi-Fi 死角マップ、ポートスキャン、LAN 端末検知、WOL）の通信は、端末から対象サーバーまたは公開測定ノードへ直接送信され、開発者サーバーを経由・保存しません。</p>
+
+        <h2>4. 端末権限について</h2>
+        <ul>
+          <li><strong>位置情報（使用中のみ）</strong>：iOS の仕様上、接続中 Wi-Fi の SSID/BSSID を取得するためのみに使用します。バックグラウンド追跡や第三者販売は一切行いません。</li>
+          <li><strong>ローカルネットワーク</strong>：LAN 端末検知、Wi-Fi 死角マップ、ポートスキャン、WOL 実行時のみ使用します。</li>
+          <li><strong>ATT（トラッキング）</strong>：無料版の広告配信のためのみリクエストされます。<strong>SpeedBaby Pro</strong> 会員ではすべての広告が完全に停止されます。</li>
+        </ul>
+
+        <h2>5. 第三者サービス・課金・データ削除</h2>
+        <ul>
+          <li><strong>Apple App Store（StoreKit 2）</strong>：サブスクリプション、3日間無料トライアル、買い切り、復元はすべて Apple により処理されます。</li>
+          <li><strong>Google AdMob / Firebase</strong>：無料版での広告表示（AdMob）および匿名のクラッシュ・安定性分析（Firebase）に使用します。</li>
+          <li>履歴はアプリ内「履歴」画面からいつでも個別削除または一括消去できます。</li>
+        </ul>
+
+        <h2>6. お問い合わせ</h2>
+        <p>本ポリシーに関するご質問は下記メールまでご連絡ください：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          関連リンク：<a href="speedbaby_termsofservice.html">利用規約 (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+
+      <!-- Korean -->
+      <article data-lang="ko">
+        <span class="brand-badge">SPEEDBABY</span>
+        <h1>개인정보 처리방침</h1>
+        <p class="meta">시행일: 2026년 11월 30일 · 앱: SpeedBaby (App Store ID: 1332764696) · 개발자: WHA CHAN</p>
+        <p>SpeedBaby(이하 "본 앱")를 이용해 주셔서 감사합니다. 본 방침은 iOS, iPadOS 및 macOS에서 권한, 속도 측정 및 진단 데이터, iCloud 동기화, 구독 결제 및 제3자 서비스 처리 방식을 안내합니다.</p>
+
+        <h2>1. 계정 불필요 및 개인 식별 정보 미수집</h2>
+        <p>본 앱은 회원가입이나 로그인 없이 사용할 수 있습니다. 성명, 전화번호, 주소 등 개인 식별 정보를 요구하지 않으며 별도의 개발자 서버 데이터베이스를 운영하지 않습니다.</p>
+
+        <h2>2. 측정 기록, 로컬 저장 및 iCloud 비공개 동기화</h2>
+        <ul>
+          <li><strong>기기 내 저장</strong>: 측정 결과(다운로드/업로드 속도, Ping, 지터, 패킷 손실, 시간, 서버명, 네트워크 유형, IP/ISP 요약)와 사용자 지정 노드 설정은 Apple SwiftData를 통해 기기에만 저장됩니다.</li>
+          <li><strong>iCloud 동기화</strong>: iCloud 활성화 시 본인 소유의 비공개 Apple CloudKit 컨테이너(<code>iCloud.com.nike.SpeedBaby</code>)로만 동기화되며 개발자는 접근할 수 없습니다.</li>
+          <li><strong>위젯·다이내믹 아일랜드·macOS 메뉴 막대</strong>: 최근 측정 스냅샷은 기기 내 App Group 컨테이너를 통해서만 공유됩니다.</li>
+        </ul>
+
+        <h2>3. 네트워크 측정 및 직접 진단 요청</h2>
+        <p>속도 측정 및 진단 도구(Ping, 경로 추적, DNS, IP/서브넷, SSL/TLS, HTTP 워터폴, 게임 지연 모니터, Wi-Fi 음영 지도, 포트 스캐너, LAN 기기 감지, WOL)는 기기에서 대상 서버 또는 공개 노드로 직접 통신하며 개발자 서버를 경유하거나 저장하지 않습니다.</p>
+
+        <h2>4. 기기 권한 안내</h2>
+        <ul>
+          <li><strong>위치 권한(앱 사용 중)</strong>: iOS 정책에 따라 현재 연결된 Wi-Fi SSID/BSSID 확인 용도로만 사용되며 백그라운드 추적이나 판매를 하지 않습니다.</li>
+          <li><strong>로컬 네트워크</strong>: LAN 기기 감지, Wi-Fi 음영 지도, 포트 스캔, WOL 사용 시에만 접근합니다.</li>
+          <li><strong>앱 추적 투명성(ATT)</strong>: 무료 사용자의 광고 제공을 위해서만 요청되며, <strong>SpeedBaby Pro</strong> 구독/구매 시 모든 광고가 완전히 비활성화됩니다.</li>
+        </ul>
+
+        <h2>5. 제3자 서비스, 결제 및 데이터 삭제</h2>
+        <ul>
+          <li><strong>Apple App Store(StoreKit 2)</strong>: 모든 구독, 3일 무료 체험, 평생 이용권 및 구매 복원은 Apple에서 직접 처리합니다.</li>
+          <li><strong>Google AdMob / Firebase</strong>: 무료 버전 광고(AdMob) 및 익명 오류·안정성 분석(Firebase)에 사용됩니다.</li>
+          <li>앱 내 '기록' 화면에서 언제든지 개별 삭제 또는 전체 초기화를 할 수 있습니다.</li>
+        </ul>
+
+        <h2>6. 문의하기</h2>
+        <p>개인정보 관련 문의: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          관련 문서: <a href="speedbaby_termsofservice.html">이용약관 (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 표준 EULA</a>
+        </div>
+      </article>
+
+      <!-- Arabic -->
+      <article data-lang="ar">
+        <span class="brand-badge">SPEEDBABY</span>
+        <h1>سياسة الخصوصية</h1>
+        <p class="meta">تاريخ السريان: 30 نوفمبر 2026 · التطبيق: SpeedBaby (معرف App Store: 1332764696) · المطور: WHA CHAN</p>
+        <p>شكراً لاستخدامك تطبيق SpeedBaby. توضح سياسة الخصوصية هذه كيفية تعامل التطبيق مع أذونات الجهاز وبيانات قياس السرعة وتشخيص الشبكة ومزامنة iCloud والاشتراكات والخدمات الخارجية على iOS وiPadOS وmacOS.</p>
+
+        <h2>1. لا حاجة لإنشاء حساب ولا جمع للهوية الشخصية</h2>
+        <p>يعمل التطبيق دون تسجيل حساب أو تسجيل دخول. لا نطلب اسمك أو رقم هاتفك أو عنوانك، ولا نمتلك خادماً لتخزين ملفات المستخدمين الشخصية.</p>
+
+        <h2>2. سجل القياسات والتخزين المحلي ومزامنة iCloud الخاصة</h2>
+        <ul>
+          <li><strong>التخزين المحلي</strong>: تُحفظ نتائج قياس السرعة (التنزيل والرفع وزمن الاستجابة والتذبذب وفقدان الحزم واسم الخادم ونوع الشبكة) محلياً على جهازك عبر Apple SwiftData.</li>
+          <li><strong>مزامنة iCloud الخاصة</strong>: عند تفعيل iCloud، تتم مزامنة السجل بين أجهزتك فقط عبر حاوية CloudKit الخاصة بك (<code>iCloud.com.nike.SpeedBaby</code>) دون أي صلاحية وصول للمطور.</li>
+        </ul>
+
+        <h2>3. طلبات قياس السرعة وأدوات التشخيص المباشر</h2>
+        <p>تُرسل جميع طلبات قياس السرعة وأدوات التشخيص (Ping، تتبع المسار، DNS، فحص SSL/TLS، مسح المنافذ، كشف الأجهزة المحلية، وWake-on-LAN) مباشرة من جهازك إلى الخوادم المستهدفة دون المرور عبر خوادم المطور.</p>
+
+        <h2>4. أذونات الجهاز والخدمات الخارجية</h2>
+        <ul>
+          <li><strong>الموقع (أثناء الاستخدام)</strong>: يُستخدم فقط لقراءة اسم شبكة Wi-Fi (SSID/BSSID) وفق متطلبات iOS، ولا نتابع موقعك في الخلفية.</li>
+          <li><strong>الشبكة المحلية</strong>: تُستخدم فقط عند تشغيل كشف الأجهزة أو خريطة تغطية Wi-Fi أو مسح المنافذ أو WOL.</li>
+          <li><strong>المدفوعات والإعلانات</strong>: تتم معالجة جميع اشتراكات ومشتريات <strong>SpeedBaby Pro</strong> عبر Apple App Store. يعرض الإصدار المجاني إعلانات Google AdMob ويستخدم Firebase لتحليلات الاستقرار المجهولة، بينما يتم تعطيل الإعلانات بالكامل لمشتركي Pro.</li>
+        </ul>
+
+        <h2>5. التحكم بالبيانات والتواصل</h2>
+        <p>يمكنك حذف سجل القياسات في أي وقت من داخل التطبيق أو إلغاء الأذونات من إعدادات الجهاز. للتواصل: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <div class="footer-links">
+          روابط ذات صلة: <a href="speedbaby_termsofservice.html">شروط الاستخدام (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">اتفاقية Apple القياسية EULA</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "ar"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        if (s.indexOf("ja") === 0) return "ja";
+        if (s.indexOf("ko") === 0) return "ko";
+        if (s.indexOf("ar") === 0) return "ar";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.documentElement.dir = (code === "ar") ? "rtl" : "ltr";
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === code);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("lang") ? normalize(params.get("lang")) : normalize(navigator.language || navigator.userLanguage);
+      setLang(initial);
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
