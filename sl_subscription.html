@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Subscription Information — NetSentry</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --emerald: #059669;
+      --pill-bg: #f1f5f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070b14;
+        --card: #131d32;
+        --border: #243657;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #00f0ff;
+        --emerald: #10b981;
+        --pill-bg: #0d1424;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 21px; }
+    .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 16px; }
+    h2 {
+      font-size: 15.5px;
+      margin: 20px 0 8px;
+      color: var(--emerald);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    p, li { font-size: 14px; color: var(--text); margin: 6px 0; }
+    ul { padding-inline-start: 18px; margin: 6px 0; }
+    a { color: var(--accent); text-decoration: none; word-break: break-word; }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-bar">
+      <button class="lang-btn" data-set-lang="zh-Hans">简体中文</button>
+      <button class="lang-btn" data-set-lang="zh-Hant">繁體中文</button>
+      <button class="lang-btn" data-set-lang="en">English</button>
+      <button class="lang-btn" data-set-lang="ar">العربية</button>
+      <button class="lang-btn" data-set-lang="ms">Bahasa Melayu</button>
+    </div>
+
+    <div data-lang="zh-Hans">
+      <span class="badge">NETSENTRY · 网哨 PRO</span>
+      <h1>订阅说明</h1>
+      <div class="meta">生效日期：2026-12 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. 会员方案与权益</h2>
+      <ul>
+        <li><strong>网哨 Pro 年度会员（自动续期订阅）</strong>：符合条件的首次订阅用户可享 <strong>3 天免费试用</strong>，试用结束后按 App Store 结账页显示的地区年度价格自动续订。</li>
+        <li><strong>网哨 Pro 永久买断（非消耗型内购）</strong>：一次性付费，永不续费，永久解锁全部 Pro 权益。</li>
+        <li><strong>Pro 核心权益</strong>：无限台信任设备白名单与自定义备注、历次新增/离线设备变动对比、路由器 7 大高危端口逐项风险详解与修复指南、每日无限次带宽体检、全量网络巡检档案与 CSV 导出，以及 100% 零广告体验。</li>
+      </ul>
+      <h2>2. 扣款与自动续订规则</h2>
+      <ul>
+        <li>确认购买后费用将从您的 Apple ID 账户扣除。</li>
+        <li>年度订阅将在当前计费周期结束前 <strong>24 小时内</strong> 自动续订并扣费，除非您提前至少 24 小时关闭自动续订。</li>
+        <li>免费试用期间如未使用完即购买其他方案，未使用的试用时长将按 Apple 规则自动失效。</li>
+      </ul>
+      <h2>3. 管理订阅、取消与恢复购买</h2>
+      <ul>
+        <li>打开 iPhone「设置」→ 点击顶部 Apple 账户 →「订阅」→ 选择 <strong>网哨（NetSentry）</strong> 即可随时管理或取消自动续订。</li>
+        <li>更换设备或重装应用后，可在应用内「系统设置 → 恢复 Pro 版本」一键恢复已购权益，亦可兑换 Apple 官方优惠码。</li>
+        <li>退款由 Apple 统一审核处理，可通过 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 提交申请。</li>
+      </ul>
+      <h2>4. 联系我们</h2>
+      <p>如对订阅或账单有任何疑问，请联系：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+    </div>
+
+    <div data-lang="zh-Hant">
+      <span class="badge">NETSENTRY · 網哨 PRO</span>
+      <h1>訂閱說明</h1>
+      <div class="meta">生效日期：2026-12 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. 會員方案與權益</h2>
+      <ul>
+        <li><strong>網哨 Pro 年度會員（自動續期訂閱）</strong>：符合條件的首次訂閱用戶可享 <strong>3 天免費試用</strong>，試用結束後按 App Store 結帳頁顯示的地區年度價格自動續訂。</li>
+        <li><strong>網哨 Pro 永久買斷（非消耗型內購）</strong>：一次性付費，永不續費，永久解鎖全部 Pro 權益。</li>
+        <li><strong>Pro 核心權益</strong>：無限台信任裝置白名單與自訂備註、歷次新增/離線裝置變動比對、路由器 7 大高危連接埠逐項風險詳解與修復指南、每日無限次頻寬體檢、全量網路巡檢檔案與 CSV 匯出，以及 100% 零廣告體驗。</li>
+      </ul>
+      <h2>2. 扣款與自動續訂規則</h2>
+      <ul>
+        <li>確認購買後費用將從您的 Apple ID 帳戶扣除。</li>
+        <li>年度訂閱將在目前計費週期結束前 <strong>24 小時內</strong> 自動續訂並扣費，除非您提前至少 24 小時關閉自動續訂。</li>
+        <li>免費試用期間若未使用完即購買其他方案，未使用的試用時長將依 Apple 規則自動失效。</li>
+      </ul>
+      <h2>3. 管理訂閱、取消與恢復購買</h2>
+      <ul>
+        <li>開啟 iPhone「設定」→ 點擊頂部 Apple 帳戶 →「訂閱項目」→ 選擇 <strong>網哨（NetSentry）</strong> 即可隨時管理或取消自動續訂。</li>
+        <li>更換裝置或重裝應用後，可在應用內「系統設定 → 恢復 Pro 版本」一鍵恢復已購權益，亦可兌換 Apple 官方優惠碼。</li>
+        <li>退款由 Apple 統一審核處理，可透過 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 提交申請。</li>
+      </ul>
+      <h2>4. 聯絡我們</h2>
+      <p>如對訂閱或帳單有任何疑問，請聯絡：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+    </div>
+
+    <div data-lang="en">
+      <span class="badge">NETSENTRY PRO</span>
+      <h1>Subscription Information</h1>
+      <div class="meta">Effective Date: 2026-12 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. Plans &amp; Pro Benefits</h2>
+      <ul>
+        <li><strong>NetSentry Pro Yearly (Auto-Renewable Subscription)</strong>: Eligible first-time subscribers receive a <strong>3-day free trial</strong>, followed by annual billing at the regional price shown on the App Store payment sheet.</li>
+        <li><strong>NetSentry Pro Lifetime (One-Time Purchase)</strong>: Pay once, never renews, permanently unlocks all Pro features.</li>
+        <li><strong>Included Pro Features</strong>: Unlimited trusted device whitelist &amp; custom notes, join/depart device diff history, full 7-port router risk breakdown &amp; remediation guides, unlimited daily bandwidth audits, full per-network archive with CSV export, and a 100% ad-free experience.</li>
+      </ul>
+      <h2>2. Billing &amp; Auto-Renewal</h2>
+      <ul>
+        <li>Payment is charged to your Apple Account upon confirmation of purchase.</li>
+        <li>Yearly subscriptions automatically renew within <strong>24 hours</strong> prior to the end of the current billing period unless auto-renew is turned off at least 24 hours before the period ends.</li>
+        <li>Any unused portion of a free trial period is forfeited when purchasing another subscription where applicable under Apple rules.</li>
+      </ul>
+      <h2>3. Managing, Canceling &amp; Restoring</h2>
+      <ul>
+        <li>Manage or cancel anytime in iOS <strong>Settings → Apple Account → Subscriptions → NetSentry</strong>.</li>
+        <li>Use <strong>Settings → Restore Pro</strong> inside NetSentry to restore active purchases on new or reinstalled devices, or redeem an Apple Offer Code.</li>
+        <li>Refund requests are handled directly by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+      </ul>
+      <h2>4. Contact</h2>
+      <p>Questions about subscriptions or billing? Email us at <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+    </div>
+
+    <div data-lang="ar">
+      <span class="badge">NETSENTRY PRO</span>
+      <h1>تفاصيل الاشتراك</h1>
+      <div class="meta">تاريخ السريان: 2026-12 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. الخطط ومزايا Pro</h2>
+      <ul>
+        <li><strong>اشتراك NetSentry Pro السنوي (متجدد تلقائياً)</strong>: يحصل المشتركون الجدد المؤهلون على <strong>تجربة مجانية لمدة 3 أيام</strong>، يليها تجديد سنوي بالسعر الإقليمي المعروض في شاشة الدفع على App Store.</li>
+        <li><strong>NetSentry Pro مدى الحياة (شراء لمرة واحدة)</strong>: دفعة واحدة بدون تجديد، تفتح جميع ميزات Pro بشكل دائم.</li>
+        <li><strong>مزايا Pro</strong>: قائمة أجهزة موثوقة غير محدودة مع ملاحظات مخصصة، مقارنة الأجهزة المنضمة والمنقطعة، تفاصيل مخاطر 7 منافذ للموجه وخطوات الإصلاح، فحوصات سرعة يومية بلا حدود، أرشيف كامل لكل شبكة مع تصدير CSV، وتجربة خالية من الإعلانات 100%.</li>
+      </ul>
+      <h2>2. الفوترة والتجديد التلقائي</h2>
+      <ul>
+        <li>يتم خصم المبلغ من حساب Apple الخاص بك عند تأكيد الشراء.</li>
+        <li>يتجدد الاشتراك السنوي تلقائياً خلال <strong>24 ساعة</strong> قبل نهاية الفترة الحالية ما لم يتم إيقاف التجديد التلقائي قبل 24 ساعة على الأقل.</li>
+      </ul>
+      <h2>3. إدارة الاشتراك والإلغاء والاستعادة</h2>
+      <ul>
+        <li>يمكنك الإدارة أو الإلغاء في أي وقت عبر <strong>الإعدادات → حساب Apple → الاشتراكات → NetSentry</strong>.</li>
+        <li>استخدم خيار <strong>استعادة Pro</strong> داخل إعدادات التطبيق لاستعادة المشتريات على جهاز جديد أو بعد إعادة التثبيت.</li>
+        <li>تتم معالجة طلبات الاسترداد مباشرة عبر Apple على <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+      </ul>
+      <h2>4. التواصل</h2>
+      <p>لأي استفسار حول الاشتراك أو الفوترة، تواصل معنا عبر: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+    </div>
+
+    <div data-lang="ms">
+      <span class="badge">NETSENTRY PRO</span>
+      <h1>Maklumat Langganan</h1>
+      <div class="meta">Tarikh Berkuat Kuasa: 2026-12 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. Pelan &amp; Kelebihan Pro</h2>
+      <ul>
+        <li><strong>NetSentry Pro Tahunan (Langganan Pembaharuan Automatik)</strong>: Pelanggan kali pertama yang layak menikmati <strong>percubaan percuma 3 hari</strong>, diikuti bil tahunan mengikut harga serantau yang dipaparkan di App Store.</li>
+        <li><strong>NetSentry Pro Seumur Hidup (Pembelian Sekali Sahaja)</strong>: Bayar sekali, tidak diperbaharui, membuka semua ciri Pro secara kekal.</li>
+        <li><strong>Ciri Pro Termasuk</strong>: Senarai putih peranti dipercayai tanpa had &amp; nota tersuai, perbandingan peranti masuk/keluar, pecahan risiko penuh 7 port penghala &amp; panduan pembaikan, audit lebar jalur harian tanpa had, arkib penuh mengikut rangkaian dengan eksport CSV, dan pengalaman 100% bebas iklan.</li>
+      </ul>
+      <h2>2. Pengebilan &amp; Pembaharuan Automatik</h2>
+      <ul>
+        <li>Bayaran akan dicaj ke Akaun Apple anda selepas pengesahan pembelian.</li>
+        <li>Langganan tahunan diperbaharui secara automatik dalam tempoh <strong>24 jam</strong> sebelum tamat tempoh semasa melainkan pembaharuan automatik dimatikan sekurang-kurangnya 24 jam sebelum tamat tempoh.</li>
+      </ul>
+      <h2>3. Urus, Batal &amp; Pulihkan Pembelian</h2>
+      <ul>
+        <li>Urus atau batal bila-bila masa melalui iOS <strong>Tetapan → Akaun Apple → Langganan → NetSentry</strong>.</li>
+        <li>Gunakan <strong>Tetapan → Pulihkan Pro</strong> dalam aplikasi untuk menyegerakkan pembelian aktif pada peranti baharu atau selepas pemasangan semula.</li>
+        <li>Permintaan bayaran balik diuruskan terus oleh Apple melalui <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+      </ul>
+      <h2>4. Hubungi Kami</h2>
+      <p>Ada soalan tentang langganan atau bil? E-mel kami di <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["zh-Hans", "zh-Hant", "en", "ar", "ms"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        if (s.indexOf("ar") === 0) return "ar";
+        if (s.indexOf("ms") === 0) return "ms";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.documentElement.dir = (code === "ar") ? "rtl" : "ltr";
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === code);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("lang") ? normalize(params.get("lang")) : normalize(navigator.language);
+      setLang(initial);
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
