@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimByte — Terms of Use | 用户协议</title>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --subtle: #eef1f6;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: rgba(17, 24, 39, 0.08);
+      --accent: #0a84ff;
+      --note-bg: rgba(10, 132, 255, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #151821;
+        --subtle: #1e2230;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: rgba(255, 255, 255, 0.08);
+        --accent: #3b9eff;
+        --note-bg: rgba(59, 158, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 12px 10px 32px; }
+      .container { padding: 20px 16px; border-radius: 14px; }
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav a {
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+    }
+    .nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 24px 0 8px;
+    }
+    p, li {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 6px; }
+    .meta {
+      background: var(--note-bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .meta p { margin: 4px 0; font-size: 0.9rem; }
+    .muted { color: var(--muted); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--subtle);
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    a { color: var(--accent); }
+    [data-lang="zh"] { display: none; }
+    html[data-active-lang="zh"] [data-lang="en"] { display: none; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <nav class="nav" aria-label="Legal Navigation">
+        <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="zh">隐私政策</span>
+        </a>
+        <a class="active" href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">
+          <span data-lang="en">Terms of Use</span>
+          <span data-lang="zh">用户协议</span>
+        </a>
+        <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">
+          <span data-lang="en">Subscription Terms</span>
+          <span data-lang="zh">订阅说明</span>
+        </a>
+      </nav>
+      <button id="langToggle" class="lang-btn" type="button" onclick="toggleLang()">简体中文</button>
+    </div>
+
+    <!-- ENGLISH -->
+    <article data-lang="en">
+      <h1>Terms of Use for TrimByte</h1>
+      <div class="meta">
+        <p><strong>Effective Date:</strong> December 5, 2026</p>
+        <p><strong>Developer:</strong> WHA CHAN ("we", "us", or "our")</p>
+        <p><strong>App:</strong> TrimByte (iOS)</p>
+        <!-- TODO before release: Confirm or replace support@trimbyte.app with your active support email -->
+        <p><strong>Contact:</strong> <a href="mailto:support@trimbyte.app">support@trimbyte.app</a> <span class="muted">(Please confirm active support email before publishing)</span></p>
+      </div>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By downloading, installing, or using <strong>TrimByte</strong> ("the App"), you agree to be bound by these Terms of Use ("Terms") and our <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">Privacy Policy</a>. If you do not agree to these Terms, do not use the App. For purchases made through the Apple App Store, Apple's Standard Licensed Application End User License Agreement (EULA) also applies.</p>
+
+      <h2>2. Description of Service</h2>
+      <p>TrimByte is an on-device utility for iPhone that helps you identify duplicate/similar photos, blurry shots, screenshots, and large videos, and compress videos locally using Apple's native media frameworks.</p>
+
+      <h2>3. User Responsibility &amp; Data Safety</h2>
+      <ul>
+        <li><strong>You Control Deletions:</strong> TrimByte provides suggestions (such as duplicate groups or blurry photo candidates), but <strong>you are solely responsible</strong> for reviewing and confirming which photos or videos to delete or compress.</li>
+        <li><strong>30-Day Recovery Window:</strong> Deleted items are moved to Apple Photos' <strong>Recently Deleted</strong> album for up to 30 days before permanent removal by iOS, unless you manually empty Recently Deleted.</li>
+        <li><strong>Original Video Replacement:</strong> When compressing a video, TrimByte saves the compressed copy to your Photo Library first and asks for your explicit confirmation before deleting the original video. Please verify the compressed output before permanently removing the original.</li>
+      </ul>
+
+      <h2>4. Free Tier &amp; TrimByte Pro Purchases</h2>
+      <ul>
+        <li><strong>Free Tier:</strong> New users receive a limited free allowance (15 photo cleanups and 1 video compression) to evaluate TrimByte before purchasing.</li>
+        <li><strong>TrimByte Pro Options:</strong>
+          <ul>
+            <li><strong>Pro Yearly</strong> (<code>pro_yearly</code>): Auto-renewing annual subscription ($29.99/year in the US; local pricing shown in-app), which may include a 3-day free trial for eligible Apple Accounts.</li>
+            <li><strong>Pro Monthly</strong> (<code>pro_monthly</code>): Auto-renewing monthly subscription ($6.99/month in the US; local pricing shown in-app).</li>
+            <li><strong>Pro Lifetime</strong> (<code>pro_lifetime</code>): One-time non-consumable purchase ($59.99 in the US; local pricing shown in-app) unlocking Pro features for the lifetime of the App.</li>
+          </ul>
+        </li>
+        <li><strong>Family Sharing:</strong> Qualifying TrimByte Pro plans support Apple Family Sharing as configured in the App Store.</li>
+      </ul>
+
+      <h2>5. Auto-Renewing Subscription Terms</h2>
+      <p>For full plan pricing and App Store Guideline 3.1.2 disclosures, see our <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">Subscription Terms</a>.</p>
+      <ul>
+        <li><strong>Payment:</strong> Payment will be charged to your Apple ID account at confirmation of purchase (or at the end of the free trial period, if eligible and not canceled beforehand).</li>
+        <li><strong>Auto-Renewal:</strong> Subscriptions automatically renew unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>.</li>
+        <li><strong>Renewal Charge:</strong> Your account will be charged for renewal within 24 hours prior to the end of the current period at the applicable plan rate.</li>
+        <li><strong>Managing &amp; Canceling:</strong> You can manage or cancel your subscription at any time in <strong>iOS Settings &rarr; [Your Name] &rarr; Subscriptions</strong> or via the <strong>Manage Subscription</strong> option inside TrimByte Settings.</li>
+        <li><strong>Free Trial Forfeiture:</strong> Any unused portion of a free trial period, if offered, will be forfeited when you purchase a subscription or non-consumable plan, where applicable.</li>
+        <li><strong>Refunds:</strong> All payments are handled by Apple. Refund requests must be submitted directly to Apple at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+      </ul>
+
+      <h2>6. Intellectual Property</h2>
+      <p>All software, visual design, icons, trademarks, and content in TrimByte (excluding your personal photos and videos) are owned by WHA CHAN and protected by applicable intellectual property laws. You retain 100% ownership of all photos and videos on your device.</p>
+
+      <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <p>TrimByte is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of any kind, express or implied. To the maximum extent permitted by applicable law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data or media resulting from your use of the App.</p>
+
+      <h2>8. Changes to These Terms</h2>
+      <p>We reserve the right to update these Terms at any time. Continued use of TrimByte after changes are posted constitutes acceptance of the revised Terms.</p>
+
+      <h2>9. Contact</h2>
+      <!-- TODO before release: Confirm or replace support@trimbyte.app with your active support email -->
+      <p>For support or legal inquiries, contact:<br />
+      <strong>Email:</strong> <a href="mailto:support@trimbyte.app">support@trimbyte.app</a><br />
+      <strong>Website:</strong> <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">https://pandatranslate.github.io/trimbyte-terms-of-use.html</a></p>
+    </article>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <article data-lang="zh">
+      <h1>TrimByte 用户协议（Terms of Use）</h1>
+      <div class="meta">
+        <p><strong>生效日期：</strong>2026 年 12 月 5 日</p>
+        <p><strong>开发者：</strong>WHA CHAN（独立 iOS 开发者）</p>
+        <p><strong>应用名称：</strong>TrimByte</p>
+        <!-- 上线前请确认或替换 support@trimbyte.app 为你的实际可用客服邮箱 -->
+        <p><strong>联系邮箱：</strong><a href="mailto:support@trimbyte.app">support@trimbyte.app</a> <span class="muted">（上线前请替换为你的实际可用客服邮箱）</span></p>
+      </div>
+
+      <h2>1. 协议接受</h2>
+      <p>下载、安装或使用 <strong>TrimByte</strong>（以下简称“本应用”），即表示你同意受本《用户协议》及<a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">《隐私政策》</a>的约束；通过 Apple App Store 获取本应用时，同时适用苹果公司《标准许可应用程序最终用户许可协议（Standard EULA）》。</p>
+
+      <h2>2. 服务内容与用户责任</h2>
+      <ul>
+        <li>本应用提供纯本地 iPhone 照片整理（重复、相似、模糊、截图、按月滑动清理）及本地 HEVC/HDR 视频压缩功能。</li>
+        <li><strong>删除与压缩确认责任：</strong>本应用仅提供清理建议，<strong>你应对最终确认删除或压缩的媒体文件自行负责</strong>。删除的文件会先进入苹果「最近删除」保留 30 天；压缩视频会先将新视频写入相册，再由你确认是否删除原视频。</li>
+      </ul>
+
+      <h2>3. 免费额度与 Pro 会员服务</h2>
+      <ul>
+        <li><strong>免费体验额度：</strong>未订阅用户可免费体验 15 张照片清理与 1 个视频压缩。</li>
+        <li><strong>TrimByte Pro 方案</strong>（具体以 App Store 实时展示价格与本地货币为准，完整说明请参阅<a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">《订阅条款说明》</a>）：
+          <ul>
+            <li><strong>年度会员（<code>pro_yearly</code>）：</strong>自动续费年订阅（美区参考价 $29.99/年，符合条件的新账号享 3 天免费试用），支持家人共享。</li>
+            <li><strong>月度会员（<code>pro_monthly</code>）：</strong>自动续费月订阅（美区参考价 $6.99/月），支持家人共享。</li>
+            <li><strong>终身买断（<code>pro_lifetime</code>）：</strong>一次性非消耗型内购（美区参考价 $59.99），永久解锁全部 Pro 功能，支持家人共享。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>4. 知识产权与免责声明</h2>
+      <p>本应用的代码、界面设计、图标及商标（不包括你的个人照片与视频）归 WHA CHAN 所有；你对你设备上的所有媒体内容保留 100% 所有权。本应用按“现状”提供，在适用法律允许的最大范围内，开发者不对因使用或误操作导致的间接损失或数据丢失承担赔偿责任。</p>
+
+      <h2>5. 联系方式</h2>
+      <!-- 上线前请确认或替换 support@trimbyte.app 为你的实际可用客服邮箱 -->
+      <p>如有支持或法务咨询，请联系：<a href="mailto:support@trimbyte.app">support@trimbyte.app</a><br />
+      <strong>网址：</strong><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">https://pandatranslate.github.io/trimbyte-terms-of-use.html</a></p>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('trimbyte_legal_lang');
+      var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+      applyLang(initial);
+    })();
+    function applyLang(lang) {
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+      var btn = document.getElementById('langToggle');
+      if (btn) btn.textContent = lang === 'zh' ? 'English' : '简体中文';
+      localStorage.setItem('trimbyte_legal_lang', lang);
+    }
+    function toggleLang() {
+      var current = document.documentElement.getAttribute('data-active-lang') || 'en';
+      applyLang(current === 'zh' ? 'en' : 'zh');
+    }
+  </script>
+</body>
+</html>

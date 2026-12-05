@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimByte — Subscription Terms | 订阅条款说明</title>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --subtle: #eef1f6;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: rgba(17, 24, 39, 0.08);
+      --accent: #0a84ff;
+      --note-bg: rgba(10, 132, 255, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #151821;
+        --subtle: #1e2230;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: rgba(255, 255, 255, 0.08);
+        --accent: #3b9eff;
+        --note-bg: rgba(59, 158, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 12px 10px 32px; }
+      .container { padding: 20px 16px; border-radius: 14px; }
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav a {
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+    }
+    .nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 24px 0 8px;
+    }
+    p, li {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    ol, ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    .meta {
+      background: var(--note-bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .meta p { margin: 4px 0; font-size: 0.9rem; }
+    .muted { color: var(--muted); }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--subtle);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    blockquote {
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--subtle);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--subtle);
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    a { color: var(--accent); }
+    [data-lang="zh"] { display: none; }
+    html[data-active-lang="zh"] [data-lang="en"] { display: none; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <nav class="nav" aria-label="Legal Navigation">
+        <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="zh">隐私政策</span>
+        </a>
+        <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">
+          <span data-lang="en">Terms of Use</span>
+          <span data-lang="zh">用户协议</span>
+        </a>
+        <a class="active" href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">
+          <span data-lang="en">Subscription Terms</span>
+          <span data-lang="zh">订阅说明</span>
+        </a>
+      </nav>
+      <button id="langToggle" class="lang-btn" type="button" onclick="toggleLang()">简体中文</button>
+    </div>
+
+    <!-- ENGLISH -->
+    <article data-lang="en">
+      <h1>TrimByte Subscription Terms &amp; App Store 3.1.2 Disclosure</h1>
+      <div class="meta">
+        <p><strong>Effective Date:</strong> December 5, 2026</p>
+        <p><strong>Developer:</strong> WHA CHAN</p>
+        <p><strong>Related Policies:</strong> <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">Terms of Use</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">Privacy Policy</a></p>
+        <!-- TODO before release: Confirm or replace support@trimbyte.app with your active support email -->
+        <p><strong>Contact:</strong> <a href="mailto:support@trimbyte.app">support@trimbyte.app</a> <span class="muted">(Please confirm active support email before publishing)</span></p>
+      </div>
+
+      <h2>1. Plans &amp; Pricing (US Storefront Reference)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Product ID</th>
+              <th>Type</th>
+              <th>Price (US)</th>
+              <th>Intro Offer</th>
+              <th>Family Sharing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pro Yearly</strong></td>
+              <td><code>pro_yearly</code></td>
+              <td>Auto-Renewable Subscription (1 Year)</td>
+              <td>$29.99 / year</td>
+              <td>3-Day Free Trial (eligible accounts)</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>Pro Monthly</strong></td>
+              <td><code>pro_monthly</code></td>
+              <td>Auto-Renewable Subscription (1 Month)</td>
+              <td>$6.99 / month</td>
+              <td>None</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>Pro Lifetime</strong></td>
+              <td><code>pro_lifetime</code></td>
+              <td>Non-Consumable (One-Time)</td>
+              <td>$59.99</td>
+              <td>N/A</td>
+              <td>Yes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted"><em>Note: Exact prices and currency are dynamically fetched from Apple StoreKit 2 and displayed in your local App Store currency.</em></p>
+
+      <h2>2. Subscription &amp; Billing Terms (Public Disclosure)</h2>
+      <ol>
+        <li><strong>Free Trial Eligibility:</strong> Only Apple Accounts that qualify for an introductory offer under Apple StoreKit 2 rules (<code>product.subscription.isEligibleForIntroOffer</code>) are shown the 3-day free trial on the Pro Yearly plan. Users who have previously used a trial are shown standard billing copy with no trial promise.</li>
+        <li><strong>Billing Timing:</strong> Payment is charged to the user's Apple ID account upon confirmation of purchase, or after the 3-day free trial ends if not canceled at least 24 hours prior.</li>
+        <li><strong>Automatic Renewal:</strong> Subscriptions renew automatically at the end of each billing cycle (1 year for Pro Yearly; 1 month for Pro Monthly) unless canceled at least 24 hours before the end of the current period.</li>
+        <li><strong>How to Cancel:</strong> Users may cancel at any time in <strong>iOS Settings &rarr; Apple Account &rarr; Subscriptions</strong>, or directly from <strong>TrimByte &rarr; Settings &rarr; Manage Subscription</strong> (which opens Apple's native subscription management sheet).</li>
+        <li><strong>Restore Purchases:</strong> Users can restore active subscriptions or Lifetime purchases on any device signed into the same Apple ID via the <strong>Restore Purchases</strong> button on the Paywall or Settings screen.</li>
+        <li><strong>Refund Policy:</strong> All transactions are processed by Apple Inc. Refund requests are governed by Apple's refund policies at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">https://reportaproblem.apple.com/</a>.</li>
+      </ol>
+
+      <h2>3. In-App Disclosure Copy</h2>
+      <blockquote>Payment will be charged to your Apple ID account at confirmation of purchase. Subscription automatically renews unless canceled at least 24 hours before the end of the current period.</blockquote>
+    </article>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <article data-lang="zh">
+      <h1>TrimByte 自动续费订阅条款说明（App Store 3.1.2 合规披露）</h1>
+      <div class="meta">
+        <p><strong>生效日期：</strong>2026 年 12 月 5 日</p>
+        <p><strong>开发者：</strong>WHA CHAN（独立 iOS 开发者）</p>
+        <p><strong>相关条款：</strong><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">《用户协议》</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">《隐私政策》</a></p>
+        <!-- 上线前请确认或替换 support@trimbyte.app 为你的实际可用客服邮箱 -->
+        <p><strong>联系邮箱：</strong><a href="mailto:support@trimbyte.app">support@trimbyte.app</a> <span class="muted">（上线前请替换为你的实际可用客服邮箱）</span></p>
+      </div>
+
+      <h2>1. 会员方案与参考价格</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方案名称</th>
+              <th>商品 ID</th>
+              <th>类型</th>
+              <th>美区参考价</th>
+              <th>首购优惠</th>
+              <th>家人共享</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>年度会员</strong></td>
+              <td><code>pro_yearly</code></td>
+              <td>自动续费年订阅（1 年）</td>
+              <td>$29.99 / 年</td>
+              <td>3 天免费试用（仅限符合条件的新账号）</td>
+              <td>支持</td>
+            </tr>
+            <tr>
+              <td><strong>月度会员</strong></td>
+              <td><code>pro_monthly</code></td>
+              <td>自动续费月订阅（1 个月）</td>
+              <td>$6.99 / 月</td>
+              <td>无</td>
+              <td>支持</td>
+            </tr>
+            <tr>
+              <td><strong>终身买断</strong></td>
+              <td><code>pro_lifetime</code></td>
+              <td>一次性非消耗型内购</td>
+              <td>$59.99</td>
+              <td>不适用</td>
+              <td>支持</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted"><em>说明：具体价格与币种由苹果 StoreKit 2 实时拉取，并以 App Store 本地实际展示金额为准。</em></p>
+
+      <h2>2. 自动续费与扣款规则</h2>
+      <ol>
+        <li><strong>付款方式：</strong>确认购买后，费用将直接从你的 Apple ID 账户中扣除；若年度方案包含 3 天免费试用且你的账号符合试用资格，试用期内不扣费，试用结束前未取消则在试用期满时自动扣费。</li>
+        <li><strong>自动续费规则：</strong>除非在当前订阅周期结束前至少 <strong>24 小时</strong> 关闭自动续费，否则订阅将按原周期自动续订。</li>
+        <li><strong>续费扣款时间：</strong>系统会在当前订阅周期结束前 24 小时内从你的 Apple ID 账户扣取下一周期费用。</li>
+        <li><strong>管理与取消订阅：</strong>你可随时前往 <strong>iPhone「设置」&rarr; 顶部「Apple 账户」&rarr;「订阅」</strong>，或在本应用 <strong>「设置」&rarr;「管理订阅」</strong> 中取消或更改订阅方案。</li>
+        <li><strong>恢复购买：</strong>更换设备或重装应用后，可在付费墙或设置页点击<strong>「恢复购买」</strong>免费恢复已购权益。</li>
+        <li><strong>退款说明：</strong>所有内购款项均由 Apple 收取与管理，如需申请退款，请通过苹果官方渠道 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交。</li>
+      </ol>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('trimbyte_legal_lang');
+      var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+      applyLang(initial);
+    })();
+    function applyLang(lang) {
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+      var btn = document.getElementById('langToggle');
+      if (btn) btn.textContent = lang === 'zh' ? 'English' : '简体中文';
+      localStorage.setItem('trimbyte_legal_lang', lang);
+    }
+    function toggleLang() {
+      var current = document.documentElement.getAttribute('data-active-lang') || 'en';
+      applyLang(current === 'zh' ? 'en' : 'zh');
+    }
+  </script>
+</body>
+</html>
