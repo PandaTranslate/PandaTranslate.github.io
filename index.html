@@ -1,1729 +1,433 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>WHA CHAN — Native Apple Apps &amp; Official Support</title>
-  <meta name="description" content="Official portal, product showcase, and technical support for WHA CHAN Apple apps: NetSentry, SpeedBaby, Worthy, Cantonese, and Panda Translate." />
   <meta name="color-scheme" content="light dark" />
-  <style>
-    :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --surface-subtle: #eef0f4;
-      --hairline: rgba(15, 23, 42, 0.08);
-      --hairline-strong: rgba(15, 23, 42, 0.14);
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --btn-primary-bg: #0f172a;
-      --btn-primary-fg: #ffffff;
-      --accent: #0a84ff;
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.10);
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.10);
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
-      --nav-bg: rgba(245, 246, 248, 0.82);
-      --radius-card: 18px;
-      --radius-pill: 999px;
-      --radius-btn: 12px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0b0c0e;
-        --surface: #14161a;
-        --surface-subtle: #1c1f24;
-        --hairline: rgba(255, 255, 255, 0.09);
-        --hairline-strong: rgba(255, 255, 255, 0.16);
-        --text: #f8fafc;
-        --text-secondary: #94a3b8;
-        --text-muted: #64748b;
-        --btn-primary-bg: #f8fafc;
-        --btn-primary-fg: #0b0c0e;
-        --accent: #38bdf8;
-        --amber: #f5a623;
-        --amber-soft: rgba(245, 166, 35, 0.12);
-        --emerald: #34d399;
-        --emerald-soft: rgba(52, 211, 153, 0.12);
-        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
-        --nav-bg: rgba(11, 12, 14, 0.82);
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
       }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #0b0c0e;
-      --surface: #14161a;
-      --surface-subtle: #1c1f24;
-      --hairline: rgba(255, 255, 255, 0.09);
-      --hairline-strong: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --btn-primary-bg: #f8fafc;
-      --btn-primary-fg: #0b0c0e;
-      --accent: #38bdf8;
-      --amber: #f5a623;
-      --amber-soft: rgba(245, 166, 35, 0.12);
-      --emerald: #34d399;
-      --emerald-soft: rgba(52, 211, 153, 0.12);
-      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
-      --nav-bg: rgba(11, 12, 14, 0.82);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.55;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Sticky Glass Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 60px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 650;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .icon-pill:active { transform: scale(0.97); }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 36px;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-
-    .hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      font-weight: 700;
-      max-width: 760px;
-    }
-
-    .hero p {
-      margin: 0 0 26px;
-      font-size: clamp(15px, 2.2vw, 18px);
-      color: var(--text-secondary);
-      max-width: 640px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 20px;
-      border-radius: var(--radius-btn);
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      font-size: 14px;
-      font-weight: 600;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius-btn);
-      background: var(--surface);
-      border: 1px solid var(--hairline-strong);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    /* Section Header */
-    .section {
-      padding: 28px 0 40px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .section-sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* App Matrix Grid */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-card);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .app-card.featured {
-      grid-column: span 2;
-      border-color: rgba(5, 150, 105, 0.30);
-    }
-
-    .app-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .app-icon-wrap {
-      width: 60px;
-      height: 60px;
-      border-radius: 15px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: var(--surface-subtle);
-      border: 1px solid var(--hairline);
-      display: grid;
-      place-items: center;
-    }
-
-    .app-icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .app-icon-fallback {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .app-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .app-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .app-name {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-    }
-
-    .badge.amber {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .badge.emerald {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
-
-    .app-tagline {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .app-desc {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .app-bullets {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .app-bullets li {
-      font-size: 12px;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .app-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .app-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-sm {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 0 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .btn-sm.primary {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-    }
-
-    .btn-sm.ghost {
-      background: var(--surface-subtle);
-      color: var(--text);
-    }
-
-    .app-legal-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .app-legal-links a:hover { color: var(--text); text-decoration: underline; }
-
-    /* Support Routing Cards */
-    .support-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .support-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-card);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .support-card h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .support-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .mail-link {
-      margin-top: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      min-height: 36px;
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    details.faq-item {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      padding: 14px 18px;
-    }
-
-    details.faq-item summary {
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    details.faq-item summary::-webkit-details-marker { display: none; }
-
-    details.faq-item summary::after {
-      content: "+";
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    details.faq-item[open] summary::after { content: "−"; }
-
-    details.faq-item p {
-      margin: 10px 0 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--hairline);
-      padding: 28px 0 44px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
-    /* Mobile Adaptation */
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .hero { padding: 36px 0 24px; }
-      .apps-grid, .support-grid { grid-template-columns: 1fr; }
-      .app-card.featured { grid-column: span 1; }
-      .app-footer { flex-direction: column; align-items: flex-start; }
-      .btn-primary, .btn-secondary { width: 100%; }
-    }
-  </style>
+    } catch {}
+  </script>
+  <title>WHA CHAN — SpeedBaby 测速宝与原生 Apple 应用官网</title>
+  <meta name="description" content="WHA CHAN 原生 Apple 应用工作室官网：旗舰测速与 14 合 1 网络诊断工具 SpeedBaby（测速宝），以及 ReelSlim、NetSentry、暢粵、Worthy 与 Panda Translate。" />
+  <link rel="icon" href="./icons/1332764696.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/1332764696.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">W</span>
+      <a href="#top" class="brand" aria-label="WHA CHAN">
+        <span class="brand-mark" aria-hidden="true">W</span>
         <span>WHA CHAN</span>
       </a>
+
       <nav class="nav-links" aria-label="Primary">
         <a href="#apps" data-i18n="nav.apps">应用矩阵</a>
         <a href="#support" data-i18n="nav.support">技术支持</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
         <a href="#legal" data-i18n="nav.legal">法务条款</a>
       </nav>
+
       <div class="header-controls">
-        <button id="themeToggle" class="icon-pill" type="button" aria-label="Toggle Theme">◐</button>
-                <select id="langSelect" class="icon-pill" aria-label="Language">
+        <select id="langSelect" class="lang-select" aria-label="切换语言" data-i18n-aria="a11y.lang">
           <option value="zh-Hans">简体中文</option>
           <option value="zh-Hant">繁體中文</option>
-          <option value="zh-Hant-HK">繁體 (香港)</option>
+          <option value="zh-HK">繁體 香港</option>
           <option value="en">English</option>
           <option value="ja">日本語</option>
           <option value="ko">한국어</option>
           <option value="de">Deutsch</option>
           <option value="fr">Français</option>
           <option value="es">Español</option>
-          <option value="pt-PT">Português</option>
+          <option value="pt">Português</option>
           <option value="ru">Русский</option>
           <option value="ar">العربية</option>
-          <option value="ms">Bahasa Melayu</option>
-          <option value="id">Bahasa Indonesia</option>
-          <option value="vi">Tiếng Việt</option>
-          <option value="nl">Nederlands</option>
-          <option value="fi">Suomi</option>
         </select>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换浅色或深色外观" data-i18n-aria="a11y.theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="hero-eyebrow">
-        <span class="hero-dot"></span>
-        <span data-i18n="hero.eyebrow">Apple 原生应用工作室 · 官方门户与技术支持</span>
+  <main id="top" class="container site-main">
+    <!-- Hero: WHA CHAN Studio + SpeedBaby Flagship Spotlight -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-intro">
+        <div class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">Apple 原生应用工作室</span>
+        </div>
+        <h1 id="hero-heading" class="hero-title" data-i18n="hero.title">专注网络守护与日常效率的 Apple 原生应用</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">WHA CHAN 致力于打造零广告、零追踪、隐私优先的 iOS、iPadOS 与 macOS 精品工具。由旗舰产品 SpeedBaby（测速宝）领衔，守护你的每一次连接与数字空间。</p>
       </div>
-      <h1 data-i18n="hero.title">专注网络守卫、精准测速与日常效率的原生 Apple 应用</h1>
-      <p data-i18n="hero.subtitle">WHA CHAN 致力于打造零冗余、隐私优先的 iOS 与 macOS 工具产品。在这里浏览全系列已上线应用、获取专属技术支持或查阅订阅与隐私条款。</p>
-      <div class="hero-actions">
-        <a href="#apps" class="btn-primary" data-i18n="hero.cta.apps">浏览全部应用</a>
-        <a href="#support" class="btn-secondary" data-i18n="hero.cta.support">获取技术支持</a>
+
+      <div class="flagship-shell">
+        <article class="flagship-card" id="app-speedbaby" data-app-id="1332764696">
+          <div class="flagship-main">
+            <div class="flagship-header">
+              <div class="flagship-icon">
+                <img src="./icons/1332764696.png" alt="SpeedBaby Icon" width="72" height="72" loading="eager" fetchpriority="high" />
+              </div>
+              <div class="flagship-meta">
+                <div class="badge-row">
+                  <span class="badge badge-flagship" data-i18n="flagship.badge">旗舰测速工具</span>
+                  <span class="badge badge-accent" data-i18n="flagship.platforms">iOS · iPadOS · macOS</span>
+                </div>
+                <h2 class="flagship-name" data-i18n="flagship.name">SpeedBaby · 测速宝</h2>
+                <p class="flagship-tagline" data-i18n="flagship.tagline">专业 5G / Wi-Fi 测速与 14 合 1 网络诊断工具箱</p>
+              </div>
+            </div>
+
+            <p class="flagship-desc" data-i18n="flagship.desc">毫秒级上下行吞吐测试、Ping 延迟与抖动实时分析、多节点路由诊断及 14 合 1 专业网络工具箱，助力家庭宽带、移动 5G 与网络工程师一眼看穿链路瓶颈。</p>
+
+            <div class="flagship-actions">
+              <a class="btn btn-flagship" href="https://apps.apple.com/app/id1332764696" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="flagship.cta.download">立即下载 SpeedBaby</span>
+                <span class="dir-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-secondary" href="#support" data-i18n="flagship.cta.support">技术支持与 FAQ</a>
+            </div>
+
+            <div class="flagship-legal">
+              <a href="./speedbaby_privacypolicy.html" data-i18n="legal.privacy">隐私政策</a>
+              <a href="./speedbaby_termsofservice.html" data-i18n="legal.terms">使用条款</a>
+              <a href="./speedbaby_subscription.html" data-i18n="legal.sub">订阅说明</a>
+            </div>
+          </div>
+
+          <div class="flagship-specs" aria-label="SpeedBaby Core Highlights">
+            <div class="spec-tile">
+              <span class="spec-kicker" data-i18n="flagship.spec1.k">5G / Wi-Fi 测速</span>
+              <span class="spec-value" data-i18n="flagship.spec1.v">实时上下行速率曲线</span>
+            </div>
+            <div class="spec-tile">
+              <span class="spec-kicker" data-i18n="flagship.spec2.k">延迟与抖动</span>
+              <span class="spec-value" data-i18n="flagship.spec2.v">Ping、Jitter 与丢包诊断</span>
+            </div>
+            <div class="spec-tile">
+              <span class="spec-kicker" data-i18n="flagship.spec3.k">14 合 1 工具箱</span>
+              <span class="spec-value" data-i18n="flagship.spec3.v">多节点测速与链路排查</span>
+            </div>
+            <div class="spec-tile">
+              <span class="spec-kicker" data-i18n="flagship.spec4.k">全平台原生</span>
+              <span class="spec-value" data-i18n="flagship.spec4.v">iPhone / iPad / Mac</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="apps" class="section">
+    <!-- App Matrix -->
+    <section id="apps" class="section" aria-labelledby="apps-heading">
       <div class="section-head">
-        <h2 class="section-title" data-i18n="apps.title">应用矩阵</h2>
-        <p class="section-sub" data-i18n="apps.sub">共 5 款原生 Apple 产品</p>
+        <h2 id="apps-heading" class="section-title" data-i18n="apps.title">应用矩阵</h2>
+        <p class="section-sub" data-i18n="apps.sub">全系 6 款原生 Apple 产品 · 零广告、本地优先</p>
       </div>
 
       <div class="apps-grid">
-        <!-- 1. SpeedBaby (C-Spot Featured) -->
-        <article class="app-card featured" id="app-speedbaby">
-          <div class="app-top">
-            <div class="app-icon-wrap" data-app-id="1332764696">
-              <img src="icons/1332764696.png" alt="SpeedBaby Icon" loading="eager" />
+        <!-- 1. ReelSlim (New Matrix Member) -->
+        <article class="app-card" id="app-reelslim" data-app-id="6843205181">
+          <div class="app-card-head">
+            <div class="app-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="ReelSlim Icon">
+                <defs>
+                  <linearGradient id="rsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="14" fill="url(#rsGrad)" />
+                <rect x="13" y="16" width="38" height="32" rx="7" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.92" />
+                <path d="M26 25l14 7-14 7V25z" fill="#ffffff" />
+                <path d="M18 22h4M18 32h4M18 42h4M42 22h4M42 42h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+              </svg>
             </div>
             <div class="app-meta">
-              <div class="app-title-row">
-                <h3 class="app-name" data-i18n="app.speedbaby.name">SpeedBaby · 测速宝</h3>
-                <span class="badge emerald" data-i18n="app.speedbaby.badge">旗舰测速工具</span>
-                <span class="badge">iOS &amp; macOS</span>
+              <h3 class="app-name" data-i18n="app.reelslim.name">ReelSlim</h3>
+              <div class="badge-row">
+                <span class="badge badge-indigo" data-i18n="app.reelslim.badge">新成员 · 空间与隐私</span>
+                <span class="badge">iOS</span>
               </div>
-              <p class="app-tagline" data-i18n="app.speedbaby.tagline">5G / Wi-Fi 专业网络测速与多节点诊断工具箱</p>
             </div>
           </div>
-          <p class="app-desc" data-i18n="app.speedbaby.desc">提供实时上下行速率、Ping 延迟、抖动与多节点对比测试，帮助家庭宽带与专业网络用户快速定位链路瓶颈。</p>
-          <ul class="app-bullets">
-            <li data-i18n="app.speedbaby.b1">5G / Wi-Fi 毫秒级上下行测速</li>
-            <li data-i18n="app.speedbaby.b2">Ping 延迟、抖动与丢包诊断</li>
-            <li data-i18n="app.speedbaby.b3">iPhone / iPad / Mac 多端原生支持</li>
-          </ul>
-          <div class="app-footer">
+
+          <div class="app-body">
+            <p class="app-tagline" data-i18n="app.reelslim.tagline">4K/HDR 视频照片离线压缩、智能清理与隐私保险箱</p>
+            <p class="app-desc" data-i18n="app.reelslim.desc">纯本地离线压缩 4K/HDR 视频与高清照片、智能识别重复与大文件清理相册，内置 Face ID 独立密码 AES-256 隐私保险箱。</p>
+          </div>
+
+          <div class="app-card-foot">
             <div class="app-actions">
-              <a class="btn-sm primary" href="https://apps.apple.com/app/id1332764696" target="_blank" rel="noopener" data-i18n="common.appstore">App Store 查看</a>
-              <a class="btn-sm ghost" href="#support-general" data-i18n="common.support">技术支持</a>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/id6843205181" target="_blank" rel="noopener noreferrer" data-i18n="common.appstore">App Store 下载</a>
+              <a class="btn btn-ghost" href="#support" data-i18n="common.support">技术支持</a>
+            </div>
+            <div class="app-legal-links">
+              <a href="./trimbyte-privacy-policy.html" data-i18n="legal.privacy">隐私政策</a>
+              <a href="./trimbyte-terms-of-use.html" data-i18n="legal.terms">使用条款</a>
+              <a href="./trimbyte-subscription-terms.html" data-i18n="legal.sub">订阅说明</a>
             </div>
           </div>
         </article>
 
         <!-- 2. NetSentry -->
-        <article class="app-card" id="app-netsentry">
-          <div class="app-top">
-            <div class="app-icon-wrap" data-app-id="1615177935">
-              <img src="icons/1615177935.png" alt="NetSentry Icon" loading="eager" />
+        <article class="app-card" id="app-netsentry" data-app-id="1615177935">
+          <div class="app-card-head">
+            <div class="app-icon-wrap">
+              <img src="./icons/1615177935.png" alt="NetSentry Icon" width="58" height="58" decoding="async" />
             </div>
             <div class="app-meta">
-              <div class="app-title-row">
-                <h3 class="app-name" data-i18n="app.netsentry.name">NetSentry · 网哨</h3>
-                <span class="badge amber" data-i18n="app.netsentry.badge">Wi-Fi 防蹭网守卫</span>
+              <h3 class="app-name" data-i18n="app.netsentry.name">NetSentry · 网哨</h3>
+              <div class="badge-row">
+                <span class="badge badge-amber" data-i18n="app.netsentry.badge">Wi-Fi 防蹭网守卫</span>
                 <span class="badge">iOS</span>
               </div>
-              <p class="app-tagline" data-i18n="app.netsentry.tagline">局域网设备巡检、路由器高危端口审计与纯净带宽体检</p>
             </div>
           </div>
-          <p class="app-desc" data-i18n="app.netsentry.desc">无需定位权限、无需自建后端。一键扫描局域网陌生设备、排查路由器高危开放端口与 DNS 一致性，并以纯前端公共节点进行上下行带宽体检。</p>
-          <div class="app-footer">
+
+          <div class="app-body">
+            <p class="app-tagline" data-i18n="app.netsentry.tagline">局域网设备巡检、路由器高危端口审计与带宽体检</p>
+            <p class="app-desc" data-i18n="app.netsentry.desc">无需定位权限、无需自建后端。一键扫描局域网陌生设备、排查路由器高危开放端口与 DNS 一致性。</p>
+          </div>
+
+          <div class="app-card-foot">
             <div class="app-actions">
-              <a class="btn-sm primary" href="https://apps.apple.com/app/id1615177935" target="_blank" rel="noopener" data-i18n="common.appstore">App Store 查看</a>
-              <a class="btn-sm ghost" href="#support-netsentry" data-i18n="common.support">技术支持</a>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/id1615177935" target="_blank" rel="noopener noreferrer" data-i18n="common.appstore">App Store 下载</a>
+              <a class="btn btn-ghost" href="#support" data-i18n="common.support">技术支持</a>
             </div>
             <div class="app-legal-links">
-              <a href="/sl_privacypolicy.html" data-i18n="legal.privacy">隐私政策</a>
-              <a href="/sl_termsofservice.html" data-i18n="legal.terms">用户协议</a>
-              <a href="/sl_subscription.html" data-i18n="legal.sub">订阅说明</a>
+              <a href="./sl_privacypolicy.html" data-i18n="legal.privacy">隐私政策</a>
+              <a href="./sl_termsofservice.html" data-i18n="legal.terms">使用条款</a>
+              <a href="./sl_subscription.html" data-i18n="legal.sub">订阅说明</a>
             </div>
           </div>
         </article>
 
-        <!-- 3. Worthy -->
-        <article class="app-card" id="app-worthy">
-          <div class="app-top">
-            <div class="app-icon-wrap" data-app-id="6759790914">
-              <img src="icons/6759790914.png" alt="Worthy Icon" loading="eager" />
+        <!-- 3. CantoFlow / 暢粵 -->
+        <article class="app-card" id="app-cantonese" data-app-id="6777063645">
+          <div class="app-card-head">
+            <div class="app-icon-wrap">
+              <img src="./icons/6777063645.png" alt="CantoFlow Icon" width="58" height="58" decoding="async" />
             </div>
             <div class="app-meta">
-              <div class="app-title-row">
-                <h3 class="app-name" data-i18n="app.worthy.name">Worthy · 物值</h3>
+              <h3 class="app-name" data-i18n="app.cantonese.name">暢粵 · CantoFlow</h3>
+              <div class="badge-row">
+                <span class="badge" data-i18n="app.cantonese.badge">离线语言学习</span>
                 <span class="badge">iOS</span>
               </div>
-              <p class="app-tagline" data-i18n="app.worthy.tagline">持有成本日均核算与周期订阅管家</p>
             </div>
           </div>
-          <p class="app-desc" data-i18n="app.worthy.desc">清晰记录每一件物品的日均使用成本与高频订阅支出，帮你在消费与续费前看清真实性价比。</p>
-          <div class="app-footer">
+
+          <div class="app-body">
+            <p class="app-tagline" data-i18n="app.cantonese.tagline">离线粤语学习、粤拼发音与国语转广府话</p>
+            <p class="app-desc" data-i18n="app.cantonese.desc">无网环境下亦可随时查字、听地道粤语发音，并完成普通话与广府话地道表达转换。</p>
+          </div>
+
+          <div class="app-card-foot">
             <div class="app-actions">
-              <a class="btn-sm primary" href="https://apps.apple.com/app/id6759790914" target="_blank" rel="noopener" data-i18n="common.appstore">App Store 查看</a>
-              <a class="btn-sm ghost" href="#support-general" data-i18n="common.support">技术支持</a>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/id6777063645" target="_blank" rel="noopener noreferrer" data-i18n="common.appstore">App Store 下载</a>
+              <a class="btn btn-ghost" href="#support" data-i18n="common.support">技术支持</a>
+            </div>
+            <div class="app-legal-links">
+              <a href="./CantoFlow-privacy.html" data-i18n="legal.privacy">隐私政策</a>
+              <a href="./CantoFlow-terms.html" data-i18n="legal.terms">使用条款</a>
             </div>
           </div>
         </article>
 
-        <!-- 4. Cantonese -->
-        <article class="app-card" id="app-cantonese">
-          <div class="app-top">
-            <div class="app-icon-wrap" data-app-id="6777063645">
-              <img src="icons/6777063645.png" alt="Cantonese Icon" loading="eager" />
+        <!-- 4. Worthy -->
+        <article class="app-card" id="app-worthy" data-app-id="6759790914">
+          <div class="app-card-head">
+            <div class="app-icon-wrap">
+              <img src="./icons/6759790914.png" alt="Worthy Icon" width="58" height="58" decoding="async" />
             </div>
             <div class="app-meta">
-              <div class="app-title-row">
-                <h3 class="app-name" data-i18n="app.cantonese.name">暢粵 · 离线粤语学习</h3>
+              <h3 class="app-name" data-i18n="app.worthy.name">Worthy · 物值</h3>
+              <div class="badge-row">
+                <span class="badge" data-i18n="app.worthy.badge">财务效率</span>
                 <span class="badge">iOS</span>
               </div>
-              <p class="app-tagline" data-i18n="app.cantonese.tagline">离线粤语学习、粤拼发音与国语转广府话</p>
             </div>
           </div>
-          <p class="app-desc" data-i18n="app.cantonese.desc">无网环境下亦可随时查字、听地道粤语发音并完成普通话与粤语地道表达转换。</p>
-          <div class="app-footer">
+
+          <div class="app-body">
+            <p class="app-tagline" data-i18n="app.worthy.tagline">持有成本日均核算与周期订阅管家</p>
+            <p class="app-desc" data-i18n="app.worthy.desc">清晰记录每一件物品的日均使用成本与高频订阅支出，帮你在消费与续费前看清真实性价比。</p>
+          </div>
+
+          <div class="app-card-foot">
             <div class="app-actions">
-              <a class="btn-sm primary" href="https://apps.apple.com/app/id6777063645" target="_blank" rel="noopener" data-i18n="common.appstore">App Store 查看</a>
-              <a class="btn-sm ghost" href="#support-general" data-i18n="common.support">技术支持</a>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/id6759790914" target="_blank" rel="noopener noreferrer" data-i18n="common.appstore">App Store 下载</a>
+              <a class="btn btn-ghost" href="#support" data-i18n="common.support">技术支持</a>
+            </div>
+            <div class="app-legal-links">
+              <a href="./privacy_policy.html" data-i18n="legal.privacy">隐私政策</a>
             </div>
           </div>
         </article>
 
         <!-- 5. Panda Translate -->
-        <article class="app-card" id="app-panda">
-          <div class="app-top">
-            <div class="app-icon-wrap" data-app-id="1458077707">
-              <img src="icons/1458077707.png" alt="Panda Translate Icon" loading="eager" />
+        <article class="app-card" id="app-panda" data-app-id="1458077707">
+          <div class="app-card-head">
+            <div class="app-icon-wrap">
+              <img src="./icons/1458077707.png" alt="Panda Translate Icon" width="58" height="58" decoding="async" />
             </div>
             <div class="app-meta">
-              <div class="app-title-row">
-                <h3 class="app-name" data-i18n="app.panda.name">Panda Translate · 熊猫翻译</h3>
+              <h3 class="app-name" data-i18n="app.panda.name">Panda Translate · 熊猫翻译</h3>
+              <div class="badge-row">
+                <span class="badge" data-i18n="app.panda.badge">多语翻译</span>
                 <span class="badge">iOS</span>
               </div>
-              <p class="app-tagline" data-i18n="app.panda.tagline">轻量多语种实时文本与语音翻译助手</p>
             </div>
           </div>
-          <p class="app-desc" data-i18n="app.panda.desc">面向旅行、学习与日常沟通的多语言翻译工具，界面简洁直观、开箱即用。</p>
-          <div class="app-footer">
+
+          <div class="app-body">
+            <p class="app-tagline" data-i18n="app.panda.tagline">轻量多语种实时文本与语音翻译助手</p>
+            <p class="app-desc" data-i18n="app.panda.desc">面向旅行、学习与日常沟通的多语言翻译工具，界面简洁直观、开箱即用。</p>
+          </div>
+
+          <div class="app-card-foot">
             <div class="app-actions">
-              <a class="btn-sm primary" href="https://apps.apple.com/app/id1458077707" target="_blank" rel="noopener" data-i18n="common.appstore">App Store 查看</a>
-              <a class="btn-sm ghost" href="#support-general" data-i18n="common.support">技术支持</a>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/id1458077707" target="_blank" rel="noopener noreferrer" data-i18n="common.appstore">App Store 下载</a>
+              <a class="btn btn-ghost" href="#support" data-i18n="common.support">技术支持</a>
+            </div>
+            <div class="app-legal-links">
+              <a href="./privacy_policy.html" data-i18n="legal.privacy">隐私政策</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Studio Privacy Promise Card (Balances 3x2 / 2x3 Bento Grid) -->
+        <article class="app-card promise-card" aria-labelledby="promise-heading">
+          <div class="app-card-head">
+            <div class="app-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="58" height="58">
+                <rect width="64" height="64" rx="14" fill="currentColor" opacity="0.08" />
+                <path d="M32 14l15 6v11c0 9.6-6.4 18.2-15 21-8.6-2.8-15-11.4-15-21V20l15-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+                <path d="M25.5 32.5l4.5 4.5 8.5-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="app-meta">
+              <h3 id="promise-heading" class="app-name" data-i18n="promise.title">WHA CHAN 隐私与体验承诺</h3>
+              <div class="badge-row">
+                <span class="badge badge-flagship" data-i18n="promise.badge">本地优先</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-body">
+            <ul class="promise-list">
+              <li><span class="promise-check" aria-hidden="true">✓</span><span data-i18n="promise.p1">零第三方广告与跨应用追踪 SDK</span></li>
+              <li><span class="promise-check" aria-hidden="true">✓</span><span data-i18n="promise.p2">核心诊断、压缩与加密全部在设备本地完成</span></li>
+              <li><span class="promise-check" aria-hidden="true">✓</span><span data-i18n="promise.p3">原生 Swift / Apple 平台设计，轻快省电</span></li>
+            </ul>
+          </div>
+
+          <div class="app-card-foot">
+            <div class="app-actions">
+              <a class="btn btn-secondary" href="#support" data-i18n="promise.cta">查看隐私与支持</a>
+            </div>
+            <div class="app-legal-links">
+              <a href="./privacy_policy.html" data-i18n="legal.privacy">隐私政策</a>
+              <a href="./app-ads.txt">app-ads.txt</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="support" class="section">
+    <!-- Support & Exclusive Native FAQ Accordion -->
+    <section id="support" class="section" aria-labelledby="support-heading">
       <div class="section-head">
-        <h2 class="section-title" data-i18n="support.title">技术支持与联系分流</h2>
-        <p class="section-sub" data-i18n="support.sub">工作日 24–48 小时内邮件回复</p>
+        <h2 id="support-heading" class="section-title" data-i18n="support.title">技术支持与 FAQ 中心</h2>
+        <p class="section-sub" data-i18n="support.sub">App Store 官方支持中心 · 工作日 24–48 小时内回复</p>
       </div>
 
-      <div class="support-grid">
-        <div class="support-card" id="support-general">
-          <h3 data-i18n="support.gen.title">SpeedBaby（测速宝）与全线产品支持</h3>
-          <p data-i18n="support.gen.desc">SpeedBaby（测速宝）、Worthy（物值）、暢粵、Panda Translate 的功能反馈、Bug 报告与商务合作，请联系工作室支持邮箱。</p>
-          <a class="mail-link" href="mailto:speedbaby@foxmail.com?subject=SpeedBaby%20%26%20App%20Support">✉️ speedbaby@foxmail.com</a>
+      <div class="support-layout">
+        <div id="faq" class="faq-list" role="region" aria-labelledby="support-heading">
+          <details class="faq-item" name="wha-faq" open>
+            <summary data-i18n="faq.q1">SpeedBaby 测速为什么需要本地网络 / 位置权限？</summary>
+            <p class="faq-answer" data-i18n="faq.a1">在 iOS 系统中，读取当前连接的 Wi-Fi 名称（SSID）、网关信息与局域网诊断节点需要系统级「本地网络」或「位置」权限。该权限仅在您的设备本地用于网络测速与诊断，SpeedBaby 绝不收集、存储或上传您的位置与网络隐私。</p>
+          </details>
+
+          <details class="faq-item" name="wha-faq">
+            <summary data-i18n="faq.q2">如何恢复已购买的 Pro 会员或管理/取消订阅？</summary>
+            <p class="faq-answer" data-i18n="faq.a2">所有内购与订阅均由 Apple App Store 官方结算。更换设备或重装后，请在应用内订阅页点击「恢复购买」即可同步权益；如需管理或取消续费，请前往 iOS「设置 → Apple 账户 → 订阅」操作（请在周期结束前至少 24 小时取消）。</p>
+          </details>
+
+          <details class="faq-item" name="wha-faq">
+            <summary data-i18n="faq.q3">WHA CHAN 旗下应用会收集个人数据或植入广告吗？</summary>
+            <p class="faq-answer" data-i18n="faq.a3">不会。WHA CHAN 全系产品坚持零广告、零第三方追踪、本地优先原则。无论是网络诊断记录、相册压缩还是隐私加密，核心处理均在您的设备本地完成，不向外部服务器上传个人文件或隐私数据。</p>
+          </details>
+
+          <details class="faq-item" name="wha-faq">
+            <summary data-i18n="faq.q4">ReelSlim 压缩或清理后原图能找回吗？</summary>
+            <p class="faq-answer" data-i18n="faq.a4">可以。通过 ReelSlim 替换或清理的原视频与原照片会进入 iOS 系统相册的「最近删除」相簿并保留 30 天。在确认压缩画质满意前，您随时可以在系统「照片 → 最近删除」中一键还原原文件。</p>
+          </details>
+
+          <details class="faq-item" name="wha-faq">
+            <summary data-i18n="faq.q5">ReelSlim 隐私保险箱卸载 App 前需要注意什么？</summary>
+            <p class="faq-answer" data-i18n="faq.a5">ReelSlim 隐私保险箱采用设备本地 AES-256 加密与 Face ID / 独立密码保护，绝不将您的私密文件上传至任何云端服务器。因此卸载 App 会同时清除本地沙盒内的加密数据，卸载或更换设备前请务必先将保险箱内文件导出备份。</p>
+          </details>
         </div>
 
-        <div class="support-card" id="support-netsentry">
-          <h3 data-i18n="support.ns.title">NetSentry（网哨）专项支持</h3>
-          <p data-i18n="support.ns.desc">针对 Wi-Fi 防蹭网扫描、路由器端口体检、本地网络权限、Pro 订阅或隐私数据导出问题，请直接联系 NetSentry 专属支持邮箱。</p>
-          <a class="mail-link" href="mailto:speedline@foxmail.com?subject=NetSentry%20Support">✉️ speedline@foxmail.com</a>
-        </div>
-      </div>
+        <aside class="support-stack">
+          <div class="support-card support-card-primary" id="support-general">
+            <h3 data-i18n="support.card.title">官方邮件支持</h3>
+            <p data-i18n="support.card.desc">针对 SpeedBaby（测速宝）、ReelSlim、暢粵、Worthy 及 Panda Translate 的功能反馈、订阅协助与 Bug 报告，欢迎直接发邮件联系。</p>
+            <div class="email-display">speedbaby@foxmail.com</div>
+            <div class="support-actions">
+              <a class="btn btn-primary" href="mailto:speedbaby@foxmail.com?subject=WHA%20CHAN%20App%20Support" data-i18n="support.btn.mail">发送邮件支持</a>
+              <button id="copyEmailBtn" class="btn btn-secondary" type="button" data-i18n="support.btn.copy">一键复制邮箱</button>
+            </div>
+          </div>
 
-      <div id="faq" class="faq-list">
-        <details class="faq-item">
-          <summary data-i18n="faq.q1">如何管理自动续费、取消 3 天免费试用或恢复购买？</summary>
-          <p data-i18n="faq.a1">所有应用内购均由 Apple App Store 官方结算。您可随时在 iPhone「设置 → Apple ID → 订阅」中取消或管理续费（请在试用到期前至少 24 小时操作）。更换设备或重装后，只需在应用内购页点击「恢复购买」即可同步原有权益。</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="faq.q2">NetSentry（网哨）为什么需要「本地网络」权限？会上传我的隐私吗？</summary>
-          <p data-i18n="faq.a2">「本地网络」权限仅用于在您的手机本地发现同一局域网内的路由器与在线设备，以便识别陌生设备或高危开放端口。NetSentry 不请求位置（GPS）权限，也没有自建后台服务器，所有巡检记录与白名单仅保存在您的设备本地。</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="faq.q3">提交问题反馈时建议附带哪些信息？</summary>
-          <p data-i18n="faq.a3">发送邮件时请附上应用名称、设备型号、iOS/macOS 系统版本以及问题截图或复现步骤，以便我们更快定位并为您解决。</p>
-        </details>
+          <div class="support-card" id="support-netsentry">
+            <h3 data-i18n="support.ns.title">NetSentry（网哨）专项通道</h3>
+            <p data-i18n="support.ns.desc">Wi-Fi 防蹭网扫描、路由器端口审计与 NetSentry Pro 订阅问题，也可直达专项邮箱：</p>
+            <a class="support-secondary-link" href="mailto:speedline@foxmail.com?subject=NetSentry%20Support">speedline@foxmail.com</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
 
   <footer id="legal" class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 WHA CHAN. All rights reserved.</span>
-      <div class="footer-links">
-        <a href="/sl_privacypolicy.html" data-i18n="legal.privacy">NetSentry 隐私政策</a>
-        <a href="/sl_termsofservice.html" data-i18n="legal.terms">NetSentry 用户协议</a>
-        <a href="/sl_subscription.html" data-i18n="legal.sub">NetSentry 订阅说明</a>
-        <a href="/app-ads.txt">app-ads.txt</a>
+    <div class="container footer-grid">
+      <div class="footer-top">
+        <span data-i18n="footer.copy">© 2026 WHA CHAN. All rights reserved.</span>
+        <a href="./app-ads.txt">app-ads.txt</a>
+      </div>
+      <div class="footer-legal-groups" aria-label="Legal documents">
+        <a href="./speedbaby_privacypolicy.html" data-i18n="footer.sb.privacy">SpeedBaby 隐私政策</a>
+        <a href="./speedbaby_termsofservice.html" data-i18n="footer.sb.terms">SpeedBaby 使用条款</a>
+        <a href="./speedbaby_subscription.html" data-i18n="footer.sb.sub">SpeedBaby 订阅条款</a>
+        <a href="./trimbyte-privacy-policy.html" data-i18n="footer.rs.privacy">ReelSlim 隐私政策</a>
+        <a href="./trimbyte-terms-of-use.html" data-i18n="footer.rs.terms">ReelSlim 使用条款</a>
+        <a href="./trimbyte-subscription-terms.html" data-i18n="footer.rs.sub">ReelSlim 订阅条款</a>
+        <a href="./sl_privacypolicy.html" data-i18n="footer.ns.privacy">NetSentry 隐私政策</a>
+        <a href="./sl_termsofservice.html" data-i18n="footer.ns.terms">NetSentry 使用条款</a>
+        <a href="./sl_subscription.html" data-i18n="footer.ns.sub">NetSentry 订阅条款</a>
+        <a href="./CantoFlow-privacy.html" data-i18n="footer.cf.privacy">暢粵 隐私政策</a>
+        <a href="./CantoFlow-terms.html" data-i18n="footer.cf.terms">暢粵 使用条款</a>
+        <a href="./privacy_policy.html" data-i18n="footer.general.privacy">通用隐私政策</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const i18n = {
-  "zh-Hans": {
-    "nav.apps": "应用矩阵",
-    "nav.support": "技术支持",
-    "nav.faq": "常见问题",
-    "nav.legal": "法务条款",
-    "hero.eyebrow": "Apple 原生应用工作室 · 官方门户与技术支持",
-    "hero.title": "专注网络守卫、精准测速与日常效率的原生 Apple 应用",
-    "hero.subtitle": "WHA CHAN 致力于打造零冗余、隐私优先的 iOS 与 macOS 工具产品。在这里浏览全系列已上线应用、获取专属技术支持或查阅订阅与隐私条款。",
-    "hero.cta.apps": "浏览全部应用",
-    "hero.cta.support": "获取技术支持",
-    "apps.title": "应用矩阵",
-    "apps.sub": "共 5 款原生 Apple 产品",
-    "app.speedbaby.name": "SpeedBaby · 测速宝",
-    "app.speedbaby.badge": "旗舰测速工具",
-    "app.speedbaby.tagline": "5G / Wi-Fi 专业网络测速与多节点诊断工具箱",
-    "app.speedbaby.desc": "提供实时上下行速率、Ping 延迟、抖动与多节点对比测试，帮助家庭宽带与专业网络用户快速定位链路瓶颈。",
-    "app.speedbaby.b1": "5G / Wi-Fi 毫秒级上下行测速",
-    "app.speedbaby.b2": "Ping 延迟、抖动与丢包诊断",
-    "app.speedbaby.b3": "iPhone / iPad / Mac 多端原生支持",
-    "app.netsentry.name": "NetSentry · 网哨",
-    "app.netsentry.badge": "Wi-Fi 防蹭网守卫",
-    "app.netsentry.tagline": "局域网设备巡检、路由器高危端口审计与纯净带宽体检",
-    "app.netsentry.desc": "无需定位权限、无需自建后端。一键扫描局域网陌生设备、排查路由器高危开放端口与 DNS 一致性，并以纯前端公共节点进行上下行带宽体检。",
-    "app.worthy.name": "Worthy · 物值",
-    "app.worthy.tagline": "持有成本日均核算与周期订阅管家",
-    "app.worthy.desc": "清晰记录每一件物品的日均使用成本与高频订阅支出，帮你在消费与续费前看清真实性价比。",
-    "app.cantonese.name": "暢粵 · 离线粤语学习",
-    "app.cantonese.tagline": "离线粤语学习、粤拼发音与国语转广府话",
-    "app.cantonese.desc": "无网环境下亦可随时查字、听地道粤语发音并完成普通话与粤语地道表达转换。",
-    "app.panda.name": "Panda Translate · 熊猫翻译",
-    "app.panda.tagline": "轻量多语种实时文本与语音翻译助手",
-    "app.panda.desc": "面向旅行、学习与日常沟通的多语言翻译工具，界面简洁直观、开箱即用。",
-    "common.appstore": "App Store 查看",
-    "common.support": "技术支持",
-    "legal.privacy": "隐私政策",
-    "legal.terms": "用户协议",
-    "legal.sub": "订阅说明",
-    "support.title": "技术支持与联系分流",
-    "support.sub": "工作日 24–48 小时内邮件回复",
-    "support.gen.title": "SpeedBaby（测速宝）与全线产品支持",
-    "support.gen.desc": "SpeedBaby（测速宝）、Worthy（物值）、暢粵、Panda Translate 的功能反馈、Bug 报告与商务合作，请联系工作室支持邮箱。",
-    "support.ns.title": "NetSentry（网哨）专项支持",
-    "support.ns.desc": "针对 Wi-Fi 防蹭网扫描、路由器端口体检、本地网络权限、Pro 订阅或隐私数据导出问题，请直接联系 NetSentry 专属支持邮箱。",
-    "faq.q1": "如何管理自动续费、取消 3 天免费试用或恢复购买？",
-    "faq.a1": "所有应用内购均由 Apple App Store 官方结算。您可随时在 iPhone「设置 → Apple ID → 订阅」中取消或管理续费（请在试用到期前至少 24 小时操作）。更换设备或重装后，只需在应用内购页点击「恢复购买」即可同步原有权益。",
-    "faq.q2": "NetSentry（网哨）为什么需要「本地网络」权限？会上传我的隐私吗？",
-    "faq.a2": "「本地网络」权限仅用于在您的手机本地发现同一局域网内的路由器与在线设备，以便识别陌生设备或高危开放端口。NetSentry 不请求位置（GPS）权限，也没有自建后台服务器，所有巡检记录与白名单仅保存在您的设备本地。",
-    "faq.q3": "提交问题反馈时建议附带哪些信息？",
-    "faq.a3": "发送邮件时请附上应用名称、设备型号、iOS/macOS 系统版本以及问题截图或复现步骤，以便我们更快定位并为您解决。"
-  },
-  "zh-Hant": {
-    "nav.apps": "應用矩陣",
-    "nav.support": "技術支援",
-    "nav.faq": "常見問題",
-    "nav.legal": "法務條款",
-    "hero.eyebrow": "Apple 原生應用工作室 · 官方入口與技術支援",
-    "hero.title": "專注網路守衛、精準測速與日常效率的原生 Apple 應用",
-    "hero.subtitle": "WHA CHAN 致力於打造零冗餘、隱私優先的 iOS 與 macOS 工具產品。在這裡瀏覽全系列已上線應用、取得專屬技術支援或查閱訂閱與隱私條款。",
-    "hero.cta.apps": "瀏覽全部應用",
-    "hero.cta.support": "取得技術支援",
-    "apps.title": "應用矩陣",
-    "apps.sub": "共 5 款原生 Apple 產品",
-    "app.speedbaby.name": "SpeedBaby · 測速寶",
-    "app.speedbaby.badge": "旗艦測速工具",
-    "app.speedbaby.tagline": "5G / Wi-Fi 專業網路測速與多節點診斷工具箱",
-    "app.speedbaby.desc": "提供即時上下行速率、Ping 延遲、抖動與多節點對比測試，協助家庭寬頻與專業網路用戶快速定位鏈路瓶頸。",
-    "app.speedbaby.b1": "5G / Wi-Fi 毫秒級上下行測速",
-    "app.speedbaby.b2": "Ping 延遲、抖動與封包診斷",
-    "app.speedbaby.b3": "iPhone / iPad / Mac 多端原生支援",
-    "app.netsentry.name": "NetSentry · 網哨",
-    "app.netsentry.badge": "Wi-Fi 防蹭網守衛",
-    "app.netsentry.tagline": "區域網路裝置巡檢、路由器高危連接埠稽核與純淨頻寬體檢",
-    "app.netsentry.desc": "無須定位權限、無須自建後端。一鍵掃描區域網路陌生裝置、排查路由器高危開放連接埠與 DNS 一致性，並以純前端公共節點進行上下行頻寬體檢。",
-    "app.worthy.name": "Worthy · 物值",
-    "app.worthy.tagline": "持有成本日均核算與週期訂閱管家",
-    "app.worthy.desc": "清晰記錄每一件物品的日均使用成本與高頻訂閱支出，幫你在消費與續訂前看清真實性價比。",
-    "app.cantonese.name": "暢粵 · 離線粵語學習",
-    "app.cantonese.tagline": "離線粵語學習、粵拼發音與國語轉廣府話",
-    "app.cantonese.desc": "無網環境下亦可隨時查字、聽地道粵語發音並完成國語與粵語地道表達轉換。",
-    "app.panda.name": "Panda Translate · 熊貓翻譯",
-    "app.panda.tagline": "輕量多語種即時文字與語音翻譯助手",
-    "app.panda.desc": "面向旅行、學習與日常溝通的多語言翻譯工具，介面簡潔直觀、開箱即用。",
-    "common.appstore": "App Store 查看",
-    "common.support": "技術支援",
-    "legal.privacy": "隱私權政策",
-    "legal.terms": "使用者條款",
-    "legal.sub": "訂閱說明",
-    "support.title": "技術支援與聯繫分流",
-    "support.sub": "工作日 24–48 小時內郵件回覆",
-    "support.gen.title": "SpeedBaby（測速寶）與全線產品支援",
-    "support.gen.desc": "SpeedBaby（測速寶）、Worthy（物值）、暢粵、Panda Translate 的功能回饋、錯誤回報與商務合作，請聯繫工作室支援信箱。",
-    "support.ns.title": "NetSentry（網哨）專項支援",
-    "support.ns.desc": "針對 Wi-Fi 防蹭網掃描、路由器連接埠體檢、區域網路權限、Pro 訂閱或隱私資料匯出問題，請直接聯繫 NetSentry 專屬支援信箱。",
-    "faq.q1": "如何管理自動續訂、取消 3 天免費試用或恢復購買？",
-    "faq.a1": "所有應用內購均由 Apple App Store 官方結算。您可隨時在 iPhone「設定 → Apple ID → 訂閱項目」中取消或管理續訂（請在試用到期前至少 24 小時操作）。更換裝置或重新安裝後，只需在應用內購頁點擊「恢復購買」即可同步原有權益。",
-    "faq.q2": "NetSentry（網哨）為什麼需要「區域網路」權限？會上傳我的隱私嗎？",
-    "faq.a2": "「區域網路」權限僅用於在您的手機本機探索同一區域網路內的路由器與線上裝置，以便識別陌生裝置或高危開放連接埠。NetSentry 不請求位置（GPS）權限，也沒有自建後端伺服器，所有巡檢紀錄與白名單僅儲存在您的裝置本機。",
-    "faq.q3": "提交問題回饋時建議附帶哪些資訊？",
-    "faq.a3": "寄送郵件時請附上應用名稱、裝置型號、iOS/macOS 系統版本以及問題截圖或重現步驟，以便我們更快定位並為您解決。"
-  },
-  "zh-Hant-HK": {
-    "nav.apps": "應用矩陣",
-    "nav.support": "技術支援",
-    "nav.faq": "常見問題",
-    "nav.legal": "法律條款",
-    "hero.eyebrow": "Apple 原生應用工作室 · 官方網站與技術支援",
-    "hero.title": "專注網絡守衛、精準測速與日常效率的原生 Apple 應用",
-    "hero.subtitle": "WHA CHAN 致力打造零冗餘、私隱優先的 iOS 及 macOS 工具產品。在此瀏覽全線已上架應用、聯絡專屬技術支援或查閱訂閱及私隱條款。",
-    "hero.cta.apps": "瀏覽全部應用",
-    "hero.cta.support": "聯絡技術支援",
-    "apps.title": "應用矩陣",
-    "apps.sub": "共 5 款原生 Apple 產品",
-    "app.speedbaby.name": "SpeedBaby · 測速寶",
-    "app.speedbaby.badge": "旗艦測速工具",
-    "app.speedbaby.tagline": "5G / Wi-Fi 專業網絡測速與多節點診斷工具箱",
-    "app.speedbaby.desc": "提供實時上下載速率、Ping 延遲、抖動及多節點對比測試，協助家居寬頻及專業網絡用戶快速定位連線瓶頸。",
-    "app.speedbaby.b1": "5G / Wi-Fi 毫秒級上下載測速",
-    "app.speedbaby.b2": "Ping 延遲、抖動與封包診斷",
-    "app.speedbaby.b3": "iPhone / iPad / Mac 多端原生支援",
-    "app.netsentry.name": "NetSentry · 網哨",
-    "app.netsentry.badge": "Wi-Fi 防蹭網守衛",
-    "app.netsentry.tagline": "區域網絡裝置巡檢、路由器高危端口審計與純淨頻寬體檢",
-    "app.netsentry.desc": "無須定位權限、無須自建後端。一鍵掃描區域網絡陌生裝置、排查路由器高危開放端口與 DNS 一致性，並以純前端公共節點進行上下載頻寬體檢。",
-    "app.worthy.name": "Worthy · 物值",
-    "app.worthy.tagline": "持有成本日均核算與週期訂閱管家",
-    "app.worthy.desc": "清晰記錄每件物品的日均使用成本與高頻訂閱開支，幫你在消費及續訂前睇清真實性價比。",
-    "app.cantonese.name": "暢粵 · 離線粵語學習",
-    "app.cantonese.tagline": "離線粵語學習、粵拼發音與國語轉廣東話",
-    "app.cantonese.desc": "無網環境下亦可隨時查字、聽地道粵語發音並完成普通話與廣東話地道表達轉換。",
-    "app.panda.name": "Panda Translate · 熊貓翻譯",
-    "app.panda.tagline": "輕量多語種即時文字與語音翻譯助手",
-    "app.panda.desc": "專為旅行、學習與日常溝通設計的多語言翻譯工具，介面簡潔直觀、即開即用。",
-    "common.appstore": "App Store 查看",
-    "common.support": "技術支援",
-    "legal.privacy": "私隱政策",
-    "legal.terms": "使用條款",
-    "legal.sub": "訂閱說明",
-    "support.title": "技術支援與聯絡分流",
-    "support.sub": "工作日 24–48 小時內電郵回覆",
-    "support.gen.title": "SpeedBaby（測速寶）與全線產品支援",
-    "support.gen.desc": "SpeedBaby（測速寶）、Worthy（物值）、暢粵、Panda Translate 的功能意見、問題回報與商務合作，請聯絡工作室支援電郵。",
-    "support.ns.title": "NetSentry（網哨）專項支援",
-    "support.ns.desc": "有關 Wi-Fi 防蹭網掃描、路由器端口體檢、區域網絡權限、Pro 訂閱或私隱資料匯出問題，請直接聯絡 NetSentry 專屬支援電郵。",
-    "faq.q1": "如何管理自動續訂、取消 3 天免費試用或恢復購買？",
-    "faq.a1": "所有應用程式內購買均由 Apple App Store 官方結算。您可隨時於 iPhone「設定 → Apple ID → 訂閱項目」中取消或管理續訂（請於試用到期前至少 24 小時操作）。更換裝置或重新安裝後，只需於付費頁點擊「恢復購買」即可同步原有權益。",
-    "faq.q2": "NetSentry（網哨）為何需要「區域網絡」權限？會上傳我的私隱嗎？",
-    "faq.a2": "「區域網絡」權限僅用於在您的手機本機搜尋同一區域網絡內的路由器與在線裝置，以識別陌生裝置或高危開放端口。NetSentry 不請求位置（GPS）權限，亦無自建後端伺服器，所有巡檢紀錄與白名單僅儲存於您的裝置本機。",
-    "faq.q3": "提交問題回報時建議附上哪些資料？",
-    "faq.a3": "發送電郵時請附上應用名稱、裝置型號、iOS/macOS 系統版本及問題截圖或重現步驟，以便我們更快定位及為您解決。"
-  },
-  "en": {
-    "nav.apps": "Apps",
-    "nav.support": "Support",
-    "nav.faq": "FAQ",
-    "nav.legal": "Legal",
-    "hero.eyebrow": "WHA CHAN · Independent Apple App Studio",
-    "hero.title": "Native Apple Apps for Speed, Network Guard & Daily Utility",
-    "hero.subtitle": "Privacy-first, zero-bloat tools crafted for iOS and macOS. Explore our App Store lineup, reach dedicated technical support, or review subscription and privacy policies.",
-    "hero.cta.apps": "Explore Apps",
-    "hero.cta.support": "Technical Support",
-    "apps.title": "App Lineup",
-    "apps.sub": "5 Native Apple Apps",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Flagship Speed Test",
-    "app.speedbaby.tagline": "5G & Wi-Fi Speed Test & Pro Network Toolkit",
-    "app.speedbaby.desc": "Real-time download/upload throughput, Ping latency, jitter, and multi-node diagnostics built for home broadband and network pros.",
-    "app.speedbaby.b1": "5G & Wi-Fi Millisecond Throughput",
-    "app.speedbaby.b2": "Ping, Jitter & Packet Diagnostics",
-    "app.speedbaby.b3": "Native on iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Wi-Fi & LAN Guard",
-    "app.netsentry.tagline": "LAN device scanner, router port audit & public CDN bandwidth check",
-    "app.netsentry.desc": "Zero location permission and zero custom backend. Scan unknown devices on your Wi-Fi, audit 7 high-risk router ports and DNS consistency, and run clean bandwidth checks.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Cost Per Day & Subscription Tracker",
-    "app.worthy.desc": "Track daily amortized cost of ownership and recurring subscriptions so you know real value before spending or renewing.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Offline Cantonese Learning & Mandarin-to-Cantonese",
-    "app.cantonese.desc": "Look up characters, practice authentic Jyutping pronunciation, and convert Mandarin phrases to Cantonese offline anytime.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Fast Multilingual Text & Voice Translator",
-    "app.panda.desc": "Clean, instant translation for travel, study, and everyday conversations across iOS devices.",
-    "common.appstore": "View on App Store",
-    "common.support": "Support",
-    "legal.privacy": "Privacy Policy",
-    "legal.terms": "Terms of Use",
-    "legal.sub": "Subscription Terms",
-    "support.title": "Technical Support",
-    "support.sub": "Email replies within 24–48 business hours",
-    "support.gen.title": "SpeedBaby & General App Support",
-    "support.gen.desc": "For SpeedBaby, Worthy, Cantonese, and Panda Translate feedback, bug reports, or business inquiries, reach our studio support team.",
-    "support.ns.title": "NetSentry Dedicated Support",
-    "support.ns.desc": "For Wi-Fi guard scanning, router port audits, Local Network permissions, Pro subscriptions, or privacy inquiries, contact NetSentry support.",
-    "faq.q1": "How do I manage auto-renewal, cancel a 3-day free trial, or restore purchases?",
-    "faq.a1": "All in-app purchases are billed by Apple. You can cancel or manage subscriptions anytime in iOS Settings → Apple ID → Subscriptions (at least 24 hours before renewal). On a new device or reinstall, tap Restore Purchases inside the paywall.",
-    "faq.q2": "Why does NetSentry request Local Network permission? Is any data uploaded?",
-    "faq.a2": "Local Network access is used solely on-device to discover your router and LAN peers for unknown-device and port checks. NetSentry does not request GPS location and stores all archives locally on your device.",
-    "faq.q3": "What details help resolve a support request faster?",
-    "faq.a3": "Please include the app name, device model, iOS/macOS version, and screenshots or steps to reproduce."
-  },
-  "ja": {
-    "nav.apps": "アプリ一覧",
-    "nav.support": "サポート",
-    "nav.faq": "よくある質問",
-    "nav.legal": "法的情報",
-    "hero.eyebrow": "WHA CHAN · 独立系 Apple アプリスタジオ",
-    "hero.title": "回線計測・ネットワーク保護・日常効率のためのネイティブ Apple アプリ",
-    "hero.subtitle": "iOS・macOS 向けにプライバシー重視で設計されたツール群。公開中のアプリ一覧、専用サポート窓口、サブスクリプション規約をご確認いただけます。",
-    "hero.cta.apps": "アプリを見る",
-    "hero.cta.support": "サポートへ",
-    "apps.title": "アプリ一覧",
-    "apps.sub": "ネイティブ Apple アプリ 5 製品",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "主力速度計測",
-    "app.speedbaby.tagline": "5G / Wi-Fi 高精度スピードテスト＆診断ツール",
-    "app.speedbaby.desc": "下り/上り速度、Ping 遅延、ジッターをリアルタイム計測し、複数ノード比較で回線ボトルネックを素早く特定します。",
-    "app.speedbaby.b1": "5G / Wi-Fi ミリ秒単位の速度計測",
-    "app.speedbaby.b2": "Ping・ジッター・パケット診断",
-    "app.speedbaby.b3": "iPhone / iPad / Mac ネイティブ対応",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Wi-Fi 不正接続ガード",
-    "app.netsentry.tagline": "LAN 端末スキャン・ルーター危険ポート監査＆帯域チェック",
-    "app.netsentry.desc": "位置情報権限・独自サーバー不要。LAN 内の未知の端末やルーター開放ポート、DNS 整合性をワンタップで診断します。",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "日割りコスト計算＆サブスク管理",
-    "app.worthy.desc": "所有アイテムの日割り単価と定期サブスクリプション支出を可視化し、賢い購入・更新判断をサポートします。",
-    "app.cantonese.name": "暢粵 (広東語学習)",
-    "app.cantonese.tagline": "オフライン広東語学習・広東語ピンイン発音",
-    "app.cantonese.desc": "オフライン環境でも単語検索、ネイティブ発音確認、標準中国語から広東語への変換が可能です。",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "軽快な多言語テキスト・音声翻訳",
-    "app.panda.desc": "旅行・学習・日常会話に最適な、シンプルで高速な iOS 向け翻訳アプリです。",
-    "common.appstore": "App Store で見る",
-    "common.support": "サポート",
-    "legal.privacy": "プライバシーポリシー",
-    "legal.terms": "利用規約",
-    "legal.sub": "サブスク規約",
-    "support.title": "テクニカルサポート",
-    "support.sub": "営業日 24〜48 時間以内に返信",
-    "support.gen.title": "SpeedBaby・その他製品サポート",
-    "support.gen.desc": "SpeedBaby・Worthy・暢粵・Panda Translate のご要望、不具合報告、ビジネスのお問い合わせはこちら。",
-    "support.ns.title": "NetSentry 専用サポート",
-    "support.ns.desc": "Wi-Fi ガード、ルーター診断、ローカルネットワーク権限、Pro 購読に関するお問い合わせはこちら。",
-    "faq.q1": "自動更新の管理、3日間無料トライアルの解約、購入の復元方法は？",
-    "faq.a1": "すべて Apple App Store 経由で処理されます。iPhone「設定 → Apple ID → サブスクリプション」からいつでも解約できます（更新の24時間前まで）。再インストール時は購入画面の「購入を復元」をタップしてください。",
-    "faq.q2": "NetSentry が「ローカルネットワーク」権限を必要とする理由は？",
-    "faq.a2": "同一 Wi-Fi 内のルーターと端末を検出するためのみに使用します。GPS 位置情報は取得せず、データはすべて端末内にのみ保存されます。",
-    "faq.q3": "お問い合わせ時に記載すると良い情報は？",
-    "faq.a3": "アプリ名、端末モデル、OS バージョン、スクリーンショットや再現手順を添えてご連絡ください。"
-  },
-  "ko": {
-    "nav.apps": "앱 목록",
-    "nav.support": "기술 지원",
-    "nav.faq": "자주 묻는 질문",
-    "nav.legal": "법적 고지",
-    "hero.eyebrow": "WHA CHAN · 인디 Apple 앱 스튜디오",
-    "hero.title": "속도 측정, 네트워크 보안, 일상 효율을 위한 네이티브 Apple 앱",
-    "hero.subtitle": "개인정보 보호를 최우선으로 설계한 iOS 및 macOS 유틸리티. 출시된 전체 앱과 전담 기술 지원, 구독 정책을 확인하세요.",
-    "hero.cta.apps": "앱 둘러보기",
-    "hero.cta.support": "기술 지원",
-    "apps.title": "앱 라인업",
-    "apps.sub": "네이티브 Apple 앱 5종",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "대표 속도 측정기",
-    "app.speedbaby.tagline": "5G / Wi-Fi 정밀 속도 측정 및 네트워크 진단 도구",
-    "app.speedbaby.desc": "실시간 다운로드/업로드 속도, Ping 지연, 지터 및 다중 노드 비교를 통해 네트워크 병목을 빠르게 진단합니다.",
-    "app.speedbaby.b1": "5G / Wi-Fi 밀리초 단위 속도 측정",
-    "app.speedbaby.b2": "Ping, 지터 및 패킷 진단",
-    "app.speedbaby.b3": "iPhone / iPad / Mac 네이티브 지원",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Wi-Fi 무단 접속 방어",
-    "app.netsentry.tagline": "LAN 기기 스캔, 라우터 위험 포트 점검 및 대역폭 검사",
-    "app.netsentry.desc": "위치 권한과 자체 서버 없이 LAN 내 낯선 기기와 라우터 개방 포트, DNS 일관성을 원탭으로 점검합니다.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "일일 보유 비용 및 정기 구독 관리",
-    "app.worthy.desc": "아이템별 일일 사용 단가와 구독 지출을 기록해 현명한 소비와 갱신 결정을 돕습니다.",
-    "app.cantonese.name": "暢粵 (광둥어 학습)",
-    "app.cantonese.tagline": "오프라인 광둥어 학습 및 표준어 변환",
-    "app.cantonese.desc": "인터넷 없이도 단어 검색, 발음 청취 및 표준 중국어-광둥어 표현 변환이 가능합니다.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "간편한 다국어 텍스트·음성 번역기",
-    "app.panda.desc": "여행과 학습, 일상 대화를 위한 빠르고 직관적인 iOS 번역 앱입니다.",
-    "common.appstore": "App Store 보기",
-    "common.support": "지원",
-    "legal.privacy": "개인정보 처리방침",
-    "legal.terms": "이용약관",
-    "legal.sub": "구독 안내",
-    "support.title": "기술 지원 안내",
-    "support.sub": "영업일 기준 24~48시간 내 이메일 답변",
-    "support.gen.title": "SpeedBaby 및 일반 제품 지원",
-    "support.gen.desc": "SpeedBaby, Worthy, 暢粵, Panda Translate 관련 피드백, 버그 신고 및 제휴 문의.",
-    "support.ns.title": "NetSentry 전담 지원",
-    "support.ns.desc": "Wi-Fi 보안 스캔, 라우터 포트 점검, 로컬 네트워크 권한 및 Pro 구독 문의.",
-    "faq.q1": "자동 갱신 관리, 3일 무료 체험 취소 및 구매 복원은 어떻게 하나요?",
-    "faq.a1": "모든 결제는 Apple App Store에서 처리됩니다. iPhone 설정 → Apple ID → 구독에서 언제든 관리할 수 있으며, 기기 변경 시 '구매 복원'을 누르세요.",
-    "faq.q2": "NetSentry가 '로컬 네트워크' 권한을 요청하는 이유는 무엇인가요?",
-    "faq.a2": "동일 Wi-Fi 내 라우터와 연결 기기를 확인하기 위해서만 사용됩니다. GPS 위치 권한은 요청하지 않으며 모든 기록은 기기 내부에만 저장됩니다.",
-    "faq.q3": "문의 시 어떤 정보를 함께 보내면 좋을까요?",
-    "faq.a3": "앱 이름, 기기 모델, OS 버전 및 스크린샷 또는 재현 방법을 함께 보내주시면 빠르게 도와드릴 수 있습니다."
-  },
-  "de": {
-    "nav.apps": "Apps",
-    "nav.support": "Support",
-    "nav.faq": "FAQ",
-    "nav.legal": "Rechtliches",
-    "hero.eyebrow": "WHA CHAN · Unabhängiges Apple App-Studio",
-    "hero.title": "Native Apple Apps für Speedtests, Netzwerkschutz & Alltag",
-    "hero.subtitle": "Datenschutzfreundliche, schlanke Tools für iOS und macOS. Entdecken Sie unsere App-Store-Produkte, den Support und rechtliche Hinweise.",
-    "hero.cta.apps": "Apps entdecken",
-    "hero.cta.support": "Support kontaktieren",
-    "apps.title": "App-Übersicht",
-    "apps.sub": "5 Native Apple Apps",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Flaggschiff Speedtest",
-    "app.speedbaby.tagline": "5G- & WLAN-Speedtest & Pro-Netzwerk-Toolkit",
-    "app.speedbaby.desc": "Echtzeit-Messung von Download, Upload, Ping und Jitter mit Multi-Node-Diagnose für Heimnetze und Profis.",
-    "app.speedbaby.b1": "5G- & WLAN-Speedtest in Echtzeit",
-    "app.speedbaby.b2": "Ping-, Jitter- & Paketdiagnose",
-    "app.speedbaby.b3": "Nativ für iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "WLAN- & LAN-Wächter",
-    "app.netsentry.tagline": "LAN-Gerätescan, Router-Port-Audit & Bandbreiten-Check",
-    "app.netsentry.desc": "Ohne Standortberechtigung und ohne eigenen Server: Erkennt fremde Geräte im WLAN, prüft offene Router-Ports und DNS-Konsistenz.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Tageskosten- & Abo-Tracker",
-    "app.worthy.desc": "Berechnet tägliche Nutzungskosten Ihrer Anschaffungen und behält wiederkehrende Abos im Blick.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Offline Kantonesisch lernen & Übersetzer",
-    "app.cantonese.desc": "Wörter nachschlagen, Jyutping-Aussprache üben und Mandarin offline ins Kantonesische übertragen.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Schneller Text- & Sprachübersetzer",
-    "app.panda.desc": "Übersichtliche Mehrsprachen-Übersetzung für Reisen, Studium und Alltag auf iOS.",
-    "common.appstore": "Im App Store",
-    "common.support": "Support",
-    "legal.privacy": "Datenschutz",
-    "legal.terms": "Nutzungsbedingungen",
-    "legal.sub": "Abo-Hinweise",
-    "support.title": "Technischer Support",
-    "support.sub": "Antwort innerhalb von 24–48 Stunden",
-    "support.gen.title": "SpeedBaby & Allgemeiner Support",
-    "support.gen.desc": "Für Feedback, Fehlerberichte oder Anfragen zu SpeedBaby, Worthy, Cantonese und Panda Translate.",
-    "support.ns.title": "NetSentry Spezial-Support",
-    "support.ns.desc": "Bei Fragen zu WLAN-Scans, Router-Ports, lokalem Netzwerkzugriff oder Pro-Abonnements.",
-    "faq.q1": "Wie verwalte ich Abos, kündige die 3-Tage-Testphase oder stelle Käufe wieder her?",
-    "faq.a1": "Alle Käufe laufen über Apple. In den iOS-Einstellungen → Apple-ID → Abonnements können Sie jederzeit kündigen (mind. 24 Std. vor Verlängerung). Auf neuen Geräten nutzen Sie „Käufe wiederherstellen“.",
-    "faq.q2": "Warum benötigt NetSentry Zugriff auf das lokale Netzwerk?",
-    "faq.a2": "Ausschließlich zur lokalen Erkennung Ihres Routers und von Geräten im selben WLAN. GPS-Daten werden nicht abgefragt; alles bleibt lokal auf Ihrem Gerät.",
-    "faq.q3": "Welche Angaben helfen beim Support?",
-    "faq.a3": "Bitte nennen Sie App-Namen, Gerätemodell, iOS/macOS-Version und fügen Sie nach Möglichkeit Screenshots bei."
-  },
-  "fr": {
-    "nav.apps": "Applications",
-    "nav.support": "Support",
-    "nav.faq": "FAQ",
-    "nav.legal": "Mentions",
-    "hero.eyebrow": "WHA CHAN · Studio d'apps Apple indépendant",
-    "hero.title": "Apps Apple natives pour la vitesse réseau, la sécurité et le quotidien",
-    "hero.subtitle": "Des outils iOS et macOS rapides et respectueux de la vie privée. Découvrez nos applications, notre support technique et nos conditions.",
-    "hero.cta.apps": "Voir les apps",
-    "hero.cta.support": "Support technique",
-    "apps.title": "Nos Applications",
-    "apps.sub": "5 apps Apple natives",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Test de débit phare",
-    "app.speedbaby.tagline": "Test de débit 5G / Wi-Fi & boîte à outils réseau",
-    "app.speedbaby.desc": "Mesure en temps réel du débit descendant/montant, ping, gigue et diagnostic multi-nœuds sur iOS et macOS.",
-    "app.speedbaby.b1": "Débit 5G & Wi-Fi haute précision",
-    "app.speedbaby.b2": "Ping, gigue & diagnostic réseau",
-    "app.speedbaby.b3": "Natif sur iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Garde Wi-Fi & LAN",
-    "app.netsentry.tagline": "Scan LAN, audit des ports du routeur & test de bande passante",
-    "app.netsentry.desc": "Sans autorisation de localisation ni serveur tiers : détecte les appareils inconnus, vérifie les ports à risque et la cohérence DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Coût par jour & suivi d'abonnements",
-    "app.worthy.desc": "Suivez le coût journalier de vos biens et maîtrisez vos abonnements récurrents.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Apprendre le cantonais hors ligne",
-    "app.cantonese.desc": "Consultez le vocabulaire, écoutez la prononciation Jyutping et traduisez du mandarin vers le cantonais hors ligne.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Traducteur texte & voix multilingue",
-    "app.panda.desc": "Traduction instantanée et épurée pour les voyages, les études et le quotidien sur iOS.",
-    "common.appstore": "App Store",
-    "common.support": "Support",
-    "legal.privacy": "Confidentialité",
-    "legal.terms": "Conditions",
-    "legal.sub": "Abonnements",
-    "support.title": "Support Technique",
-    "support.sub": "Réponse par e-mail sous 24 à 48 h",
-    "support.gen.title": "Support SpeedBaby & Général",
-    "support.gen.desc": "Pour SpeedBaby, Worthy, Cantonese et Panda Translate (retours, bugs, partenariats).",
-    "support.ns.title": "Support Dédié NetSentry",
-    "support.ns.desc": "Pour le scan Wi-Fi, l'audit des ports, l'accès réseau local ou l'abonnement Pro.",
-    "faq.q1": "Comment gérer le renouvellement, annuler l'essai de 3 jours ou restaurer mes achats ?",
-    "faq.a1": "Tous les achats sont gérés par Apple dans Réglages iOS → Identifiant Apple → Abonnements (24 h avant l'échéance). Utilisez « Restaurer les achats » après réinstallation.",
-    "faq.q2": "Pourquoi NetSentry demande-t-il l'accès au réseau local ?",
-    "faq.a2": "Uniquement pour détecter votre routeur et les appareils sur votre Wi-Fi. Aucune localisation GPS n'est demandée et tout reste sur votre appareil.",
-    "faq.q3": "Quelles informations joindre à votre demande ?",
-    "faq.a3": "Indiquez le nom de l'app, le modèle d'appareil, la version iOS/macOS et une capture d'écran si possible."
-  },
-  "es": {
-    "nav.apps": "Apps",
-    "nav.support": "Soporte",
-    "nav.faq": "FAQ",
-    "nav.legal": "Legal",
-    "hero.eyebrow": "WHA CHAN · Estudio independiente de apps Apple",
-    "hero.title": "Apps nativas de Apple para velocidad, seguridad Wi-Fi y utilidad diaria",
-    "hero.subtitle": "Herramientas iOS y macOS centradas en la privacidad. Explora nuestras apps, contacta con soporte técnico o consulta las políticas.",
-    "hero.cta.apps": "Explorar apps",
-    "hero.cta.support": "Soporte técnico",
-    "apps.title": "Catálogo de Apps",
-    "apps.sub": "5 apps nativas de Apple",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Test de velocidad líder",
-    "app.speedbaby.tagline": "Test de velocidad 5G / Wi-Fi y diagnóstico profesional",
-    "app.speedbaby.desc": "Velocidad de descarga y subida en tiempo real, latencia Ping, jitter y pruebas multinodo para iOS y macOS.",
-    "app.speedbaby.b1": "Medición 5G y Wi-Fi en milisegundos",
-    "app.speedbaby.b2": "Diagnóstico de Ping y jitter",
-    "app.speedbaby.b3": "Nativo en iPhone, iPad y Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Escudo Wi-Fi y LAN",
-    "app.netsentry.tagline": "Escáner LAN, auditoría de puertos del router y ancho de banda",
-    "app.netsentry.desc": "Sin permiso de ubicación ni servidor propio. Detecta intrusos en tu Wi-Fi, audita puertos abiertos y consistencia DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Coste diario y control de suscripciones",
-    "app.worthy.desc": "Calcula el coste diario real de tus compras y controla tus suscripciones periódicas.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Aprende cantonés sin conexión",
-    "app.cantonese.desc": "Consulta caracteres, escucha pronunciación Jyutping y convierte frases de mandarín a cantonés sin internet.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Traductor rápido de texto y voz",
-    "app.panda.desc": "Traducción limpia e instantánea para viajes, estudios y uso diario en iOS.",
-    "common.appstore": "Ver en App Store",
-    "common.support": "Soporte",
-    "legal.privacy": "Privacidad",
-    "legal.terms": "Términos",
-    "legal.sub": "Suscripción",
-    "support.title": "Soporte Técnico",
-    "support.sub": "Respuesta en 24–48 horas laborables",
-    "support.gen.title": "Soporte SpeedBaby y General",
-    "support.gen.desc": "Para SpeedBaby, Worthy, Cantonese y Panda Translate (sugerencias, errores o consultas).",
-    "support.ns.title": "Soporte Exclusivo NetSentry",
-    "support.ns.desc": "Para escaneo Wi-Fi, puertos del router, permiso de red local o suscripciones Pro.",
-    "faq.q1": "¿Cómo gestiono la renovación, cancelo la prueba de 3 días o restauro compras?",
-    "faq.a1": "Apple gestiona los pagos en Ajustes de iOS → Apple ID → Suscripciones (al menos 24 h antes de renovar). Pulsa Restaurar compras si cambias de dispositivo.",
-    "faq.q2": "¿Por qué NetSentry solicita permiso de Red Local?",
-    "faq.a2": "Solo para descubrir tu router y dispositivos en tu Wi-Fi local. No usa GPS y todos los datos permanecen en tu dispositivo.",
-    "faq.q3": "¿Qué datos incluir al escribirnos?",
-    "faq.a3": "Indica el nombre de la app, modelo, versión de iOS/macOS y capturas de pantalla si es posible."
-  },
-  "pt-PT": {
-    "nav.apps": "Apps",
-    "nav.support": "Suporte",
-    "nav.faq": "FAQ",
-    "nav.legal": "Legal",
-    "hero.eyebrow": "WHA CHAN · Estúdio independente de apps Apple",
-    "hero.title": "Apps Apple nativas para velocidade, segurança Wi-Fi e utilidade",
-    "hero.subtitle": "Ferramentas iOS e macOS focadas na privacidade. Explore as nossas aplicações, contacte o suporte ou consulte os termos.",
-    "hero.cta.apps": "Explorar apps",
-    "hero.cta.support": "Suporte técnico",
-    "apps.title": "Portefólio de Apps",
-    "apps.sub": "5 apps nativas Apple",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Teste de velocidade principal",
-    "app.speedbaby.tagline": "Teste 5G / Wi-Fi e ferramentas de diagnóstico de rede",
-    "app.speedbaby.desc": "Velocidade de download/upload em tempo real, Ping, jitter e comparação multinó para iPhone, iPad e Mac.",
-    "app.speedbaby.b1": "Medição 5G e Wi-Fi ao milissegundo",
-    "app.speedbaby.b2": "Diagnóstico de Ping e jitter",
-    "app.speedbaby.b3": "Nativo no iPhone, iPad e Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Guarda Wi-Fi e LAN",
-    "app.netsentry.tagline": "Análise LAN, auditoria de portas do router e largura de banda",
-    "app.netsentry.desc": "Sem permissão de localização nem servidor próprio. Detete intrusos no Wi-Fi, portas de risco e consistência DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Custo diário e gestor de subscrições",
-    "app.worthy.desc": "Acompanhe o custo diário dos seus bens e controle subscrições recorrentes.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Aprendizagem de cantonês offline",
-    "app.cantonese.desc": "Pesquise carateres, ouça pronúncia Jyutping e converta mandarim para cantonês sem internet.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Tradutor rápido de texto e voz",
-    "app.panda.desc": "Tradução simples e imediata para viagens, estudo e dia a dia no iOS.",
-    "common.appstore": "Ver na App Store",
-    "common.support": "Suporte",
-    "legal.privacy": "Privacidade",
-    "legal.terms": "Termos",
-    "legal.sub": "Subscrição",
-    "support.title": "Suporte Técnico",
-    "support.sub": "Resposta por e-mail em 24–48 horas úteis",
-    "support.gen.title": "Suporte SpeedBaby e Geral",
-    "support.gen.desc": "Para SpeedBaby, Worthy, Cantonese e Panda Translate.",
-    "support.ns.title": "Suporte Dedicado NetSentry",
-    "support.ns.desc": "Para análise Wi-Fi, portas do router, rede local ou subscrições Pro.",
-    "faq.q1": "Como gerir a renovação, cancelar o teste de 3 dias ou restaurar compras?",
-    "faq.a1": "Todas as compras são geridas pela Apple em Definições → Apple ID → Subscrições (24 h antes da renovação). Toque em Restaurar compras ao reinstalar.",
-    "faq.q2": "Porque pede o NetSentry acesso à Rede Local?",
-    "faq.a2": "Apenas para detetar o router e dispositivos no mesmo Wi-Fi. Não recolhe GPS e todos os dados ficam localmente no dispositivo.",
-    "faq.q3": "Que informações enviar no pedido de suporte?",
-    "faq.a3": "Inclua o nome da app, modelo do dispositivo, versão iOS/macOS e capturas de ecrã."
-  },
-  "ru": {
-    "nav.apps": "Приложения",
-    "nav.support": "Поддержка",
-    "nav.faq": "FAQ",
-    "nav.legal": "Правовое",
-    "hero.eyebrow": "WHA CHAN · Независимая студия Apple-приложений",
-    "hero.title": "Нативные Apple-приложения для замера скорости, защиты сети и продуктивности",
-    "hero.subtitle": "Приватные и быстрые утилиты для iOS и macOS. Изучите каталог приложений, свяжитесь с поддержкой или ознакомьтесь с правилами.",
-    "hero.cta.apps": "Все приложения",
-    "hero.cta.support": "Техподдержка",
-    "apps.title": "Наши приложения",
-    "apps.sub": "5 нативных приложений Apple",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Флагман замера скорости",
-    "app.speedbaby.tagline": "5G / Wi-Fi тест скорости и диагностика сети",
-    "app.speedbaby.desc": "Замер входящей и исходящей скорости, Ping, джиттера и сравнение узлов в реальном времени.",
-    "app.speedbaby.b1": "Точный замер 5G и Wi-Fi",
-    "app.speedbaby.b2": "Диагностика Ping и джиттера",
-    "app.speedbaby.b3": "Нативно для iPhone, iPad и Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Защита Wi-Fi и LAN",
-    "app.netsentry.tagline": "Сканер устройств LAN, аудит портов роутера и тест канала",
-    "app.netsentry.desc": "Без доступа к геолокации и своего сервера: поиск чужих устройств в Wi-Fi, проверка опасных портов и DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Расчёт стоимости владения и подписок",
-    "app.worthy.desc": "Учёт дневной стоимости вещей и регулярных подписок для осознанных покупок.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Офлайн-изучение кантонского языка",
-    "app.cantonese.desc": "Словарь, произношение ютпхин и перевод с путунхуа на кантонский без интернета.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Лёгкий текстовый и голосовой переводчик",
-    "app.panda.desc": "Быстрый и понятный переводчик для путешествий, учёбы и общения на iOS.",
-    "common.appstore": "Открыть в App Store",
-    "common.support": "Поддержка",
-    "legal.privacy": "Конфиденциальность",
-    "legal.terms": "Условия",
-    "legal.sub": "Подписка",
-    "support.title": "Техническая поддержка",
-    "support.sub": "Ответ по почте в течение 24–48 часов",
-    "support.gen.title": "Поддержка SpeedBaby и общие вопросы",
-    "support.gen.desc": "Вопросы и отзывы по SpeedBaby, Worthy, Cantonese и Panda Translate.",
-    "support.ns.title": "Поддержка NetSentry",
-    "support.ns.desc": "Вопросы по сканированию Wi-Fi, портам роутера, доступу к локальной сети и Pro-подписке.",
-    "faq.q1": "Как управлять подпиской, отменить 3-дневный пробный период или восстановить покупки?",
-    "faq.a1": "Оплата проходит через Apple. Управлять подпиской можно в Настройки iOS → Apple ID → Подписки (не позднее чем за 24 часа до продления).",
-    "faq.q2": "Зачем NetSentry доступ к локальной сети?",
-    "faq.a2": "Только для поиска роутера и устройств в вашей сети Wi-Fi. Геолокация не запрашивается, все данные хранятся локально.",
-    "faq.q3": "Что указать в письме в поддержку?",
-    "faq.a3": "Укажите название приложения, модель устройства, версию iOS/macOS и приложите скриншот."
-  },
-  "ar": {
-    "nav.apps": "التطبيقات",
-    "nav.support": "الدعم الفني",
-    "nav.faq": "الأسئلة الشائعة",
-    "nav.legal": "الشروط",
-    "hero.eyebrow": "WHA CHAN · استوديو تطبيقات Apple مستقل",
-    "hero.title": "تطبيقات Apple أصلية لقياس السرعة وحماية الشبكة والإنتاجية",
-    "hero.subtitle": "أدوات iOS و macOS سريعة وتحترم الخصوصية. تصفح تطبيقاتنا أو تواصل مع الدعم الفني أو راجع سياسات الاشتراك والخصوصية.",
-    "hero.cta.apps": "تصفح التطبيقات",
-    "hero.cta.support": "الدعم الفني",
-    "apps.title": "قائمة التطبيقات",
-    "apps.sub": "5 تطبيقات Apple أصلية",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "مقياس السرعة الرئيسي",
-    "app.speedbaby.tagline": "اختبار سرعة 5G و Wi-Fi وتشخيص الشبكة",
-    "app.speedbaby.desc": "قياس فوري لسرعة التحميل والرفع وزمن الاستجابة Ping والتذبذب عبر عدة عقد على iOS و macOS.",
-    "app.speedbaby.b1": "قياس فوري لشبكات 5G و Wi-Fi",
-    "app.speedbaby.b2": "تشخيص Ping والتذبذب",
-    "app.speedbaby.b3": "دعم أصلي لـ iPhone و iPad و Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "حارس Wi-Fi والشبكة",
-    "app.netsentry.tagline": "فحص أجهزة الشبكة المحلية ومنافذ الراوتر",
-    "app.netsentry.desc": "بدون إذن الموقع وبدون خادم خارجي: اكتشف الأجهزة الغريبة على Wi-Fi وافحص المنافذ المفتوحة وتناسق DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "حساب التكلفة اليومية وإدارة الاشتراكات",
-    "app.worthy.desc": "تتبع التكلفة اليومية لمقتنياتك واشتراكاتك المتكررة بوضوح.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "تعلم الكانتونية دون اتصال",
-    "app.cantonese.desc": "ابحث عن المفردات واستمع للنطق وحوّل العبارات إلى الكانتونية في أي وقت بدون إنترنت.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "مترجم نصوص وصوت متعدد اللغات",
-    "app.panda.desc": "ترجمة فورية وسهلة للسفر والدراسة والمحادثات اليومية على iOS.",
-    "common.appstore": "عرض في App Store",
-    "common.support": "الدعم",
-    "legal.privacy": "سياسة الخصوصية",
-    "legal.terms": "شروط الاستخدام",
-    "legal.sub": "تفاصيل الاشتراك",
-    "support.title": "الدعم الفني والتواصل",
-    "support.sub": "الرد خلال 24–48 ساعة عمل",
-    "support.gen.title": "دعم SpeedBaby والتطبيقات العامة",
-    "support.gen.desc": "للملاحظات وتقارير الأخطاء الخاصة بـ SpeedBaby و Worthy و Cantonese و Panda Translate.",
-    "support.ns.title": "الدعم المخصص لـ NetSentry",
-    "support.ns.desc": "لاستفسارات فحص Wi-Fi ومنافذ الراوتر وإذن الشبكة المحلية واشتراك Pro.",
-    "faq.q1": "كيف أدير التجديد التلقائي أو ألغي التجربة المجانية أو أستعيد المشتريات؟",
-    "faq.a1": "تتم الفوترة عبر Apple. يمكنك الإلغاء من إعدادات iOS ← Apple ID ← الاشتراكات قبل 24 ساعة من التجديد، واستعادة المشتريات من صفحة الترقية.",
-    "faq.q2": "لماذا يطلب NetSentry إذن الشبكة المحلية؟",
-    "faq.a2": "لاكتشاف الراوتر والأجهزة على شبكة Wi-Fi المحلية فقط. لا يتم طلب موقع GPS وتُحفظ جميع البيانات محليًا.",
-    "faq.q3": "ما المعلومات التي يُنصح بإرفاقها عند طلب الدعم؟",
-    "faq.a3": "يرجى ذكر اسم التطبيق وطراز الجهاز وإصدار النظام وإرفاق لقطات شاشة إن أمكن."
-  },
-  "ms": {
-    "nav.apps": "Aplikasi",
-    "nav.support": "Sokongan",
-    "nav.faq": "Soalan Lazim",
-    "nav.legal": "Undang-undang",
-    "hero.eyebrow": "WHA CHAN · Studio Aplikasi Apple Bebas",
-    "hero.title": "Aplikasi Apple Asli untuk Kelajuan, Keselamatan Wi-Fi & Utiliti",
-    "hero.subtitle": "Alat iOS dan macOS yang mengutamakan privasi tanpa gangguan. Terokai barisan aplikasi kami atau hubungi sokongan teknikal.",
-    "hero.cta.apps": "Teroka Aplikasi",
-    "hero.cta.support": "Sokongan Teknikal",
-    "apps.title": "Barisan Aplikasi",
-    "apps.sub": "5 Aplikasi Apple Asli",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Ujian Kelajuan Utama",
-    "app.speedbaby.tagline": "Ujian Kelajuan 5G / Wi-Fi & Kit Diagnostik Rangkaian",
-    "app.speedbaby.desc": "Kelajuan muat turun/muat naik masa nyata, kependaman Ping, getaran dan diagnostik berbilang nod untuk iOS dan macOS.",
-    "app.speedbaby.b1": "Kelajuan 5G & Wi-Fi Tepat",
-    "app.speedbaby.b2": "Diagnostik Ping & Getaran",
-    "app.speedbaby.b3": "Asli pada iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Pengawal Wi-Fi & LAN",
-    "app.netsentry.tagline": "Pengimbas peranti LAN, audit port penghala & semakan jalur lebar",
-    "app.netsentry.desc": "Tanpa kebenaran lokasi atau pelayan sendiri. Kesan peranti asing dalam Wi-Fi, audit port berisiko dan ketekalan DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Kos Harian & Penjejak Langganan",
-    "app.worthy.desc": "Jejaki kos penggunaan harian barangan dan langganan berkala anda dengan jelas.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Pembelajaran Kantonis Luar Talian",
-    "app.cantonese.desc": "Cari aksara, dengar sebutan Jyutping dan tukar frasa Mandarin ke Kantonis tanpa internet.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Penterjemah Teks & Suara Pantas",
-    "app.panda.desc": "Terjemahan berbilang bahasa yang kemas dan pantas untuk perjalanan dan perbualan harian di iOS.",
-    "common.appstore": "Lihat di App Store",
-    "common.support": "Sokongan",
-    "legal.privacy": "Privasi",
-    "legal.terms": "Terma",
-    "legal.sub": "Langganan",
-    "support.title": "Sokongan Teknikal",
-    "support.sub": "Balasan e-mel dalam 24–48 jam bekerja",
-    "support.gen.title": "Sokongan SpeedBaby & Umum",
-    "support.gen.desc": "Untuk maklum balas dan laporan pepijat SpeedBaby, Worthy, Cantonese dan Panda Translate.",
-    "support.ns.title": "Sokongan Khusus NetSentry",
-    "support.ns.desc": "Untuk imbasan Wi-Fi, port penghala, kebenaran Rangkaian Setempat atau langganan Pro.",
-    "faq.q1": "Bagaimana mengurus pembaharuan, membatalkan percubaan 3 hari atau memulihkan pembelian?",
-    "faq.a1": "Semua pembelian diurus oleh Apple di Tetapan iOS → Apple ID → Langganan (sekurang-kurangnya 24 jam sebelum pembaharuan).",
-    "faq.q2": "Mengapa NetSentry memerlukan kebenaran Rangkaian Setempat?",
-    "faq.a2": "Hanya untuk mengesan penghala dan peranti dalam Wi-Fi anda secara setempat. Lokasi GPS tidak diminta.",
-    "faq.q3": "Apakah maklumat yang membantu mempercepatkan sokongan?",
-    "faq.a3": "Sertakan nama aplikasi, model peranti, versi iOS/macOS dan tangkapan skrin jika ada."
-  },
-  "id": {
-    "nav.apps": "Aplikasi",
-    "nav.support": "Dukungan",
-    "nav.faq": "FAQ",
-    "nav.legal": "Legal",
-    "hero.eyebrow": "WHA CHAN · Studio Aplikasi Apple Independen",
-    "hero.title": "Aplikasi Apple Asli untuk Kecepatan, Keamanan Wi-Fi & Utilitas",
-    "hero.subtitle": "Alat iOS dan macOS yang mengutamakan privasi. Jelajahi katalog aplikasi kami atau hubungi dukungan teknis resmi.",
-    "hero.cta.apps": "Lihat Aplikasi",
-    "hero.cta.support": "Dukungan Teknis",
-    "apps.title": "Daftar Aplikasi",
-    "apps.sub": "5 Aplikasi Apple Asli",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Uji Kecepatan Utama",
-    "app.speedbaby.tagline": "Uji Kecepatan 5G / Wi-Fi & Toolkit Diagnostik Jaringan",
-    "app.speedbaby.desc": "Kecepatan unduh/unggah real-time, latensi Ping, jitter, dan diagnostik multi-node untuk iPhone, iPad, dan Mac.",
-    "app.speedbaby.b1": "Kecepatan 5G & Wi-Fi Presisi",
-    "app.speedbaby.b2": "Diagnostik Ping & Jitter",
-    "app.speedbaby.b3": "Asli di iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Penjaga Wi-Fi & LAN",
-    "app.netsentry.tagline": "Pemindai perangkat LAN, audit port router & cek bandwidth",
-    "app.netsentry.desc": "Tanpa izin lokasi dan tanpa server pribadi. Deteksi perangkat asing di Wi-Fi, port berisiko, dan konsistensi DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Biaya Harian & Pelacak Langganan",
-    "app.worthy.desc": "Catat biaya penggunaan harian barang dan kelola langganan berkala Anda dengan mudah.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Belajar Bahasa Kanton Offline",
-    "app.cantonese.desc": "Cari kosakata, dengarkan pelafalan Jyutping, dan ubah Mandarin ke Kanton kapan saja tanpa internet.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Penerjemah Teks & Suara Cepat",
-    "app.panda.desc": "Terjemahan multibahasa yang bersih dan instan untuk perjalanan dan percakapan sehari-hari di iOS.",
-    "common.appstore": "Lihat di App Store",
-    "common.support": "Dukungan",
-    "legal.privacy": "Privasi",
-    "legal.terms": "Ketentuan",
-    "legal.sub": "Langganan",
-    "support.title": "Dukungan Teknis",
-    "support.sub": "Balasan email dalam 24–48 jam kerja",
-    "support.gen.title": "Dukungan SpeedBaby & Umum",
-    "support.gen.desc": "Untuk masukan, laporan bug, atau kerja sama terkait SpeedBaby, Worthy, Cantonese, dan Panda Translate.",
-    "support.ns.title": "Dukungan Khusus NetSentry",
-    "support.ns.desc": "Untuk pemindaian Wi-Fi, port router, izin Jaringan Lokal, atau langganan Pro.",
-    "faq.q1": "Bagaimana cara mengelola perpanjangan, membatalkan uji coba 3 hari, atau memulihkan pembelian?",
-    "faq.a1": "Semua pembelian dikelola Apple melalui Pengaturan iOS → Apple ID → Langganan (minimal 24 jam sebelum perpanjangan).",
-    "faq.q2": "Mengapa NetSentry meminta izin Jaringan Lokal?",
-    "faq.a2": "Hanya untuk mendeteksi router dan perangkat di Wi-Fi Anda secara lokal. Tidak meminta GPS dan semua data tersimpan di perangkat.",
-    "faq.q3": "Informasi apa yang perlu disertakan saat menghubungi dukungan?",
-    "faq.a3": "Sertakan nama aplikasi, model perangkat, versi iOS/macOS, dan tangkapan layar bila ada."
-  },
-  "vi": {
-    "nav.apps": "Ứng dụng",
-    "nav.support": "Hỗ trợ",
-    "nav.faq": "Hỏi đáp",
-    "nav.legal": "Pháp lý",
-    "hero.eyebrow": "WHA CHAN · Studio Ứng dụng Apple Độc lập",
-    "hero.title": "Ứng dụng Apple gốc cho Tốc độ mạng, Bảo mật Wi-Fi & Tiện ích",
-    "hero.subtitle": "Công cụ iOS và macOS đề cao quyền riêng tư. Khám phá danh sách ứng dụng, liên hệ hỗ trợ kỹ thuật hoặc xem điều khoản.",
-    "hero.cta.apps": "Khám phá ứng dụng",
-    "hero.cta.support": "Hỗ trợ kỹ thuật",
-    "apps.title": "Danh sách Ứng dụng",
-    "apps.sub": "5 Ứng dụng Apple gốc",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Đo tốc độ chủ lực",
-    "app.speedbaby.tagline": "Đo tốc độ 5G / Wi-Fi & Chẩn đoán mạng chuyên nghiệp",
-    "app.speedbaby.desc": "Đo tốc độ tải xuống/lên theo thời gian thực, độ trễ Ping, jitter và kiểm tra đa nút trên iPhone, iPad và Mac.",
-    "app.speedbaby.b1": "Đo 5G & Wi-Fi chính xác từng ms",
-    "app.speedbaby.b2": "Chẩn đoán Ping & Jitter",
-    "app.speedbaby.b3": "Hỗ trợ gốc iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Bảo vệ Wi-Fi & LAN",
-    "app.netsentry.tagline": "Quét thiết bị LAN, kiểm tra cổng router & đo băng thông",
-    "app.netsentry.desc": "Không cần quyền vị trí, không máy chủ riêng. Phát hiện thiết bị lạ trên Wi-Fi, kiểm tra cổng rủi ro và DNS.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Tính chi phí mỗi ngày & Quản lý gói đăng ký",
-    "app.worthy.desc": "Theo dõi chi phí sử dụng hằng ngày của đồ dùng và các gói đăng ký định kỳ.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Học tiếng Quảng Đông ngoại tuyến",
-    "app.cantonese.desc": "Tra cứu từ vựng, nghe phát âm Jyutping và chuyển đổi tiếng Phổ thông sang Quảng Đông mọi lúc không cần mạng.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Trình dịch văn bản & giọng nói đa ngôn ngữ",
-    "app.panda.desc": "Dịch nhanh gọn và trực quan cho du lịch, học tập và giao tiếp hằng ngày trên iOS.",
-    "common.appstore": "Xem trên App Store",
-    "common.support": "Hỗ trợ",
-    "legal.privacy": "Quyền riêng tư",
-    "legal.terms": "Điều khoản",
-    "legal.sub": "Gói đăng ký",
-    "support.title": "Hỗ trợ Kỹ thuật",
-    "support.sub": "Phản hồi qua email trong 24–48 giờ làm việc",
-    "support.gen.title": "Hỗ trợ SpeedBaby & Chung",
-    "support.gen.desc": "Góp ý, báo lỗi hoặc hợp tác cho SpeedBaby, Worthy, Cantonese và Panda Translate.",
-    "support.ns.title": "Hỗ trợ Riêng NetSentry",
-    "support.ns.desc": "Thắc mắc về quét Wi-Fi, cổng router, quyền Mạng cục bộ hoặc gói Pro.",
-    "faq.q1": "Làm sao quản lý gia hạn, hủy dùng thử 3 ngày hoặc khôi phục giao dịch?",
-    "faq.a1": "Mọi thanh toán do Apple xử lý tại Cài đặt iOS → Apple ID → Đăng ký (trước khi gia hạn ít nhất 24 giờ).",
-    "faq.q2": "Tại sao NetSentry cần quyền Mạng cục bộ?",
-    "faq.a2": "Chỉ dùng để tìm router và thiết bị trong cùng mạng Wi-Fi. Không thu thập GPS và mọi dữ liệu lưu cục bộ trên máy.",
-    "faq.q3": "Cần cung cấp thông tin gì khi gửi yêu cầu hỗ trợ?",
-    "faq.a3": "Vui lòng ghi rõ tên ứng dụng, dòng máy, phiên bản iOS/macOS và ảnh chụp màn hình nếu có."
-  },
-  "nl": {
-    "nav.apps": "Apps",
-    "nav.support": "Support",
-    "nav.faq": "FAQ",
-    "nav.legal": "Juridisch",
-    "hero.eyebrow": "WHA CHAN · Onafhankelijke Apple App Studio",
-    "hero.title": "Native Apple-apps voor snelheid, wifi-beveiliging en productiviteit",
-    "hero.subtitle": "Privacyvriendelijke, snelle tools voor iOS en macOS. Bekijk onze apps, neem contact op met support of lees de voorwaarden.",
-    "hero.cta.apps": "Bekijk apps",
-    "hero.cta.support": "Technische support",
-    "apps.title": "App-overzicht",
-    "apps.sub": "5 Native Apple-apps",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Vlaggenschip Speedtest",
-    "app.speedbaby.tagline": "5G- & wifi-snelheidstest en netwerkdiagnose",
-    "app.speedbaby.desc": "Realtime download-/uploadsnelheid, ping, jitter en multi-node diagnose voor iPhone, iPad en Mac.",
-    "app.speedbaby.b1": "5G & wifi-meting op milliseconden",
-    "app.speedbaby.b2": "Ping- & jitterdiagnose",
-    "app.speedbaby.b3": "Native op iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Wifi- & LAN-bewaker",
-    "app.netsentry.tagline": "LAN-scanner, routerpoortaudit & bandbreedtecheck",
-    "app.netsentry.desc": "Zonder locatietoegang en zonder eigen backend: detecteer onbekende apparaten, open poorten en DNS-consistentie.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Dagelijkse kosten & abonnementenbeheer",
-    "app.worthy.desc": "Houd de dagelijkse gebruikskosten van aankopen en terugkerende abonnementen overzichtelijk bij.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Offline Kantonees leren",
-    "app.cantonese.desc": "Zoek tekens op, luister naar Jyutping-uitspraak en zet Mandarijn offline om naar Kantonees.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Snelle tekst- & spraakvertaler",
-    "app.panda.desc": "Eenvoudige, directe vertaling voor reizen, studie en dagelijks gebruik op iOS.",
-    "common.appstore": "Bekijk in App Store",
-    "common.support": "Support",
-    "legal.privacy": "Privacybeleid",
-    "legal.terms": "Voorwaarden",
-    "legal.sub": "Abonnement",
-    "support.title": "Technische Support",
-    "support.sub": "E-mailreactie binnen 24–48 uur",
-    "support.gen.title": "SpeedBaby & Algemene Support",
-    "support.gen.desc": "Voor feedback en bugrapporten over SpeedBaby, Worthy, Cantonese en Panda Translate.",
-    "support.ns.title": "NetSentry Speciale Support",
-    "support.ns.desc": "Voor vragen over wifi-scans, routerpoorten, lokaal netwerk of Pro-abonnementen.",
-    "faq.q1": "Hoe beheer ik verlengingen, annuleer ik de proefperiode of herstel ik aankopen?",
-    "faq.a1": "Alle aankopen verlopen via Apple (iOS Instellingen → Apple ID → Abonnementen, min. 24 uur voor verlenging).",
-    "faq.q2": "Waarom vraagt NetSentry toegang tot het lokale netwerk?",
-    "faq.a2": "Alleen om uw router en apparaten op uw eigen wifi te vinden. Er wordt geen GPS-locatie gevraagd.",
-    "faq.q3": "Welke gegevens helpen bij snelle ondersteuning?",
-    "faq.a3": "Vermeld de app-naam, apparaatmodel, iOS/macOS-versie en voeg indien mogelijk een screenshot toe."
-  },
-  "fi": {
-    "nav.apps": "Sovellukset",
-    "nav.support": "Tuki",
-    "nav.faq": "UKK",
-    "nav.legal": "Ehdot",
-    "hero.eyebrow": "WHA CHAN · Itsenäinen Apple-sovellusstudio",
-    "hero.title": "Natiivit Apple-sovellukset nopeustestiin, Wi-Fi-suojaan ja arkeen",
-    "hero.subtitle": "Yksityisyyttä kunnioittavia työkaluja iOS:lle ja macOS:lle. Tutustu sovelluksiin, ota yhteyttä tukeen tai lue ehdot.",
-    "hero.cta.apps": "Selaa sovelluksia",
-    "hero.cta.support": "Tekninen tuki",
-    "apps.title": "Sovellusvalikoima",
-    "apps.sub": "5 natiivia Apple-sovellusta",
-    "app.speedbaby.name": "SpeedBaby",
-    "app.speedbaby.badge": "Päänopeustesti",
-    "app.speedbaby.tagline": "5G- ja Wi-Fi-nopeustesti sekä verkkodiagnostiikka",
-    "app.speedbaby.desc": "Reaaliaikainen lataus- ja lähetysnopeus, Ping-viive, jitter ja monisolmutestaus iPhonelle, iPadille ja Macille.",
-    "app.speedbaby.b1": "5G- & Wi-Fi-nopeustesti",
-    "app.speedbaby.b2": "Ping- ja jitter-diagnostiikka",
-    "app.speedbaby.b3": "Natiivi iPhone, iPad & Mac",
-    "app.netsentry.name": "NetSentry",
-    "app.netsentry.badge": "Wi-Fi- ja LAN-suoja",
-    "app.netsentry.tagline": "LAN-laitehaku, reitittimen porttitarkastus & kaistatesti",
-    "app.netsentry.desc": "Ei sijaintilupaa eikä omaa palvelinta: tunnista vieraat Wi-Fi-laitteet, avoimet portit ja DNS-poikkeamat.",
-    "app.worthy.name": "Worthy",
-    "app.worthy.tagline": "Päiväkustannus- ja tilausseuranta",
-    "app.worthy.desc": "Seuraa hankintojesi päiväkohtaista hintaa ja toistuvia tilauksia selkeästi.",
-    "app.cantonese.name": "Cantonese (暢粵)",
-    "app.cantonese.tagline": "Kantoninkiinan opiskelu offline-tilassa",
-    "app.cantonese.desc": "Etsi sanoja, kuuntele Jyutping-ääntämystä ja käännä mandariinista kantoniksi ilman nettiä.",
-    "app.panda.name": "Panda Translate",
-    "app.panda.tagline": "Nopea teksti- ja puhekääntäjä",
-    "app.panda.desc": "Selkeä ja välitön käännöstyökalu matkailuun, opiskeluun ja arkeen iOS:llä.",
-    "common.appstore": "Avaa App Storessa",
-    "common.support": "Tuki",
-    "legal.privacy": "Tietosuoja",
-    "legal.terms": "Käyttöehdot",
-    "legal.sub": "Tilausehdot",
-    "support.title": "Tekninen tuki",
-    "support.sub": "Sähköpostivastaus 24–48 arkipäivän tunnissa",
-    "support.gen.title": "SpeedBaby ja yleinen tuki",
-    "support.gen.desc": "Palaute ja virheilmoitukset sovelluksista SpeedBaby, Worthy, Cantonese ja Panda Translate.",
-    "support.ns.title": "NetSentry-erityistuki",
-    "support.ns.desc": "Kysymykset Wi-Fi-skannauksesta, reitittimen porteista, lähiverkkoluvasta tai Pro-tilauksesta.",
-    "faq.q1": "Miten hallitsen tilausta, perun 3 päivän kokeilun tai palautan ostot?",
-    "faq.a1": "Kaikki maksut kulkevat Applen kautta (iOS Asetukset → Apple ID → Tilaukset vähintään 24 h ennen uusimista).",
-    "faq.q2": "Miksi NetSentry pyytää lähiverkon käyttöoikeutta?",
-    "faq.a2": "Vain reitittimen ja saman Wi-Fi-verkon laitteiden tunnistamiseen paikallisesti. GPS-sijaintia ei pyydetä.",
-    "faq.q3": "Mitä tietoja tukipyyntöön kannattaa liittää?",
-    "faq.a3": "Liitä sovelluksen nimi, laitemalli, iOS/macOS-versio ja kuvakaappaus mahdollisuuksien mukaan."
-  }
-};
-
-      const langSelect = document.getElementById("langSelect");
-      const themeToggle = document.getElementById("themeToggle");
-
-      function detectLang() {
-        const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-        for (const raw of langs) {
-          const l = String(raw || "").toLowerCase();
-          if (l.startsWith("zh-hk") || l.startsWith("zh-mo") || l.includes("hant-hk")) return "zh-Hant-HK";
-          if (l.startsWith("zh-tw") || l.includes("hant")) return "zh-Hant";
-          if (l.startsWith("zh")) return "zh-Hans";
-          if (l.startsWith("ja")) return "ja";
-          if (l.startsWith("ko")) return "ko";
-          if (l.startsWith("de")) return "de";
-          if (l.startsWith("fr")) return "fr";
-          if (l.startsWith("es")) return "es";
-          if (l.startsWith("pt")) return "pt-PT";
-          if (l.startsWith("ru")) return "ru";
-          if (l.startsWith("ar")) return "ar";
-          if (l.startsWith("ms")) return "ms";
-          if (l.startsWith("id")) return "id";
-          if (l.startsWith("vi")) return "vi";
-          if (l.startsWith("nl")) return "nl";
-          if (l.startsWith("fi")) return "fi";
-          if (l.startsWith("en")) return "en";
-        }
-        return "en";
-      }
-
-      let currentLang = detectLang();
-
-      function applyLang(lang) {
-        currentLang = i18n[lang] ? lang : "en";
-        document.documentElement.lang = currentLang;
-        document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-        langSelect.value = currentLang;
-        const dict = i18n[currentLang];
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.textContent = dict[key];
-        });
-      }
-
-      langSelect.addEventListener("change", function () {
-        applyLang(langSelect.value);
-      });
-
-      const themes = ["auto", "light", "dark"];
-      let themeIdx = 0;
-      themeToggle.addEventListener("click", function () {
-        themeIdx = (themeIdx + 1) % themes.length;
-        const mode = themes[themeIdx];
-        if (mode === "auto") {
-          document.documentElement.removeAttribute("data-theme");
-          themeToggle.textContent = "◐";
-        } else if (mode === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-          themeToggle.textContent = "☀";
-        } else {
-          document.documentElement.setAttribute("data-theme", "dark");
-          themeToggle.textContent = "☾";
-        }
-      });
-
-      applyLang(currentLang);
-    })();
-  </script>
+  <div id="toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
 </body>
 </html>
