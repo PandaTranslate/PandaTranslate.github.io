@@ -1,52 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>ReelSlim — Privacy Policy | 隐私政策</title>
   <style>
     :root {
-      --bg: #f6f7fa;
+      --bg: #f5f6f9;
       --surface: #ffffff;
       --subtle: #eef1f6;
       --text: #111827;
       --muted: #4b5563;
-      --border: rgba(17, 24, 39, 0.08);
+      --border: rgba(17, 24, 39, 0.09);
       --accent: #0a84ff;
-      --note-bg: rgba(10, 132, 255, 0.08);
+      --note-bg: rgba(10, 132, 255, 0.07);
+      --warn-bg: rgba(217, 119, 6, 0.08);
+      --warn-border: #d97706;
+      --ok-bg: rgba(16, 185, 129, 0.08);
+      --ok-border: #10b981;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0b0d12;
         --surface: #151821;
-        --subtle: #1e2230;
+        --subtle: #1e2330;
         --text: #f3f4f6;
         --muted: #9ca3af;
-        --border: rgba(255, 255, 255, 0.08);
-        --accent: #3b9eff;
-        --note-bg: rgba(59, 158, 255, 0.12);
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #409cff;
+        --note-bg: rgba(64, 156, 255, 0.12);
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-border: #34d399;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 56px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.68;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
     }
     @media (max-width: 600px) {
-      body { padding: 12px 10px 32px; }
+      body { padding: 12px 10px 36px; }
       .container { padding: 20px 16px; border-radius: 14px; }
     }
     .topbar {
@@ -56,7 +66,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -68,13 +78,16 @@
       font-size: 13px;
       text-decoration: none;
       color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       background: var(--subtle);
+      transition: opacity 0.15s ease;
     }
+    .nav a:hover { opacity: 0.85; }
     .nav a.active {
       color: var(--accent);
       font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
     .lang-btn {
       appearance: none;
@@ -83,49 +96,72 @@
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 13px;
+      border-radius: 9px;
       cursor: pointer;
     }
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       line-height: 1.25;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
     }
     h2 {
       font-size: 1.15rem;
-      margin: 24px 0 8px;
+      margin: 28px 0 10px;
+      padding-top: 4px;
     }
     h3 {
       font-size: 1rem;
-      margin: 16px 0 6px;
+      margin: 18px 0 6px;
     }
     p, li {
       color: var(--text);
       font-size: 0.96rem;
     }
-    ul {
+    ul, ol {
       padding-left: 20px;
       margin: 8px 0 14px;
     }
-    li { margin-bottom: 6px; }
+    li { margin-bottom: 7px; }
     .meta {
       background: var(--note-bg);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
       font-size: 0.9rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .meta p { margin: 4px 0; font-size: 0.9rem; }
+    .callout {
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 14px 0 18px;
+      font-size: 0.93rem;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--warn-border);
+    }
     .muted { color: var(--muted); }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
+      font-size: 0.87em;
       background: var(--subtle);
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 5px;
     }
     a { color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
     [data-lang="zh"] { display: none; }
     html[data-active-lang="zh"] [data-lang="en"] { display: none; }
     html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
@@ -147,6 +183,10 @@
           <span data-lang="en">Subscription Terms</span>
           <span data-lang="zh">订阅说明</span>
         </a>
+        <a href="https://pandatranslate.github.io/trimbyte-support.html">
+          <span data-lang="en">Support</span>
+          <span data-lang="zh">技术支持</span>
+        </a>
       </nav>
       <button id="langToggle" class="lang-btn" type="button" onclick="toggleLang()">简体中文</button>
     </div>
@@ -155,124 +195,158 @@
     <article data-lang="en">
       <h1>Privacy Policy for ReelSlim</h1>
       <div class="meta">
-        <p><strong>Effective Date:</strong> December 5, 2026</p>
+        <p><strong>Effective Date:</strong> December 6, 2026</p>
         <p><strong>Developer:</strong> WHA CHAN ("we", "us", or "our")</p>
-        <p><strong>App:</strong> ReelSlim (iOS)</p>
-        <!-- TODO before release: Confirm or replace speedbaby@foxmail.com with your active support email -->
-        <p><strong>Contact:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> <span class="muted">(Please confirm active support email before publishing)</span></p>
+        <p><strong>App:</strong> ReelSlim (iOS &amp; Share Extension)</p>
+        <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
       </div>
 
-      <h2>1. Overview: 100% On-Device Processing</h2>
-      <p>ReelSlim is built with a privacy-first, zero-backend architecture. All photo and video scanning, similarity/blur detection, compression, and storage calculations happen <strong>100% locally on your iPhone</strong>. We do not operate servers to upload, store, view, or process your photos, videos, or personal files.</p>
+      <div class="callout callout-ok">
+        <strong>Privacy at a Glance:</strong> ReelSlim is built on a privacy-first, zero-backend architecture. All photo and video compression, duplicate/blur scanning, swipe cleanup, offline OCR text extraction, and Private Vault encryption happen <strong>100% locally on your iPhone</strong>. We never upload, store, inspect, or sell your personal media.
+      </div>
 
-      <h2>2. Data We Do Not Collect</h2>
-      <p>Consistent with our Apple App Privacy nutrition label (<strong>Data Not Collected</strong>) and <code>PrivacyInfo.xcprivacy</code> manifest:</p>
+      <h2>1. Data We Do Not Collect</h2>
+      <p>Consistent with our Apple App Store Privacy Nutrition Label (<strong>Data Not Collected</strong>) and in-app <code>PrivacyInfo.xcprivacy</code> manifest:</p>
       <ul>
-        <li><strong>No Photos or Videos Uploaded:</strong> Your media library never leaves your device.</li>
-        <li><strong>No Account Required:</strong> We do not ask for your name, email address, phone number, or account registration.</li>
-        <li><strong>No Tracking or Third-Party Ad SDKs:</strong> <code>NSPrivacyTracking</code> is <code>false</code>. ReelSlim contains no third-party advertising networks, behavioral analytics SDKs, or cross-app tracking (IDFA).</li>
-        <li><strong>No Location Harvesting:</strong> We do not collect or transmit your GPS location. When compressing a video, existing creation date and location metadata embedded in the original file are preserved locally in the saved copy solely on your device.</li>
+        <li><strong>No Media Uploads:</strong> Your photos, Live Photos, videos, screenshots, OCR text results, and Private Vault files never leave your device.</li>
+        <li><strong>No Account Required:</strong> ReelSlim requires no sign-up, login, name, email address, or phone number.</li>
+        <li><strong>Zero Tracking &amp; Zero Ad SDKs:</strong> <code>NSPrivacyTracking</code> is <code>false</code>. ReelSlim includes no third-party ad networks, behavioral analytics SDKs, crash-reporting trackers, or cross-app advertising identifiers (IDFA).</li>
+        <li><strong>No Location Harvesting:</strong> We do not collect or transmit your GPS location. When shrinking photos to HEIC, you can optionally strip embedded GPS location metadata locally for privacy; when compressing videos, original creation date and location metadata can be preserved locally in the saved copy on your device.</li>
       </ul>
 
-      <h2>3. Permissions &amp; How They Are Used</h2>
-      <h3>3.1 Photo Library Access (<code>NSPhotoLibraryUsageDescription</code> &amp; <code>NSPhotoLibraryAddUsageDescription</code>)</h3>
+      <h2>2. How On-Device Features Process Your Media</h2>
       <ul>
-        <li><strong>Scanning &amp; Preview:</strong> Used strictly on-device to identify duplicate/similar photos, screenshots, blurry shots, and large videos, and to display thumbnails.</li>
-        <li><strong>iCloud-Stored Media (Optional):</strong> If you use iCloud Photos ("Optimize iPhone Storage") and allow network scanning in Settings (or explicitly select an iCloud video to compress), ReelSlim uses Apple's native <code>PhotoKit</code> framework to request the asset directly from Apple iCloud to your device for local analysis or compression. Nothing passes through any developer server.</li>
-        <li><strong>Safe Deletion:</strong> ReelSlim never silently deletes your files. Every deletion requires your explicit confirmation via the iOS system dialog and moves items to Apple's <strong>Recently Deleted</strong> album, where they remain recoverable for 30 days.</li>
+        <li><strong>Compress (4K/HDR Video &amp; Batch HEIC Photo Shrink):</strong> Uses Apple's hardware-accelerated media frameworks locally on-device. Original files are never silently removed; you verify and explicitly confirm before moving originals to Apple Photos' <strong>Recently Deleted</strong> album (recoverable for 30 days).</li>
+        <li><strong>Clean (Duplicate / Similar / Screenshot / Blurry &amp; Swipe-by-Month):</strong> Similarity hashing, blur detection, and swipe progress run strictly on-device. Every deletion requires explicit confirmation through the iOS system prompt and goes to <strong>Recently Deleted</strong> for 30 days.</li>
+        <li><strong>Private Vault (Local Encryption):</strong> Photos and videos imported from your Photo Library or the Files app are encrypted locally using <strong>AES-256-GCM chunked encryption</strong> (4 MB chunks). Your Vault master key and optional 6-digit PIN hash (<strong>PBKDF2-HMAC-SHA256</strong>) are stored exclusively in the local iOS Keychain. Access is protected by <strong>Face ID / Touch ID</strong> (via Apple's <code>LocalAuthentication</code>) and/or your independent 6-digit Vault PIN. We never receive biometric data, PINs, or encryption keys.</li>
+        <li><strong>Share Extension (<code>com.whachan.trimbyte.app.share</code>):</strong> When you share photos or videos from Photos or other apps to ReelSlim for compression or Private Vault import, files are streamed locally through the device-only App Group container (<code>group.com.whachan.trimbyte.app</code>). Temporary handoff batches are deleted immediately after import (with an automatic 24-hour stale-batch cleanup) and are never uploaded.</li>
+        <li><strong>On-Device Offline OCR:</strong> Text recognition inside photo previews uses Apple's local <code>Vision</code> framework entirely offline. Recognized text is never transmitted off your device.</li>
       </ul>
 
-      <h3>3.2 Local Storage (<code>UserDefaults</code> &amp; iOS Keychain)</h3>
+      <div class="callout callout-warn">
+        <strong>Important Notice About Private Vault Recovery:</strong> Because ReelSlim has no cloud backup or developer server and encryption keys never leave your iPhone, <strong>we cannot recover encrypted Vault files</strong> if you uninstall ReelSlim, erase your device, or forget your Vault PIN and cannot authenticate via device biometrics/passcode. Please export or restore important media to Photos before uninstalling the app.
+      </div>
+
+      <h2>3. Permissions &amp; Local Storage</h2>
       <ul>
-        <li><strong>App Preferences &amp; Scan Cache (<code>UserDefaults</code>):</strong> Used locally to store your preferences (such as Wi-Fi-only scanning) and on-device scan cache metadata to speed up subsequent scans.</li>
-        <li><strong>Free-Tier Quota (<code>Keychain</code>):</strong> Used locally on your device to track your remaining free cleanups (15 free photo cleanups and 1 free video compression).</li>
+        <li><strong>Photo Library (<code>NSPhotoLibraryUsageDescription</code> &amp; <code>NSPhotoLibraryAddUsageDescription</code>):</strong> Used strictly on-device to scan media, save compressed copies, restore Vault items back to Photos, and request system-confirmed deletions. If you use iCloud Photos ("Optimize iPhone Storage") and allow network scanning or select an iCloud video, Apple's native <code>PhotoKit</code> downloads the asset directly from Apple iCloud to your iPhone—never through any developer server.</li>
+        <li><strong>Face ID / Biometrics (<code>NSFaceIDUsageDescription</code>):</strong> Used exclusively by iOS to unlock your Private Vault and Vault Security settings. Biometric data stays within Apple's Secure Enclave and is never accessible to ReelSlim.</li>
+        <li><strong>Local Storage (<code>UserDefaults</code>, Disk Space API &amp; Keychain):</strong> <code>UserDefaults</code> (reason <code>CA92.1</code>) stores app preferences and local scan cache; disk space APIs (<code>85F4.1</code>, <code>E174.1</code>) calculate reclaimable storage; iOS Keychain stores your local Vault encryption key, salted PIN hash, and local free-tier quota counters (2 free video compressions, 15 free photo cleanups/shrinks, and 5 free Private Vault items).</li>
       </ul>
 
-      <h2>4. In-App Purchases &amp; Subscriptions</h2>
-      <p>All purchases and subscriptions are processed exclusively by Apple via <strong>StoreKit 2</strong> and the App Store. We never receive or store your credit card, billing address, or Apple ID credentials. Apple may provide us with anonymized transaction entitlements solely to unlock ReelSlim Pro features on your device. Please also review our <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">Terms of Use</a> and <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">Subscription Terms</a>.</p>
+      <h2>4. Minimal Anonymous Network Requests</h2>
+      <p>Core photo, video, OCR, and Private Vault features work <strong>100% offline</strong>. ReelSlim initiates minimal, strictly anonymous network requests only in the following two situations:</p>
+      <ol>
+        <li><strong>Apple StoreKit 2 (Purchases &amp; Restore):</strong> Communicates directly with Apple's App Store to display localized pricing, process subscriptions or Lifetime purchases, and verify/restore entitlements. We never receive your payment card, billing address, or Apple ID credentials.</li>
+        <li><strong>Settings &rarr; "More Apps" Showcase:</strong> Fetches a static public list of our other iOS app IDs (<code>https://pandatranslate.github.io/OnlineAppId.txt</code>) and queries Apple's public iTunes Store Lookup API to refresh app titles and icons. These requests contain <strong>no personal information, no account or device identifiers, and no advertising IDs (IDFA)</strong>. Built-in fallback metadata is used when offline.</li>
+      </ol>
 
       <h2>5. Children's Privacy</h2>
-      <p>ReelSlim does not knowingly collect personal information from anyone, including children under the age of 13 (or the applicable age in your jurisdiction).</p>
+      <p>ReelSlim does not knowingly collect personal information from anyone, including children under the age of 13 (or the applicable minimum age in your jurisdiction).</p>
 
-      <h2>6. Your Rights (GDPR / CCPA / CPRA)</h2>
-      <p>Because ReelSlim does not collect, store, or sell any personal data, there is no personal data held on our servers to access, export, or delete. You can revoke Photo Library access at any time in <strong>iOS Settings &rarr; ReelSlim &rarr; Photos</strong>, or delete the app to remove all local app cache and preferences.</p>
+      <h2>6. Your Privacy Rights (GDPR / CCPA / CPRA)</h2>
+      <p>Because ReelSlim does not collect, store, share, or sell personal data on any server, there is no server-side personal profile to access, export, or erase. You remain in full control at all times: you can revoke Photos or Face ID permissions in <strong>iOS Settings &rarr; ReelSlim</strong>, delete Vault items inside the app, or uninstall ReelSlim to erase all local app data.</p>
 
       <h2>7. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. The updated version will be indicated by an updated "Effective Date" at the top of this page.</p>
+      <p>We may update this Privacy Policy to reflect new features or legal requirements. Any updates will appear on this page with a revised Effective Date.</p>
 
       <h2>8. Contact Us</h2>
-      <!-- TODO before release: Confirm or replace speedbaby@foxmail.com with your active support email -->
-      <p>If you have any questions about this Privacy Policy, please contact us at:<br />
-      <strong>Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a><br />
-      <strong>Website:</strong> <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">https://pandatranslate.github.io/trimbyte-privacy-policy.html</a></p>
+      <p>If you have any questions about this Privacy Policy, please contact us:</p>
+      <ul>
+        <li><strong>Developer:</strong> WHA CHAN</li>
+        <li><strong>Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        <li><strong>Related Pages:</strong> <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">Terms of Use</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">Subscription Terms</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-support.html">Support</a></li>
+      </ul>
     </article>
 
     <!-- SIMPLIFIED CHINESE -->
     <article data-lang="zh">
       <h1>ReelSlim 隐私政策（Privacy Policy）</h1>
       <div class="meta">
-        <p><strong>生效日期：</strong>2026 年 12 月 5 日</p>
+        <p><strong>生效日期：</strong>2026 年 12 月 6 日</p>
         <p><strong>开发者：</strong>WHA CHAN（独立 iOS 开发者）</p>
-        <p><strong>应用名称：</strong>ReelSlim</p>
-        <!-- 上线前请确认或替换 speedbaby@foxmail.com 为你的实际可用客服邮箱 -->
-        <p><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> <span class="muted">（上线前请替换为你的实际可用客服邮箱）</span></p>
+        <p><strong>适用应用：</strong>ReelSlim（iOS 主应用及 Share Extension 分享扩展）</p>
+        <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
       </div>
 
-      <h2>1. 核心原则：100% 本地处理</h2>
-      <p>ReelSlim 采用零后端、纯本地隐私架构。所有照片与视频扫描、重复/相似/模糊识别、视频压缩及空间计算均<strong>100% 在你的 iPhone 本地完成</strong>。我们不设任何服务器来上传、存储、查看或处理你的照片、视频或个人文件。</p>
+      <div class="callout callout-ok">
+        <strong>核心隐私承诺：</strong>ReelSlim 采用零后端、纯本地隐私架构。所有照片与视频压缩、重复/模糊扫描、按月滑卡整理、端侧离线 OCR 文字识别以及隐私保险箱加密均<strong>100% 在你的 iPhone 本地完成</strong>，我们绝不上传、存储、查看或出售你的个人媒体。
+      </div>
 
-      <h2>2. 我们不收集任何数据</h2>
-      <p>与 App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）及应用内 <code>PrivacyInfo.xcprivacy</code> 清单完全一致：</p>
+      <h2>1. 我们不收集任何个人数据</h2>
+      <p>与 App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）及应用内 <code>PrivacyInfo.xcprivacy</code> 清单保持完全一致：</p>
       <ul>
-        <li><strong>不上传照片或视频：</strong>你的相册媒体永远不会离开你的设备。</li>
-        <li><strong>无需注册账号：</strong>无需提供姓名、邮箱、手机号或登录信息即可使用全部功能。</li>
-        <li><strong>零追踪与零第三方广告 SDK：</strong><code>NSPrivacyTracking</code> 为 <code>false</code>。应用内不包含任何第三方广告网络、行为分析统计 SDK 或跨应用追踪（IDFA）。</li>
-        <li><strong>不收集位置信息：</strong>我们不会收集或传输你的 GPS 定位。压缩视频时，仅在本地将原视频原有的拍摄时间与地点元数据保留到压缩后的新视频中。</li>
+        <li><strong>绝不上传媒体文件：</strong>你的照片、实况照片、视频、截图、OCR 识别文本及保险箱加密文件永远不会离开你的设备。</li>
+        <li><strong>无需注册账号：</strong>无需提供姓名、邮箱、手机号或任何登录凭据即可使用全部功能。</li>
+        <li><strong>零追踪与零第三方广告 SDK：</strong><code>NSPrivacyTracking</code> 为 <code>false</code>。应用内不包含任何第三方广告网络、行为分析统计 SDK 或跨应用广告追踪（IDFA）。</li>
+        <li><strong>不采集位置信息：</strong>我们不收集或回传你的 GPS 定位。批量将照片转换为 HEIC 瘦身时，你可选择在本地一键抹除照片中的 GPS 位置隐私元数据；压缩视频时仅在本地按你的设置将原片拍摄时间与位置元数据保留至本机新视频中。</li>
       </ul>
 
-      <h2>3. 权限使用说明</h2>
+      <h2>2. 核心端侧功能与本地数据处理说明</h2>
       <ul>
-        <li><strong>照片图库权限（读取与写入）：</strong>
-          <ul>
-            <li>仅用于在设备本地扫描重复/相似照片、模糊照片、截图和大视频并生成缩略图。</li>
-            <li><strong>iCloud 照片（可选）：</strong>当你开启了 iPhone「优化存储空间」且允许网络扫描（或主动选择压缩云端视频）时，ReelSlim 会通过苹果原生 <code>PhotoKit</code> 直接从 Apple iCloud 拉取媒体到本机进行本地处理，不经过任何开发者服务器。</li>
-            <li><strong>安全删除：</strong>所有删除操作均需你通过 iOS 系统弹窗明确确认，删除后的项目会进入系统相册的<strong>「最近删除」</strong>并保留 30 天，绝不静默永久删除。</li>
-          </ul>
-        </li>
-        <li><strong>本地存储（<code>UserDefaults</code> 与 <code>Keychain</code>）：</strong>
-          <ul>
-            <li><code>UserDefaults</code>（原因码 <code>CA92.1</code>）：仅在本地保存扫描网络偏好设置及扫描缓存元数据以加速后续扫描。</li>
-            <li><code>Keychain</code>：仅在本地记录免费体验额度（15 张照片清理 + 1 个视频压缩）。</li>
-          </ul>
-        </li>
+        <li><strong>压缩（4K/HDR 视频瘦身 &amp; 实况/照片批量转 HEIC）：</strong>完全调用苹果硬件级媒体框架在设备本地完成。原文件绝不静默删除，需由你预览并明确确认后才移入系统相册「最近删除」（保留 30 天可随时恢复）。</li>
+        <li><strong>整理（重复/相似/截图/模糊 &amp; 按月滑卡归档）：</strong>图像特征比对、模糊度评估与滑卡归档进度全部在本地运行；所有删除均经 iOS 系统弹窗确认并进入 30 天「最近删除」兜底。</li>
+        <li><strong>隐私保险箱（本地强加密）：</strong>支持从系统相册与「文件」App 双渠道导入，采用 <strong>AES-256-GCM 本地分块加密</strong>（4 MB 分块）存储于应用沙盒内。保险箱主密钥及可选的 6 位独立密码哈希（<strong>PBKDF2-HMAC-SHA256</strong>）仅保存在本机 iOS Keychain 中，并通过 <strong>Face ID / Touch ID</strong>（苹果原生 <code>LocalAuthentication</code>）和/或独立 6 位密码解锁。开发者永远无法获取你的生物特征、密码或密钥。</li>
+        <li><strong>Share Extension 分享扩展（<code>com.whachan.trimbyte.app.share</code>）：</strong>当你从系统相册或其他 App 分享照片/视频至 ReelSlim 进行压缩或导入保险箱时，文件仅通过本机 App Group 容器（<code>group.com.whachan.trimbyte.app</code>）进行低内存流式暂存，主应用消费后立即删除临时批次（并设有 24 小时过期自动清理机制），全程不上传云端。</li>
+        <li><strong>端侧离线 OCR：</strong>图片预览中的文字提取基于苹果原生 <code>Vision</code> 框架在本地离线运行，识别结果不会发送到任何服务器。</li>
       </ul>
 
-      <h2>4. 应用内购买</h2>
-      <p>所有订阅与买断交易均由苹果公司通过 <strong>StoreKit 2</strong> 与 App Store 处理。我们不会获取或存储你的银行卡信息、账单地址或 Apple ID 密码。另请参阅我们的<a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">《用户协议》</a>与<a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">《订阅条款说明》</a>。</p>
+      <div class="callout callout-warn">
+        <strong>隐私保险箱数据不可找回重要提示：</strong>由于 ReelSlim 不设云端备份服务器且加密密钥永不离开你的设备，<strong>一旦你卸载 ReelSlim、抹掉设备，或遗忘 6 位独立密码且无法通过本机 Face ID / Touch ID / 锁屏密码认证，开发者无法为你找回任何本地加密文件</strong>。卸载应用前请务必先将保险箱内重要媒体还原至系统相册。
+      </div>
 
-      <h2>5. 你的权利与联系方式</h2>
-      <!-- 上线前请确认或替换 speedbaby@foxmail.com 为你的实际可用客服邮箱 -->
-      <p>由于我们不在服务器保存任何你的个人数据，你可以随时在 <strong>iOS 设置 &rarr; ReelSlim &rarr; 照片</strong> 中调整或撤回权限，或卸载应用以清除全部本地缓存。如有隐私疑问，请联系：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a>。</p>
-      <p><strong>网址：</strong><a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">https://pandatranslate.github.io/trimbyte-privacy-policy.html</a></p>
+      <h2>3. 系统权限与本地存储说明</h2>
+      <ul>
+        <li><strong>照片图库权限（读取与写入）：</strong>仅用于在本地扫描媒体、保存压缩结果、还原保险箱内容以及发起经你确认的安全删除。若你开启了 iCloud 照片「优化 iPhone 存储空间」并允许网络扫描或主动选择云端视频，ReelSlim 仅通过苹果原生 <code>PhotoKit</code> 直接从 Apple iCloud 拉取至本机处理，不经过任何开发者服务器。</li>
+        <li><strong>Face ID / 生物识别权限（<code>NSFaceIDUsageDescription</code>）：</strong>仅用于解锁隐私保险箱及修改保险箱安全设置，生物特征数据由苹果安全隔区独立处理，本应用无法访问。</li>
+        <li><strong>本地存储（<code>UserDefaults</code>、磁盘空间 API 与 <code>Keychain</code>）：</strong><code>UserDefaults</code>（原因码 <code>CA92.1</code>）仅存偏好设置与扫描缓存；磁盘空间 API（<code>85F4.1</code>、<code>E174.1</code>）用于计算可释放空间；本机 <code>Keychain</code> 仅存保险箱加密主密钥、加盐密码哈希及免费体验额度计数（2 次免费视频压缩、15 张免费照片清理/瘦身、5 项免费保险箱加密）。</li>
+      </ul>
+
+      <h2>4. 极简匿名网络请求诚实披露</h2>
+      <p>ReelSlim 的核心照片/视频处理、离线 OCR 与隐私保险箱均 <strong>100% 本地离线运行</strong>，仅在以下两种场景下会产生极简、完全匿名的网络请求：</p>
+      <ol>
+        <li><strong>Apple StoreKit 2 交易验证：</strong>直接与苹果 App Store 通信，用于展示当地货币价格、完成订阅/买断购买与恢复已购权益。我们不会接触你的银行卡、账单地址或 Apple ID 凭据。</li>
+        <li><strong>设置页「更多作品」展示：</strong>向静态公开列表（<code>https://pandatranslate.github.io/OnlineAppId.txt</code>）及苹果公开 iTunes Store 查询接口拉取开发者其他应用的基本展示信息与图标。该请求<strong>不包含任何个人身份信息、账号、设备标识符或广告追踪 ID（IDFA）</strong>；离线时自动回退至内置静态信息。</li>
+      </ol>
+
+      <h2>5. 未成年人隐私保护</h2>
+      <p>ReelSlim 不会主动收集包括 13 周岁以下（或所在司法辖区法定年龄以下）未成年人在内的任何用户的个人信息。</p>
+
+      <h2>6. 你的权利与联系方式</h2>
+      <p>由于我们不在服务器存储或出售你的任何个人数据，你始终对本机数据拥有完全控制权：可随时在 <strong>iOS 设置 &rarr; ReelSlim</strong> 中撤回照片或 Face ID 权限，或在应用内删除保险箱项目、卸载应用清除本地数据。如有任何隐私疑问，请联系：</p>
+      <ul>
+        <li><strong>开发者：</strong>WHA CHAN</li>
+        <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        <li><strong>相关页面：</strong><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">《用户协议》</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">《订阅说明》</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-support.html">技术支持</a></li>
+      </ul>
     </article>
+
+    <footer>
+      <span data-lang="en">&copy; 2026 WHA CHAN &middot; ReelSlim for iOS</span>
+      <span data-lang="zh">&copy; 2026 WHA CHAN &middot; ReelSlim（iOS）</span>
+    </footer>
   </main>
 
   <script>
     (function () {
-      var saved = localStorage.getItem('trimbyte_legal_lang');
-      var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-      applyLang(initial);
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = params.get('lang');
+      var saved = localStorage.getItem('reelslim_legal_lang');
+      var initial = (queryLang === 'zh' || queryLang === 'en') ? queryLang : (saved === 'zh' ? 'zh' : 'en');
+      applyLang(initial, false);
     })();
-    function applyLang(lang) {
+    function applyLang(lang, persist) {
       document.documentElement.setAttribute('data-active-lang', lang);
       document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
       var btn = document.getElementById('langToggle');
       if (btn) btn.textContent = lang === 'zh' ? 'English' : '简体中文';
-      localStorage.setItem('trimbyte_legal_lang', lang);
+      if (persist !== false) {
+        try { localStorage.setItem('reelslim_legal_lang', lang); } catch (e) {}
+      }
     }
     function toggleLang() {
       var current = document.documentElement.getAttribute('data-active-lang') || 'en';
-      applyLang(current === 'zh' ? 'en' : 'zh');
+      applyLang(current === 'zh' ? 'en' : 'zh', true);
     }
   </script>
 </body>

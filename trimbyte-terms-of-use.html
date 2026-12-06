@@ -1,52 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>ReelSlim — Terms of Use | 用户协议</title>
   <style>
     :root {
-      --bg: #f6f7fa;
+      --bg: #f5f6f9;
       --surface: #ffffff;
       --subtle: #eef1f6;
       --text: #111827;
       --muted: #4b5563;
-      --border: rgba(17, 24, 39, 0.08);
+      --border: rgba(17, 24, 39, 0.09);
       --accent: #0a84ff;
-      --note-bg: rgba(10, 132, 255, 0.08);
+      --note-bg: rgba(10, 132, 255, 0.07);
+      --warn-bg: rgba(217, 119, 6, 0.08);
+      --warn-border: #d97706;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0b0d12;
         --surface: #151821;
-        --subtle: #1e2230;
+        --subtle: #1e2330;
         --text: #f3f4f6;
         --muted: #9ca3af;
-        --border: rgba(255, 255, 255, 0.08);
-        --accent: #3b9eff;
-        --note-bg: rgba(59, 158, 255, 0.12);
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #409cff;
+        --note-bg: rgba(64, 156, 255, 0.12);
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 56px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.68;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
     }
     @media (max-width: 600px) {
-      body { padding: 12px 10px 32px; }
+      body { padding: 12px 10px 36px; }
       .container { padding: 20px 16px; border-radius: 14px; }
     }
     .topbar {
@@ -56,7 +62,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -68,13 +74,16 @@
       font-size: 13px;
       text-decoration: none;
       color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       background: var(--subtle);
+      transition: opacity 0.15s ease;
     }
+    .nav a:hover { opacity: 0.85; }
     .nav a.active {
       color: var(--accent);
       font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
     .lang-btn {
       appearance: none;
@@ -83,45 +92,62 @@
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 13px;
+      border-radius: 9px;
       cursor: pointer;
     }
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       line-height: 1.25;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
     }
     h2 {
       font-size: 1.15rem;
-      margin: 24px 0 8px;
+      margin: 28px 0 10px;
+      padding-top: 4px;
     }
     p, li {
       color: var(--text);
       font-size: 0.96rem;
     }
-    ul {
+    ul, ol {
       padding-left: 20px;
       margin: 8px 0 14px;
     }
-    li { margin-bottom: 6px; }
+    li { margin-bottom: 7px; }
     .meta {
       background: var(--note-bg);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
       font-size: 0.9rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .meta p { margin: 4px 0; font-size: 0.9rem; }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 14px 0 18px;
+      font-size: 0.93rem;
+    }
     .muted { color: var(--muted); }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
+      font-size: 0.87em;
       background: var(--subtle);
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 5px;
     }
     a { color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
     [data-lang="zh"] { display: none; }
     html[data-active-lang="zh"] [data-lang="en"] { display: none; }
     html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
@@ -143,6 +169,10 @@
           <span data-lang="en">Subscription Terms</span>
           <span data-lang="zh">订阅说明</span>
         </a>
+        <a href="https://pandatranslate.github.io/trimbyte-support.html">
+          <span data-lang="en">Support</span>
+          <span data-lang="zh">技术支持</span>
+        </a>
       </nav>
       <button id="langToggle" class="lang-btn" type="button" onclick="toggleLang()">简体中文</button>
     </div>
@@ -151,124 +181,169 @@
     <article data-lang="en">
       <h1>Terms of Use for ReelSlim</h1>
       <div class="meta">
-        <p><strong>Effective Date:</strong> December 5, 2026</p>
+        <p><strong>Effective Date:</strong> December 6, 2026</p>
         <p><strong>Developer:</strong> WHA CHAN ("we", "us", or "our")</p>
-        <p><strong>App:</strong> ReelSlim (iOS)</p>
-        <!-- TODO before release: Confirm or replace speedbaby@foxmail.com with your active support email -->
-        <p><strong>Contact:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> <span class="muted">(Please confirm active support email before publishing)</span></p>
+        <p><strong>App:</strong> ReelSlim (iOS &amp; Share Extension)</p>
+        <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
       </div>
 
       <h2>1. Acceptance of Terms</h2>
-      <p>By downloading, installing, or using <strong>ReelSlim</strong> ("the App"), you agree to be bound by these Terms of Use ("Terms") and our <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">Privacy Policy</a>. If you do not agree to these Terms, do not use the App. For purchases made through the Apple App Store, Apple's Standard Licensed Application End User License Agreement (EULA) also applies.</p>
+      <p>By downloading, installing, or using <strong>ReelSlim</strong> ("the App"), you agree to be bound by these Terms of Use ("Terms") and our <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">Privacy Policy</a>. If you do not agree to these Terms, please do not use the App. For downloads and purchases made through the Apple App Store, Apple's Standard Licensed Application End User License Agreement (EULA) also applies.</p>
 
       <h2>2. Description of Service</h2>
-      <p>ReelSlim is an on-device utility for iPhone that helps you identify duplicate/similar photos, blurry shots, screenshots, and large videos, and compress videos locally using Apple's native media frameworks.</p>
-
-      <h2>3. User Responsibility &amp; Data Safety</h2>
+      <p>ReelSlim is a 100% on-device iOS utility organized around three core tabs—<strong>Compress</strong>, <strong>Clean</strong>, and <strong>Private Vault</strong>—plus an iOS Share Extension and on-device offline OCR:</p>
       <ul>
-        <li><strong>You Control Deletions:</strong> ReelSlim provides suggestions (such as duplicate groups or blurry photo candidates), but <strong>you are solely responsible</strong> for reviewing and confirming which photos or videos to delete or compress.</li>
-        <li><strong>30-Day Recovery Window:</strong> Deleted items are moved to Apple Photos' <strong>Recently Deleted</strong> album for up to 30 days before permanent removal by iOS, unless you manually empty Recently Deleted.</li>
-        <li><strong>Original Video Replacement:</strong> When compressing a video, ReelSlim saves the compressed copy to your Photo Library first and asks for your explicit confirmation before deleting the original video. Please verify the compressed output before permanently removing the original.</li>
+        <li><strong>Compress:</strong> Hardware-accelerated 4K/HDR HEVC video compression and batch photo/Live Photo HEIC shrinking (with optional GPS location metadata removal).</li>
+        <li><strong>Clean:</strong> On-device detection of duplicate/similar photos, screenshots, and blurry shots, plus swipe-by-month review and Apple Photos cleanup.</li>
+        <li><strong>Private Vault:</strong> Local AES-256-GCM chunked encrypted storage protected by Face ID, Touch ID, and/or an independent 6-digit PIN (PBKDF2-HMAC-SHA256 in local Keychain), supporting imports from both Photos and the Files app.</li>
+        <li><strong>Share Extension &amp; Offline OCR:</strong> Local streaming handoff via App Group (<code>group.com.whachan.trimbyte.app</code>) to compress or lock shared media, and offline text recognition via Apple Vision.</li>
       </ul>
+
+      <h2>3. User Responsibility, Media Safety &amp; Private Vault Disclaimer</h2>
+      <ul>
+        <li><strong>You Control All Deletions:</strong> ReelSlim provides automated suggestions (such as duplicate groups or blurry photo candidates), but <strong>you are solely responsible</strong> for reviewing and confirming which photos or videos to delete or replace.</li>
+        <li><strong>30-Day System Recovery Window:</strong> Items deleted from your Photo Library are moved to Apple Photos' <strong>Recently Deleted</strong> album for up to 30 days before permanent removal by iOS, unless you manually empty Recently Deleted.</li>
+        <li><strong>Compressed Copy Verification:</strong> When compressing a video or shrinking photos, ReelSlim saves the new copy to your Photo Library first and asks for your explicit confirmation before moving originals to Recently Deleted. Please verify output quality before permanently removing originals.</li>
+      </ul>
+
+      <div class="callout-warn">
+        <strong>Private Vault Local-Only &amp; Irrecoverable Data Disclaimer:</strong> Private Vault files are encrypted locally on your iPhone with keys stored exclusively in your device's Keychain. ReelSlim does not upload or back up Vault files to any cloud server. <strong>If you uninstall ReelSlim, erase or lose your iPhone, or forget your Vault PIN and cannot authenticate via device biometrics/passcode, your encrypted Vault files cannot be recovered by WHA CHAN.</strong> You are solely responsible for backing up or exporting critical media before uninstalling the App.
+      </div>
 
       <h2>4. Free Tier &amp; ReelSlim Pro Purchases</h2>
       <ul>
-        <li><strong>Free Tier:</strong> New users receive a limited free allowance (15 photo cleanups and 1 video compression) to evaluate ReelSlim before purchasing.</li>
-        <li><strong>ReelSlim Pro Options:</strong>
+        <li><strong>Free Tier:</strong> Free users receive <strong>2 free video compressions</strong>, <strong>15 free photo cleanups/shrinks</strong>, and <strong>5 free Private Vault encrypted items</strong> (plus unlimited trials with the built-in sample video, which never consumes quota).</li>
+        <li><strong>ReelSlim Pro Plans</strong> (exact local prices are dynamically shown in-app via Apple StoreKit 2):
           <ul>
-            <li><strong>Pro Yearly</strong> (<code>reelslim_pro_yearly</code>): Auto-renewing annual subscription ($29.99/year in the US; local pricing shown in-app), which may include a 3-day free trial for eligible Apple Accounts.</li>
-            <li><strong>Pro Monthly</strong> (<code>reelslim_pro_monthly</code>): Auto-renewing monthly subscription ($6.99/month in the US; local pricing shown in-app).</li>
-            <li><strong>Pro Lifetime</strong> (<code>reelslim_pro_lifetime</code>): One-time non-consumable purchase ($59.99 in the US; local pricing shown in-app) unlocking Pro features for the lifetime of the App.</li>
+            <li><strong>Pro Yearly</strong> (<code>reelslim_pro_yearly</code>): Auto-renewing annual subscription ($29.99/year US reference), with a 3-day free trial for eligible Apple Accounts.</li>
+            <li><strong>Pro Monthly</strong> (<code>reelslim_pro_monthly</code>): Auto-renewing monthly subscription ($6.99/month US reference).</li>
+            <li><strong>Pro Lifetime</strong> (<code>reelslim_pro_lifetime</code>): One-time non-consumable purchase ($59.99 US reference) unlocking all Pro features with no recurring fees.</li>
           </ul>
         </li>
-        <li><strong>Family Sharing:</strong> Qualifying ReelSlim Pro plans support Apple Family Sharing as configured in the App Store.</li>
+        <li><strong>Family Sharing:</strong> Qualifying ReelSlim Pro plans support Apple Family Sharing as configured in App Store Connect.</li>
       </ul>
 
-      <h2>5. Auto-Renewing Subscription Terms</h2>
-      <p>For full plan pricing and App Store Guideline 3.1.2 disclosures, see our <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">Subscription Terms</a>.</p>
+      <h2>5. Auto-Renewing Subscription Terms (Apple Guideline 3.1.2)</h2>
+      <p>Full billing disclosures are also available on our dedicated <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">Subscription Terms</a> page.</p>
       <ul>
-        <li><strong>Payment:</strong> Payment will be charged to your Apple ID account at confirmation of purchase (or at the end of the free trial period, if eligible and not canceled beforehand).</li>
-        <li><strong>Auto-Renewal:</strong> Subscriptions automatically renew unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>.</li>
-        <li><strong>Renewal Charge:</strong> Your account will be charged for renewal within 24 hours prior to the end of the current period at the applicable plan rate.</li>
-        <li><strong>Managing &amp; Canceling:</strong> You can manage or cancel your subscription at any time in <strong>iOS Settings &rarr; [Your Name] &rarr; Subscriptions</strong> or via the <strong>Manage Subscription</strong> option inside ReelSlim Settings.</li>
-        <li><strong>Free Trial Forfeiture:</strong> Any unused portion of a free trial period, if offered, will be forfeited when you purchase a subscription or non-consumable plan, where applicable.</li>
-        <li><strong>Refunds:</strong> All payments are handled by Apple. Refund requests must be submitted directly to Apple at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+        <li><strong>Payment:</strong> Payment is charged to your Apple Account at confirmation of purchase, or at the end of the 3-day free trial (if eligible and not canceled beforehand).</li>
+        <li><strong>Auto-Renewal:</strong> Subscriptions automatically renew at the end of each billing cycle unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>.</li>
+        <li><strong>Renewal Charge:</strong> Your Apple Account is charged for renewal within 24 hours prior to the end of the current period at the applicable plan rate.</li>
+        <li><strong>Managing &amp; Canceling:</strong> You can manage or cancel subscriptions anytime in <strong>iPhone Settings &rarr; Apple Account &rarr; Subscriptions</strong>, or via <strong>ReelSlim &rarr; Settings &rarr; Manage Subscription</strong>.</li>
+        <li><strong>Restore Purchases:</strong> Reinstalling the app or switching devices? Tap <strong>Restore Purchases</strong> on the Paywall or Settings screen to restore active subscriptions or Lifetime access.</li>
+        <li><strong>Free Trial Forfeiture:</strong> Any unused portion of a free trial period is forfeited when you purchase a subscription or Lifetime plan, where applicable.</li>
+        <li><strong>Refunds:</strong> All payments and billing are handled exclusively by Apple. Refund requests must be submitted directly to Apple at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
       </ul>
 
       <h2>6. Intellectual Property</h2>
-      <p>All software, visual design, icons, trademarks, and content in ReelSlim (excluding your personal photos and videos) are owned by WHA CHAN and protected by applicable intellectual property laws. You retain 100% ownership of all photos and videos on your device.</p>
+      <p>All code, interface design, icons, trademarks, and content in ReelSlim (excluding your personal photos, videos, and files) are owned by WHA CHAN and protected by applicable intellectual property laws. You retain 100% ownership of your personal media.</p>
 
       <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
-      <p>ReelSlim is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of any kind, express or implied. To the maximum extent permitted by applicable law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data or media resulting from your use of the App.</p>
+      <p>ReelSlim is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of any kind, express or implied. To the maximum extent permitted by applicable law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data or media arising out of your use of the App (including unbacked-up Private Vault data after uninstallation or forgotten credentials).</p>
 
       <h2>8. Changes to These Terms</h2>
-      <p>We reserve the right to update these Terms at any time. Continued use of ReelSlim after changes are posted constitutes acceptance of the revised Terms.</p>
+      <p>We may revise these Terms from time to time. Continued use of ReelSlim after updates are posted constitutes acceptance of the revised Terms.</p>
 
       <h2>9. Contact</h2>
-      <!-- TODO before release: Confirm or replace speedbaby@foxmail.com with your active support email -->
-      <p>For support or legal inquiries, contact:<br />
-      <strong>Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a><br />
-      <strong>Website:</strong> <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">https://pandatranslate.github.io/trimbyte-terms-of-use.html</a></p>
+      <p>For support, billing guidance, or legal inquiries:</p>
+      <ul>
+        <li><strong>Developer:</strong> WHA CHAN</li>
+        <li><strong>Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        <li><strong>Support Page:</strong> <a href="https://pandatranslate.github.io/trimbyte-support.html">https://pandatranslate.github.io/trimbyte-support.html</a></li>
+      </ul>
     </article>
 
     <!-- SIMPLIFIED CHINESE -->
     <article data-lang="zh">
       <h1>ReelSlim 用户协议（Terms of Use）</h1>
       <div class="meta">
-        <p><strong>生效日期：</strong>2026 年 12 月 5 日</p>
+        <p><strong>生效日期：</strong>2026 年 12 月 6 日</p>
         <p><strong>开发者：</strong>WHA CHAN（独立 iOS 开发者）</p>
-        <p><strong>应用名称：</strong>ReelSlim</p>
-        <!-- 上线前请确认或替换 speedbaby@foxmail.com 为你的实际可用客服邮箱 -->
-        <p><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> <span class="muted">（上线前请替换为你的实际可用客服邮箱）</span></p>
+        <p><strong>适用应用：</strong>ReelSlim（iOS 主应用及 Share Extension 分享扩展）</p>
+        <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
       </div>
 
       <h2>1. 协议接受</h2>
-      <p>下载、安装或使用 <strong>ReelSlim</strong>（以下简称“本应用”），即表示你同意受本《用户协议》及<a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">《隐私政策》</a>的约束；通过 Apple App Store 获取本应用时，同时适用苹果公司《标准许可应用程序最终用户许可协议（Standard EULA）》。</p>
+      <p>下载、安装或使用 <strong>ReelSlim</strong>（以下简称“本应用”），即表示你同意受本《用户协议》及<a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">《隐私政策》</a>约束；通过 Apple App Store 获取或购买本应用时，同时适用苹果公司《标准许可应用程序最终用户许可协议（Standard EULA）》。</p>
 
-      <h2>2. 服务内容与用户责任</h2>
+      <h2>2. 服务内容说明</h2>
+      <p>ReelSlim 是一款 100% 本地运行的 iOS 空间管理与隐私保护工具，包含三大核心模块及系统扩展能力：</p>
       <ul>
-        <li>本应用提供纯本地 iPhone 照片整理（重复、相似、模糊、截图、按月滑动清理）及本地 HEVC/HDR 视频压缩功能。</li>
-        <li><strong>删除与压缩确认责任：</strong>本应用仅提供清理建议，<strong>你应对最终确认删除或压缩的媒体文件自行负责</strong>。删除的文件会先进入苹果「最近删除」保留 30 天；压缩视频会先将新视频写入相册，再由你确认是否删除原视频。</li>
+        <li><strong>压缩：</strong>硬件加速 4K/HDR 视频瘦身，以及照片/实况照片批量转 HEIC 瘦身（支持本地抹除 GPS 位置元数据）。</li>
+        <li><strong>整理：</strong>本地识别重复/相似照片、截图、模糊照片，支持按月滑卡高效归档与清理。</li>
+        <li><strong>隐私保险箱：</strong>支持从系统相册与「文件」App 导入媒体，使用 AES-256-GCM 本地分块加密，并由 Face ID / Touch ID 及/或 6 位独立密码（PBKDF2-HMAC-SHA256 存于本机 Keychain）保护。</li>
+        <li><strong>Share Extension 与离线 OCR：</strong>通过本机 App Group（<code>group.com.whachan.trimbyte.app</code>）临时流式接收分享内容，并在图片预览中提供基于苹果 Vision 的本地离线文字提取。</li>
       </ul>
 
-      <h2>3. 免费额度与 Pro 会员服务</h2>
+      <h2>3. 用户责任、媒体安全与保险箱免责声明</h2>
       <ul>
-        <li><strong>免费体验额度：</strong>未订阅用户可免费体验 15 张照片清理与 1 个视频压缩。</li>
-        <li><strong>ReelSlim Pro 方案</strong>（具体以 App Store 实时展示价格与本地货币为准，完整说明请参阅<a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">《订阅条款说明》</a>）：
+        <li><strong>删除确认责任：</strong>本应用提供的重复、模糊或清理推荐仅供参考，<strong>你应对最终确认删除或替换的媒体文件自行负责</strong>。</li>
+        <li><strong>30 天「最近删除」兜底：</strong>所有相册删除操作均需经 iOS 系统弹窗确认，删除项目会移入苹果系统相册「最近删除」保留 30 天（除非你主动清空）。</li>
+        <li><strong>压缩结果核验：</strong>压缩视频或批量瘦身照片时，应用会先将压缩后的新文件保存至系统相册，再由你确认是否删除原文件；建议核验画质后再彻底清理原片。</li>
+      </ul>
+
+      <div class="callout-warn">
+        <strong>隐私保险箱本地存储与不可找回免责声明：</strong>隐私保险箱采用纯本地加密架构，加密密钥仅存于本机 Keychain，开发者不提供任何云端备份或密钥托管。<strong>若你卸载 ReelSlim、抹掉/遗失设备，或遗忘 6 位独立密码且无法通过本机 Face ID / Touch ID / 系统密码验证，开发者无法找回任何保险箱内的加密文件。</strong>卸载应用前请务必先将重要文件还原至系统相册或妥善备份。
+      </div>
+
+      <h2>4. 免费体验额度与 Pro 会员服务</h2>
+      <ul>
+        <li><strong>免费额度：</strong>免费用户可体验 <strong>2 次免费视频压缩</strong>、<strong>15 张免费照片清理/瘦身</strong>、<strong>5 项免费隐私保险箱加密</strong>（内置示例视频体验压缩不消耗免费额度）。</li>
+        <li><strong>ReelSlim Pro 方案</strong>（实际价格与币种由苹果 StoreKit 2 实时展示）：
           <ul>
-            <li><strong>年度会员（<code>reelslim_pro_yearly</code>）：</strong>自动续费年订阅（美区参考价 $29.99/年，符合条件的新账号享 3 天免费试用），支持家人共享。</li>
-            <li><strong>月度会员（<code>reelslim_pro_monthly</code>）：</strong>自动续费月订阅（美区参考价 $6.99/月），支持家人共享。</li>
-            <li><strong>终身买断（<code>reelslim_pro_lifetime</code>）：</strong>一次性非消耗型内购（美区参考价 $59.99），永久解锁全部 Pro 功能，支持家人共享。</li>
+            <li><strong>年度会员（<code>reelslim_pro_yearly</code>）：</strong>自动续费年订阅（美区参考价 $29.99/年），符合资格的 Apple 账户享 3 天免费试用。</li>
+            <li><strong>月度会员（<code>reelslim_pro_monthly</code>）：</strong>自动续费月订阅（美区参考价 $6.99/月）。</li>
+            <li><strong>终身买断（<code>reelslim_pro_lifetime</code>）：</strong>一次性非消耗型永久买断（美区参考价 $59.99），无任何续费。</li>
           </ul>
         </li>
+        <li><strong>家人共享：</strong>符合条件的 Pro 方案支持苹果家人共享功能。</li>
       </ul>
 
-      <h2>4. 知识产权与免责声明</h2>
-      <p>本应用的代码、界面设计、图标及商标（不包括你的个人照片与视频）归 WHA CHAN 所有；你对你设备上的所有媒体内容保留 100% 所有权。本应用按“现状”提供，在适用法律允许的最大范围内，开发者不对因使用或误操作导致的间接损失或数据丢失承担赔偿责任。</p>
+      <h2>5. 自动续费与订阅规则（Apple 审核指南 3.1.2）</h2>
+      <p>完整订阅说明亦可参阅<a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">《订阅条款说明》</a>：</p>
+      <ul>
+        <li><strong>扣款时机：</strong>确认购买后从 Apple 账户扣款；年度订阅若包含 3 天免费试用且账号符合资格，试用期内不扣费，试用结束前至少 24 小时未取消则在试用期满时自动扣费。</li>
+        <li><strong>自动续费与取消：</strong>除非在当前周期结束前至少 <strong>24 小时</strong> 关闭自动续费，否则订阅将自动续期并在到期前 24 小时内扣费。你可随时在 <strong>iPhone「设置」&rarr;「Apple 账户」&rarr;「订阅」</strong> 或本应用 <strong>「设置」&rarr;「管理订阅」</strong> 中取消。</li>
+        <li><strong>恢复购买与退款：</strong>更换设备或重装后，可在付费墙或设置页点击<strong>「恢复购买」</strong>；所有交易款项由苹果公司统一处理，退款请通过苹果官方入口 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交。</li>
+      </ul>
 
-      <h2>5. 联系方式</h2>
-      <!-- 上线前请确认或替换 speedbaby@foxmail.com 为你的实际可用客服邮箱 -->
-      <p>如有支持或法务咨询，请联系：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a><br />
-      <strong>网址：</strong><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">https://pandatranslate.github.io/trimbyte-terms-of-use.html</a></p>
+      <h2>6. 知识产权与责任限制</h2>
+      <p>本应用的代码、界面设计、图标与商标（不含你的个人媒体文件）归 WHA CHAN 所有；你对你设备上的所有照片与视频保留 100% 所有权。本应用按“现状”提供，在适用法律允许的最大范围内，开发者不对因误删、卸载导致保险箱加密数据丢失或不可抗力引起的间接损失承担赔偿责任。</p>
+
+      <h2>7. 联系方式</h2>
+      <ul>
+        <li><strong>开发者：</strong>WHA CHAN</li>
+        <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        <li><strong>技术支持页：</strong><a href="https://pandatranslate.github.io/trimbyte-support.html">https://pandatranslate.github.io/trimbyte-support.html</a></li>
+      </ul>
     </article>
+
+    <footer>
+      <span data-lang="en">&copy; 2026 WHA CHAN &middot; ReelSlim for iOS</span>
+      <span data-lang="zh">&copy; 2026 WHA CHAN &middot; ReelSlim（iOS）</span>
+    </footer>
   </main>
 
   <script>
     (function () {
-      var saved = localStorage.getItem('trimbyte_legal_lang');
-      var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-      applyLang(initial);
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = params.get('lang');
+      var saved = localStorage.getItem('reelslim_legal_lang');
+      var initial = (queryLang === 'zh' || queryLang === 'en') ? queryLang : (saved === 'zh' ? 'zh' : 'en');
+      applyLang(initial, false);
     })();
-    function applyLang(lang) {
+    function applyLang(lang, persist) {
       document.documentElement.setAttribute('data-active-lang', lang);
       document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
       var btn = document.getElementById('langToggle');
       if (btn) btn.textContent = lang === 'zh' ? 'English' : '简体中文';
-      localStorage.setItem('trimbyte_legal_lang', lang);
+      if (persist !== false) {
+        try { localStorage.setItem('reelslim_legal_lang', lang); } catch (e) {}
+      }
     }
     function toggleLang() {
       var current = document.documentElement.getAttribute('data-active-lang') || 'en';
-      applyLang(current === 'zh' ? 'en' : 'zh');
+      applyLang(current === 'zh' ? 'en' : 'zh', true);
     }
   </script>
 </body>

@@ -1,52 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>ReelSlim — Subscription Terms | 订阅条款说明</title>
   <style>
     :root {
-      --bg: #f6f7fa;
+      --bg: #f5f6f9;
       --surface: #ffffff;
       --subtle: #eef1f6;
       --text: #111827;
       --muted: #4b5563;
-      --border: rgba(17, 24, 39, 0.08);
+      --border: rgba(17, 24, 39, 0.09);
       --accent: #0a84ff;
-      --note-bg: rgba(10, 132, 255, 0.08);
+      --note-bg: rgba(10, 132, 255, 0.07);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0b0d12;
         --surface: #151821;
-        --subtle: #1e2230;
+        --subtle: #1e2330;
         --text: #f3f4f6;
         --muted: #9ca3af;
-        --border: rgba(255, 255, 255, 0.08);
-        --accent: #3b9eff;
-        --note-bg: rgba(59, 158, 255, 0.12);
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #409cff;
+        --note-bg: rgba(64, 156, 255, 0.12);
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 56px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.68;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
     }
     @media (max-width: 600px) {
-      body { padding: 12px 10px 32px; }
+      body { padding: 12px 10px 36px; }
       .container { padding: 20px 16px; border-radius: 14px; }
     }
     .topbar {
@@ -56,7 +58,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -68,13 +70,16 @@
       font-size: 13px;
       text-decoration: none;
       color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       background: var(--subtle);
+      transition: opacity 0.15s ease;
     }
+    .nav a:hover { opacity: 0.85; }
     .nav a.active {
       color: var(--accent);
       font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
     .lang-btn {
       appearance: none;
@@ -83,18 +88,20 @@
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 13px;
+      border-radius: 9px;
       cursor: pointer;
     }
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       line-height: 1.25;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
     }
     h2 {
       font-size: 1.15rem;
-      margin: 24px 0 8px;
+      margin: 28px 0 10px;
+      padding-top: 4px;
     }
     p, li {
       color: var(--text);
@@ -107,10 +114,10 @@
     li { margin-bottom: 8px; }
     .meta {
       background: var(--note-bg);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
       font-size: 0.9rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .meta p { margin: 4px 0; font-size: 0.9rem; }
     .muted { color: var(--muted); }
@@ -124,7 +131,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9rem;
-      min-width: 520px;
+      min-width: 540px;
     }
     th, td {
       padding: 10px 12px;
@@ -138,20 +145,27 @@
     tr:last-child td { border-bottom: none; }
     blockquote {
       margin: 10px 0;
-      padding: 10px 14px;
-      border-left: 3px solid var(--accent);
+      padding: 12px 15px;
+      border-left: 3.5px solid var(--accent);
       background: var(--subtle);
       border-radius: 0 10px 10px 0;
       font-size: 0.92rem;
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
+      font-size: 0.87em;
       background: var(--subtle);
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 5px;
     }
     a { color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
     [data-lang="zh"] { display: none; }
     html[data-active-lang="zh"] [data-lang="en"] { display: none; }
     html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
@@ -173,6 +187,10 @@
           <span data-lang="en">Subscription Terms</span>
           <span data-lang="zh">订阅说明</span>
         </a>
+        <a href="https://pandatranslate.github.io/trimbyte-support.html">
+          <span data-lang="en">Support</span>
+          <span data-lang="zh">技术支持</span>
+        </a>
       </nav>
       <button id="langToggle" class="lang-btn" type="button" onclick="toggleLang()">简体中文</button>
     </div>
@@ -181,22 +199,29 @@
     <article data-lang="en">
       <h1>ReelSlim Subscription Terms &amp; App Store 3.1.2 Disclosure</h1>
       <div class="meta">
-        <p><strong>Effective Date:</strong> December 5, 2026</p>
+        <p><strong>Effective Date:</strong> December 6, 2026</p>
         <p><strong>Developer:</strong> WHA CHAN</p>
+        <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
         <p><strong>Related Policies:</strong> <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">Terms of Use</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">Privacy Policy</a></p>
-        <!-- TODO before release: Confirm or replace speedbaby@foxmail.com with your active support email -->
-        <p><strong>Contact:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> <span class="muted">(Please confirm active support email before publishing)</span></p>
       </div>
 
-      <h2>1. Plans &amp; Pricing (US Storefront Reference)</h2>
+      <h2>1. Free Tier Allowance</h2>
+      <p>Before upgrading to ReelSlim Pro, every user receives free on-device allowances to test all core workflows:</p>
+      <ul>
+        <li><strong>2 free video compressions</strong> (plus unlimited tests with the built-in sample video, which never consumes quota);</li>
+        <li><strong>15 free photo cleanups / HEIC photo shrinks</strong>;</li>
+        <li><strong>5 free Private Vault encrypted items</strong> (AES-256-GCM local encryption with Face ID / Touch ID / 6-digit PIN).</li>
+      </ul>
+
+      <h2>2. ReelSlim Pro Plans &amp; Reference Pricing (US Storefront)</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Plan</th>
               <th>Product ID</th>
-              <th>Type</th>
-              <th>Price (US)</th>
+              <th>Type &amp; Duration</th>
+              <th>Reference Price (US)</th>
               <th>Intro Offer</th>
               <th>Family Sharing</th>
             </tr>
@@ -207,7 +232,7 @@
               <td><code>reelslim_pro_yearly</code></td>
               <td>Auto-Renewable Subscription (1 Year)</td>
               <td>$29.99 / year</td>
-              <td>3-Day Free Trial (eligible accounts)</td>
+              <td>3-Day Free Trial (eligible Apple Accounts)</td>
               <td>Yes</td>
             </tr>
             <tr>
@@ -221,49 +246,56 @@
             <tr>
               <td><strong>Pro Lifetime</strong></td>
               <td><code>reelslim_pro_lifetime</code></td>
-              <td>Non-Consumable (One-Time)</td>
-              <td>$59.99</td>
+              <td>One-Time Non-Consumable (Permanent)</td>
+              <td>$59.99 (one-time)</td>
               <td>N/A</td>
               <td>Yes</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="muted"><em>Note: Exact prices and currency are dynamically fetched from Apple StoreKit 2 and displayed in your local App Store currency.</em></p>
+      <p class="muted"><em>Note: Exact prices and local currency are dynamically fetched from Apple StoreKit 2 and displayed inside the App Store purchase sheet. ReelSlim Pro unlocks unlimited 4K/HDR video compression, unlimited batch HEIC photo shrinking &amp; GPS scrubbing, unlimited smart cleanup &amp; swipe archiving, and unlimited Private Vault encrypted storage.</em></p>
 
-      <h2>2. Subscription &amp; Billing Terms (Public Disclosure)</h2>
+      <h2>3. Billing, Auto-Renewal &amp; Cancellation Rules</h2>
       <ol>
-        <li><strong>Free Trial Eligibility:</strong> Only Apple Accounts that qualify for an introductory offer under Apple StoreKit 2 rules (<code>product.subscription.isEligibleForIntroOffer</code>) are shown the 3-day free trial on the Pro Yearly plan. Users who have previously used a trial are shown standard billing copy with no trial promise.</li>
-        <li><strong>Billing Timing:</strong> Payment is charged to the user's Apple ID account upon confirmation of purchase, or after the 3-day free trial ends if not canceled at least 24 hours prior.</li>
-        <li><strong>Automatic Renewal:</strong> Subscriptions renew automatically at the end of each billing cycle (1 year for Pro Yearly; 1 month for Pro Monthly) unless canceled at least 24 hours before the end of the current period.</li>
-        <li><strong>How to Cancel:</strong> Users may cancel at any time in <strong>iOS Settings &rarr; Apple Account &rarr; Subscriptions</strong>, or directly from <strong>ReelSlim &rarr; Settings &rarr; Manage Subscription</strong> (which opens Apple's native subscription management sheet).</li>
-        <li><strong>Restore Purchases:</strong> Users can restore active subscriptions or Lifetime purchases on any device signed into the same Apple ID via the <strong>Restore Purchases</strong> button on the Paywall or Settings screen.</li>
-        <li><strong>Refund Policy:</strong> All transactions are processed by Apple Inc. Refund requests are governed by Apple's refund policies at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">https://reportaproblem.apple.com/</a>.</li>
+        <li><strong>Free Trial Eligibility:</strong> Only Apple Accounts that qualify for an introductory offer under Apple StoreKit 2 rules (<code>product.subscription.isEligibleForIntroOffer</code>) are offered the 3-day free trial on Pro Yearly. Accounts that have previously redeemed a trial are shown standard billing terms with no trial promise.</li>
+        <li><strong>When You Are Charged:</strong> Payment is charged to your Apple Account at confirmation of purchase, or at the end of the 3-day free trial if not canceled at least 24 hours before the trial ends. Pro Lifetime is a single one-time charge with no recurring renewal.</li>
+        <li><strong>Automatic Renewal:</strong> Pro Yearly and Pro Monthly subscriptions renew automatically at the end of each billing cycle unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>. Your Apple Account is charged for renewal within 24 hours prior to the end of the current period.</li>
+        <li><strong>How to Manage or Cancel:</strong> Cancel or switch plans anytime in <strong>iPhone Settings &rarr; Apple Account &rarr; Subscriptions</strong>, or directly inside ReelSlim via <strong>Settings &rarr; Manage Subscription</strong> (opens Apple's native subscription management sheet).</li>
+        <li><strong>Restore Purchases:</strong> Switching devices or reinstalling ReelSlim? Tap <strong>Restore Purchases</strong> on the Paywall or Settings screen to restore active subscriptions or Lifetime access on any device signed into the same Apple Account.</li>
+        <li><strong>Refunds:</strong> All App Store transactions are billed and managed exclusively by Apple Inc. To request a refund, visit Apple's official portal at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
       </ol>
 
-      <h2>3. In-App Disclosure Copy</h2>
-      <blockquote>Payment will be charged to your Apple ID account at confirmation of purchase. Subscription automatically renews unless canceled at least 24 hours before the end of the current period.</blockquote>
+      <h2>4. In-App Disclosure Copy</h2>
+      <blockquote>Payment will be charged to your Apple ID account. Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period.</blockquote>
     </article>
 
     <!-- SIMPLIFIED CHINESE -->
     <article data-lang="zh">
       <h1>ReelSlim 自动续费订阅条款说明（App Store 3.1.2 合规披露）</h1>
       <div class="meta">
-        <p><strong>生效日期：</strong>2026 年 12 月 5 日</p>
+        <p><strong>生效日期：</strong>2026 年 12 月 6 日</p>
         <p><strong>开发者：</strong>WHA CHAN（独立 iOS 开发者）</p>
+        <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
         <p><strong>相关条款：</strong><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">《用户协议》</a> &middot; <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">《隐私政策》</a></p>
-        <!-- 上线前请确认或替换 speedbaby@foxmail.com 为你的实际可用客服邮箱 -->
-        <p><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> <span class="muted">（上线前请替换为你的实际可用客服邮箱）</span></p>
       </div>
 
-      <h2>1. 会员方案与参考价格</h2>
+      <h2>1. 免费体验额度</h2>
+      <p>升级 ReelSlim Pro 前，每位用户均可免费体验全部核心功能：</p>
+      <ul>
+        <li><strong>2 次免费视频压缩</strong>（使用内置示例视频体验压缩不消耗免费额度）；</li>
+        <li><strong>15 张免费照片清理 / 批量转 HEIC 瘦身</strong>；</li>
+        <li><strong>5 项免费隐私保险箱本地加密存储</strong>（AES-256-GCM 加密 + Face ID / Touch ID / 6 位密码）。</li>
+      </ul>
+
+      <h2>2. ReelSlim Pro 会员方案与参考价格</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>方案名称</th>
               <th>商品 ID</th>
-              <th>类型</th>
+              <th>类型与周期</th>
               <th>美区参考价</th>
               <th>首购优惠</th>
               <th>家人共享</th>
@@ -275,7 +307,7 @@
               <td><code>reelslim_pro_yearly</code></td>
               <td>自动续费年订阅（1 年）</td>
               <td>$29.99 / 年</td>
-              <td>3 天免费试用（仅限符合条件的新账号）</td>
+              <td>3 天免费试用（符合资格的新账号）</td>
               <td>支持</td>
             </tr>
             <tr>
@@ -289,44 +321,56 @@
             <tr>
               <td><strong>终身买断</strong></td>
               <td><code>reelslim_pro_lifetime</code></td>
-              <td>一次性非消耗型内购</td>
-              <td>$59.99</td>
+              <td>一次性非消耗型永久买断</td>
+              <td>$59.99（一次性）</td>
               <td>不适用</td>
               <td>支持</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="muted"><em>说明：具体价格与币种由苹果 StoreKit 2 实时拉取，并以 App Store 本地实际展示金额为准。</em></p>
+      <p class="muted"><em>说明：具体价格与当地货币由苹果 StoreKit 2 实时拉取，以 App Store 购买确认弹窗中实际展示金额为准。升级 Pro 后可无限制使用 4K/HDR 视频压缩、照片批量转 HEIC 与 GPS 抹除、智能整理与按月滑卡以及隐私保险箱无限加密存储。</em></p>
 
-      <h2>2. 自动续费与扣款规则</h2>
+      <h2>3. 扣款时机、自动续费与取消规则</h2>
       <ol>
-        <li><strong>付款方式：</strong>确认购买后，费用将直接从你的 Apple ID 账户中扣除；若年度方案包含 3 天免费试用且你的账号符合试用资格，试用期内不扣费，试用结束前未取消则在试用期满时自动扣费。</li>
-        <li><strong>自动续费规则：</strong>除非在当前订阅周期结束前至少 <strong>24 小时</strong> 关闭自动续费，否则订阅将按原周期自动续订。</li>
-        <li><strong>续费扣款时间：</strong>系统会在当前订阅周期结束前 24 小时内从你的 Apple ID 账户扣取下一周期费用。</li>
-        <li><strong>管理与取消订阅：</strong>你可随时前往 <strong>iPhone「设置」&rarr; 顶部「Apple 账户」&rarr;「订阅」</strong>，或在本应用 <strong>「设置」&rarr;「管理订阅」</strong> 中取消或更改订阅方案。</li>
-        <li><strong>恢复购买：</strong>更换设备或重装应用后，可在付费墙或设置页点击<strong>「恢复购买」</strong>免费恢复已购权益。</li>
-        <li><strong>退款说明：</strong>所有内购款项均由 Apple 收取与管理，如需申请退款，请通过苹果官方渠道 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交。</li>
+        <li><strong>免费试用资格：</strong>年度订阅的 3 天免费试用仅面向符合 Apple StoreKit 2 首购资格的 Apple 账户；若曾使用过试用，应用内将直接展示标准计费说明，不作免费试用承诺。</li>
+        <li><strong>扣款时机：</strong>确认购买后直接从你的 Apple 账户扣款；符合资格的年度订阅在 3 天免费试用期内不扣费，若未在试用结束前至少 24 小时取消，则在试用期满时自动扣款。终身买断为一次性付费，无任何后续续费。</li>
+        <li><strong>自动续费规则：</strong>年度与月度订阅将在当前计费周期结束前 24 小时内自动续费扣款，除非你在当前周期结束前至少 <strong>24 小时</strong> 关闭自动续费。</li>
+        <li><strong>管理与取消订阅：</strong>你可随时前往 <strong>iPhone「设置」&rarr;「Apple 账户」&rarr;「订阅」</strong>，或在本应用 <strong>「设置」&rarr;「管理订阅」</strong> 中取消或切换方案。</li>
+        <li><strong>恢复购买：</strong>重装应用或更换设备后，使用同一 Apple 账户登录并在付费墙或设置页点击<strong>「恢复购买」</strong>即可免费恢复有效订阅或终身买断权益。</li>
+        <li><strong>退款处理：</strong>所有内购款项均由苹果公司统一收取与管理。如需申请退款，请直接通过苹果官方页面 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交申请。</li>
       </ol>
+
+      <h2>4. 应用内披露原文</h2>
+      <blockquote>确认购买后将从 Apple ID 扣款。除非在当前周期结束前至少 24 小时取消，否则订阅将自动续期。</blockquote>
     </article>
+
+    <footer>
+      <span data-lang="en">&copy; 2026 WHA CHAN &middot; ReelSlim for iOS</span>
+      <span data-lang="zh">&copy; 2026 WHA CHAN &middot; ReelSlim（iOS）</span>
+    </footer>
   </main>
 
   <script>
     (function () {
-      var saved = localStorage.getItem('trimbyte_legal_lang');
-      var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-      applyLang(initial);
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = params.get('lang');
+      var saved = localStorage.getItem('reelslim_legal_lang');
+      var initial = (queryLang === 'zh' || queryLang === 'en') ? queryLang : (saved === 'zh' ? 'zh' : 'en');
+      applyLang(initial, false);
     })();
-    function applyLang(lang) {
+    function applyLang(lang, persist) {
       document.documentElement.setAttribute('data-active-lang', lang);
       document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
       var btn = document.getElementById('langToggle');
       if (btn) btn.textContent = lang === 'zh' ? 'English' : '简体中文';
-      localStorage.setItem('trimbyte_legal_lang', lang);
+      if (persist !== false) {
+        try { localStorage.setItem('reelslim_legal_lang', lang); } catch (e) {}
+      }
     }
     function toggleLang() {
       var current = document.documentElement.getAttribute('data-active-lang') || 'en';
-      applyLang(current === 'zh' ? 'en' : 'zh');
+      applyLang(current === 'zh' ? 'en' : 'zh', true);
     }
   </script>
 </body>
