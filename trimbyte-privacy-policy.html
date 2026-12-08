@@ -195,23 +195,28 @@
     <article data-lang="en">
       <h1>Privacy Policy for ReelSlim</h1>
       <div class="meta">
-        <p><strong>Effective Date:</strong> December 6, 2026</p>
+        <p><strong>Effective Date:</strong> December 8, 2026</p>
         <p><strong>Developer:</strong> WHA CHAN ("we", "us", or "our")</p>
         <p><strong>App:</strong> ReelSlim (iOS &amp; Share Extension)</p>
         <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
       </div>
 
       <div class="callout callout-ok">
-        <strong>Privacy at a Glance:</strong> ReelSlim is built on a privacy-first, zero-backend architecture. All photo and video compression, duplicate/blur scanning, swipe cleanup, offline OCR text extraction, and Private Vault encryption happen <strong>100% locally on your iPhone</strong>. We never upload, store, inspect, or sell your personal media.
+        <strong>Privacy at a Glance:</strong> ReelSlim is built on a privacy-first, local-first architecture. All photo and video compression, duplicate/blur scanning, swipe cleanup, offline OCR text extraction, and Private Vault encryption happen <strong>100% locally on your iPhone</strong>. We never upload, store, inspect, or sell your personal media, and we show zero ads.
       </div>
 
-      <h2>1. Data We Do Not Collect</h2>
-      <p>Consistent with our Apple App Store Privacy Nutrition Label (<strong>Data Not Collected</strong>) and in-app <code>PrivacyInfo.xcprivacy</code> manifest:</p>
+      <h2>1. Data Practices &amp; Privacy Manifest Disclosure</h2>
+      <p>Consistent with our Apple App Store Privacy Nutrition Label and in-app <code>PrivacyInfo.xcprivacy</code> manifest:</p>
       <ul>
         <li><strong>No Media Uploads:</strong> Your photos, Live Photos, videos, screenshots, OCR text results, and Private Vault files never leave your device.</li>
         <li><strong>No Account Required:</strong> ReelSlim requires no sign-up, login, name, email address, or phone number.</li>
-        <li><strong>Zero Tracking &amp; Zero Ad SDKs:</strong> <code>NSPrivacyTracking</code> is <code>false</code>. ReelSlim includes no third-party ad networks, behavioral analytics SDKs, crash-reporting trackers, or cross-app advertising identifiers (IDFA).</li>
+        <li><strong>Zero Ads &amp; Zero Cross-App Tracking:</strong> <code>NSPrivacyTracking</code> is <code>false</code> and <code>NSPrivacyTrackingDomains</code> is empty. ReelSlim includes no third-party advertising networks and never accesses IDFA or tracks you across apps or websites.</li>
         <li><strong>No Location Harvesting:</strong> We do not collect or transmit your GPS location. When shrinking photos to HEIC, you can optionally strip embedded GPS location metadata locally for privacy; when compressing videos, original creation date and location metadata can be preserved locally in the saved copy on your device.</li>
+        <li><strong>Anonymous, Non-Linked Basic Usage Analytics (Main App Only):</strong> All in-app purchases and subscriptions are handled directly by Apple's native <strong>StoreKit 2</strong>. To improve product quality and support anonymized Apple Search Ads attribution (via <strong>Apple AdServices</strong>), the main app declares only one <strong>non-linked, non-tracking</strong> data type in <code>PrivacyInfo.xcprivacy</code> (the Share Extension integrates zero analytics SDKs):
+          <ul>
+            <li><strong>Product Interaction (<code>NSPrivacyCollectedDataTypeProductInteraction</code>):</strong> Non-linked (<code>Linked = false</code>), non-tracking (<code>Tracking = false</code>), used strictly for Analytics via IDFA-free <strong>Firebase Analytics (<code>FirebaseAnalyticsCore</code>)</strong> (ad personalization signals and IDFV collection disabled, zero <code>AdSupport</code> linkage).</li>
+          </ul>
+        </li>
       </ul>
 
       <h2>2. How On-Device Features Process Your Media</h2>
@@ -231,13 +236,14 @@
       <ul>
         <li><strong>Photo Library (<code>NSPhotoLibraryUsageDescription</code> &amp; <code>NSPhotoLibraryAddUsageDescription</code>):</strong> Used strictly on-device to scan media, save compressed copies, restore Vault items back to Photos, and request system-confirmed deletions. If you use iCloud Photos ("Optimize iPhone Storage") and allow network scanning or select an iCloud video, Apple's native <code>PhotoKit</code> downloads the asset directly from Apple iCloud to your iPhone—never through any developer server.</li>
         <li><strong>Face ID / Biometrics (<code>NSFaceIDUsageDescription</code>):</strong> Used exclusively by iOS to unlock your Private Vault and Vault Security settings. Biometric data stays within Apple's Secure Enclave and is never accessible to ReelSlim.</li>
-        <li><strong>Local Storage (<code>UserDefaults</code>, Disk Space API &amp; Keychain):</strong> <code>UserDefaults</code> (reason <code>CA92.1</code>) stores app preferences and local scan cache; disk space APIs (<code>85F4.1</code>, <code>E174.1</code>) calculate reclaimable storage; iOS Keychain stores your local Vault encryption key, salted PIN hash, and local free-tier quota counters (2 free video compressions, 15 free photo cleanups/shrinks, and 5 free Private Vault items).</li>
+        <li><strong>Local Storage (<code>UserDefaults</code>, Disk Space API &amp; Keychain):</strong> <code>UserDefaults</code> (reason <code>CA92.1</code>) stores app preferences and local scan cache; disk space APIs (<code>85F4.1</code>, <code>E174.1</code>) calculate reclaimable storage; iOS Keychain stores your local Vault encryption key, salted PIN hash, and local free-tier quota counters (1 free video compression, 10 free photo cleanups/shrinks, 3 free Private Vault items, and 20 free daily swipes).</li>
       </ul>
 
       <h2>4. Minimal Anonymous Network Requests</h2>
-      <p>Core photo, video, OCR, and Private Vault features work <strong>100% offline</strong>. ReelSlim initiates minimal, strictly anonymous network requests only in the following two situations:</p>
+      <p>Core photo, video, OCR, and Private Vault features work <strong>100% offline</strong>. ReelSlim initiates minimal, strictly anonymous, non-tracking network requests only in the following situations:</p>
       <ol>
-        <li><strong>Apple StoreKit 2 (Purchases &amp; Restore):</strong> Communicates directly with Apple's App Store to display localized pricing, process subscriptions or Lifetime purchases, and verify/restore entitlements. We never receive your payment card, billing address, or Apple ID credentials.</li>
+        <li><strong>Apple StoreKit 2 &amp; Apple AdServices (Purchases &amp; Attribution):</strong> Communicates directly with Apple's App Store via native StoreKit 2 to display localized pricing, process subscriptions or Lifetime purchases, and verify/restore entitlements, and uses Apple AdServices for anonymous Apple Search Ads attribution. We never receive your payment card, billing address, or Apple ID credentials.</li>
+        <li><strong>IDFA-Free Firebase Analytics (<code>FirebaseAnalyticsCore</code>):</strong> Sends non-linked, non-tracking anonymous product usage signals (such as onboarding step completion or feature usage counts) with ad personalization signals and IDFV collection disabled and zero cross-app tracking.</li>
         <li><strong>Settings &rarr; "More Apps" Showcase:</strong> Fetches a static public list of our other iOS app IDs (<code>https://pandatranslate.github.io/OnlineAppId.txt</code>) and queries Apple's public iTunes Store Lookup API to refresh app titles and icons. These requests contain <strong>no personal information, no account or device identifiers, and no advertising IDs (IDFA)</strong>. Built-in fallback metadata is used when offline.</li>
       </ol>
 
@@ -263,23 +269,28 @@
     <article data-lang="zh">
       <h1>ReelSlim 隐私政策（Privacy Policy）</h1>
       <div class="meta">
-        <p><strong>生效日期：</strong>2026 年 12 月 6 日</p>
+        <p><strong>生效日期：</strong>2026 年 12 月 8 日</p>
         <p><strong>开发者：</strong>WHA CHAN（独立 iOS 开发者）</p>
         <p><strong>适用应用：</strong>ReelSlim（iOS 主应用及 Share Extension 分享扩展）</p>
         <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
       </div>
 
       <div class="callout callout-ok">
-        <strong>核心隐私承诺：</strong>ReelSlim 采用零后端、纯本地隐私架构。所有照片与视频压缩、重复/模糊扫描、按月滑卡整理、端侧离线 OCR 文字识别以及隐私保险箱加密均<strong>100% 在你的 iPhone 本地完成</strong>，我们绝不上传、存储、查看或出售你的个人媒体。
+        <strong>核心隐私承诺：</strong>ReelSlim 采用本地优先的隐私架构。所有照片与视频压缩、重复/模糊扫描、按月滑卡整理、端侧离线 OCR 文字识别以及隐私保险箱加密均<strong>100% 在你的 iPhone 本地离线完成</strong>，我们绝不上传、存储、查看或出售你的个人媒体，且应用内零广告。
       </div>
 
-      <h2>1. 我们不收集任何个人数据</h2>
-      <p>与 App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）及应用内 <code>PrivacyInfo.xcprivacy</code> 清单保持完全一致：</p>
+      <h2>1. 隐私清单与匿名基础分析诚实披露</h2>
+      <p>与 App Store 隐私营养标签及主应用内 <code>PrivacyInfo.xcprivacy</code> 清单保持完全一致：</p>
       <ul>
         <li><strong>绝不上传媒体文件：</strong>你的照片、实况照片、视频、截图、OCR 识别文本及保险箱加密文件永远不会离开你的设备。</li>
         <li><strong>无需注册账号：</strong>无需提供姓名、邮箱、手机号或任何登录凭据即可使用全部功能。</li>
-        <li><strong>零追踪与零第三方广告 SDK：</strong><code>NSPrivacyTracking</code> 为 <code>false</code>。应用内不包含任何第三方广告网络、行为分析统计 SDK 或跨应用广告追踪（IDFA）。</li>
+        <li><strong>零广告与零跨应用追踪：</strong><code>NSPrivacyTracking</code> 为 <code>false</code>，<code>NSPrivacyTrackingDomains</code> 为空。应用内不包含任何第三方广告网络，不采集 IDFA，不跨应用或网站追踪用户。</li>
         <li><strong>不采集位置信息：</strong>我们不收集或回传你的 GPS 定位。批量将照片转换为 HEIC 瘦身时，你可选择在本地一键抹除照片中的 GPS 位置隐私元数据；压缩视频时仅在本地按你的设置将原片拍摄时间与位置元数据保留至本机新视频中。</li>
+        <li><strong>仅使用不关联身份、不跨应用追踪的匿名基础使用统计（仅限主应用，Share Extension 不含任何分析 SDK）：</strong>所有内购均采用苹果原生 <strong>StoreKit 2</strong> 直接处理，并通过 <strong>Apple AdServices</strong> 支持匿名 Apple Search Ads 归因；主应用在 <code>PrivacyInfo.xcprivacy</code> 中仅声明一项不关联身份、不用于追踪的数据类型：
+          <ul>
+            <li><strong>产品交互（<code>NSPrivacyCollectedDataTypeProductInteraction</code>）：</strong>不关联身份（<code>Linked = false</code>）、不用于追踪（<code>Tracking = false</code>），仅用于基础分析，接入无广告版 <strong>Firebase Analytics（<code>FirebaseAnalyticsCore</code>）</strong>（已关闭广告个性化信号与 IDFV 采集，不链接 <code>AdSupport</code>）。</li>
+          </ul>
+        </li>
       </ul>
 
       <h2>2. 核心端侧功能与本地数据处理说明</h2>
@@ -299,13 +310,14 @@
       <ul>
         <li><strong>照片图库权限（读取与写入）：</strong>仅用于在本地扫描媒体、保存压缩结果、还原保险箱内容以及发起经你确认的安全删除。若你开启了 iCloud 照片「优化 iPhone 存储空间」并允许网络扫描或主动选择云端视频，ReelSlim 仅通过苹果原生 <code>PhotoKit</code> 直接从 Apple iCloud 拉取至本机处理，不经过任何开发者服务器。</li>
         <li><strong>Face ID / 生物识别权限（<code>NSFaceIDUsageDescription</code>）：</strong>仅用于解锁隐私保险箱及修改保险箱安全设置，生物特征数据由苹果安全隔区独立处理，本应用无法访问。</li>
-        <li><strong>本地存储（<code>UserDefaults</code>、磁盘空间 API 与 <code>Keychain</code>）：</strong><code>UserDefaults</code>（原因码 <code>CA92.1</code>）仅存偏好设置与扫描缓存；磁盘空间 API（<code>85F4.1</code>、<code>E174.1</code>）用于计算可释放空间；本机 <code>Keychain</code> 仅存保险箱加密主密钥、加盐密码哈希及免费体验额度计数（2 次免费视频压缩、15 张免费照片清理/瘦身、5 项免费保险箱加密）。</li>
+        <li><strong>本地存储（<code>UserDefaults</code>、磁盘空间 API 与 <code>Keychain</code>）：</strong><code>UserDefaults</code>（原因码 <code>CA92.1</code>）仅存偏好设置与扫描缓存；磁盘空间 API（<code>85F4.1</code>、<code>E174.1</code>）用于计算可释放空间；本机 <code>Keychain</code> 仅存保险箱加密主密钥、加盐密码哈希及免费体验额度计数（1 次免费视频压缩、10 张免费照片清理/瘦身、3 项免费保险箱加密、每日 20 次免费滑卡）。</li>
       </ul>
 
       <h2>4. 极简匿名网络请求诚实披露</h2>
-      <p>ReelSlim 的核心照片/视频处理、离线 OCR 与隐私保险箱均 <strong>100% 本地离线运行</strong>，仅在以下两种场景下会产生极简、完全匿名的网络请求：</p>
+      <p>ReelSlim 的核心照片/视频处理、离线 OCR 与隐私保险箱均 <strong>100% 本地离线运行</strong>，仅在以下场景下会产生极简、匿名且不跨应用追踪的网络请求：</p>
       <ol>
-        <li><strong>Apple StoreKit 2 交易验证：</strong>直接与苹果 App Store 通信，用于展示当地货币价格、完成订阅/买断购买与恢复已购权益。我们不会接触你的银行卡、账单地址或 Apple ID 凭据。</li>
+        <li><strong>Apple 原生 StoreKit 2 与 Apple AdServices（内购与归因）：</strong>直接与苹果 App Store 通信，用于展示当地货币价格、完成订阅/买断购买、核验与恢复已购权益，并通过 Apple AdServices 进行匿名 Apple Search Ads 归因。我们不会接触你的银行卡、账单地址或 Apple ID 凭据。</li>
+        <li><strong>无广告版 Firebase Analytics（<code>FirebaseAnalyticsCore</code>）：</strong>仅收集不关联个人身份、不用于跨应用追踪的匿名基础产品使用统计（如引导步骤完成率、功能使用计数），已关闭广告个性化信号与 IDFV 采集，不采集 IDFA。</li>
         <li><strong>设置页「更多作品」展示：</strong>向静态公开列表（<code>https://pandatranslate.github.io/OnlineAppId.txt</code>）及苹果公开 iTunes Store 查询接口拉取开发者其他应用的基本展示信息与图标。该请求<strong>不包含任何个人身份信息、账号、设备标识符或广告追踪 ID（IDFA）</strong>；离线时自动回退至内置静态信息。</li>
       </ol>
 
