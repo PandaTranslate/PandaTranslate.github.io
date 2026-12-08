@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — Worthy (物值)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --border: #e9e6df;
+      --text: #1a1a1d;
+      --body: #3f3f46;
+      --muted: #6b6b73;
+      --accent: #178a68;
+      --accent-soft: rgba(23, 138, 104, 0.12);
+      --pill-bg: #f0eee8;
+      --code-bg: rgba(26, 26, 29, 0.06);
+      --shadow: 0 4px 18px rgba(26, 26, 29, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0f12;
+        --card: #181a20;
+        --border: #262933;
+        --text: #f4f4f6;
+        --body: #c8ccd6;
+        --muted: #8e929e;
+        --accent: #34c79b;
+        --accent-soft: rgba(52, 199, 155, 0.16);
+        --pill-bg: #20232b;
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-container">
+      <div class="lang-bar" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn" type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" type="button" data-set-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" type="button" data-set-lang="en">English</button>
+      </div>
+
+      <!-- Simplified Chinese -->
+      <article data-lang="zh-Hans">
+        <span class="brand-badge">WORTHY · 物值 2.0</span>
+        <h1>隐私政策</h1>
+        <p class="meta">生效日期：2026 年 12 月 8 日 · 适用应用：物值（Worthy）· 开发者：WHA CHAN</p>
+        <p>感谢您使用物值（Worthy，以下简称“本应用”）。我们坚持“本地优先、隐私至上”的设计原则。本隐私政策清晰说明本应用如何处理您的物品与订阅账本数据、可选 iCloud 同步、本地识别与生物认证权限。</p>
+
+        <h2>1. 零个人数据收集，无需账号</h2>
+        <p>本应用无需注册或登录任何账号即可完整使用。我们<strong>不收集</strong>您的姓名、手机号、邮箱、设备标识或任何个人身份信息，也没有自建后台服务器用于存储、分析或查看您的账本内容。</p>
+
+        <h2>2. 100% 本地 SwiftData 存储与可选 iCloud 私人云同步</h2>
+        <ul>
+          <li><strong>本地优先存储</strong>：您的所有物品记录、订阅账单、维护费用、使用次数、照片附件及偏好设置均 100% 存储在您设备的本地数据库（Apple SwiftData）中。桌面小组件与系统分享扩展仅通过本机受文件保护的 App Group 共享容器同步快照数据，不会上传至任何第三方服务器。</li>
+          <li><strong>可选 Apple iCloud 私人数据库同步</strong>：若您在应用内主动开启 iCloud 同步（Pro 权益），数据将直接通过您个人 Apple 账户的 iCloud Private Database 在您本人的 Apple 设备之间同步。该数据完全受 Apple iCloud 隐私与加密机制保护，由您的 Apple ID 控制，开发者无法读取、访问或导出。</li>
+        </ul>
+
+        <h2>3. 零第三方统计、广告或追踪 SDK</h2>
+        <p>本应用<strong>不集成</strong>任何第三方统计分析、用户行为追踪、崩溃上报或广告 SDK；不请求 App 跟踪透明度（ATT）权限，亦不读取、存储或共享设备广告标识符（IDFA）。</p>
+
+        <h2>4. 零云端 AI：纯端侧 Apple Vision 识别</h2>
+        <p>当您使用发票/小票或订单截图识别功能时，文字与价格解析完全在您的设备本地通过 <strong>Apple Vision</strong> 系统框架完成。您的图片与文本绝不会被上传至任何远程 AI 接口或外部服务器。</p>
+
+        <h2>5. 生物认证隐私锁（Face ID / Touch ID）</h2>
+        <p>若您开启应用隐私锁，生物认证过程完全由 iOS 系统本地框架（<code>LocalAuthentication</code>）在设备安全隔区（Secure Enclave）内完成。本应用仅接收系统返回的“通过/未通过”布尔状态，绝不会获取、接触或存储任何面容或指纹数据。</p>
+
+        <h2>6. 支付与订阅处理</h2>
+        <p>所有订阅（月度会员、含 7 天免费试用的年度会员）与永久买断均通过 Apple App Store（StoreKit 2）官方直接处理。开发者无法接触或保存您的银行卡号、支付凭证或 Apple 账户信息。</p>
+
+        <h2>7. 您的数据控制与删除权</h2>
+        <ul>
+          <li>您可随时在应用内编辑、导出备份（JSON/CSV）或删除任意物品与订阅记录。</li>
+          <li>您可随时关闭 iCloud 同步，或在系统「设置 → Apple 账户 → iCloud」中管理或清除云端数据；卸载本应用将清除所有本地数据。</li>
+        </ul>
+
+        <h2>8. 政策更新与联系我们</h2>
+        <p>如本隐私政策随版本更新或法规要求修订，我们将在本页面公布最新生效日期。如有任何隐私相关疑问，请联系：</p>
+        <p><strong>联系邮箱</strong>：<a href="mailto:support@whachan.com">support@whachan.com</a></p>
+        <div class="footer-links">
+          相关条款：<a href="worthy_termsofservice.html">使用条款与订阅协议 (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article data-lang="zh-Hant">
+        <span class="brand-badge">WORTHY · 物值 2.0</span>
+        <h1>隱私政策</h1>
+        <p class="meta">生效日期：2026 年 12 月 8 日 · 適用應用：物值（Worthy）· 開發者：WHA CHAN</p>
+        <p>感謝您使用物值（Worthy，以下簡稱「本應用」）。我們堅持「本機優先、隱私至上」的設計原則。本隱私政策清楚說明本應用如何處理您的物品與訂閱帳本資料、可選 iCloud 同步、本機辨識與生物辨識權限。</p>
+
+        <h2>1. 零個人資料收集，無需帳號</h2>
+        <p>本應用無需註冊或登入任何帳號即可完整使用。我們<strong>不收集</strong>您的姓名、電話、電子郵件、裝置識別碼或任何個人身分資訊，亦無自建後端伺服器儲存、分析或存取您的帳本內容。</p>
+
+        <h2>2. 100% 本機 SwiftData 儲存與可選 iCloud 私人資料庫同步</h2>
+        <ul>
+          <li><strong>本機優先儲存</strong>：您的所有物品記錄、訂閱帳單、維護費用、使用次數、照片附件與偏好設定均 100% 儲存在您的裝置本機資料庫（Apple SwiftData）中。桌面小工具與分享擴充功能僅透過本機受檔案保護的 App Group 共享容器同步快照資料，不會上傳至任何第三方伺服器。</li>
+          <li><strong>可選 Apple iCloud 私人資料庫同步</strong>：若您在應用內主動開啟 iCloud 同步（Pro 權益），資料將直接透過您個人 Apple 帳號的 iCloud Private Database 在您的 Apple 裝置之間同步。該資料完全由您的 Apple ID 控制並受 Apple iCloud 隱私保護，開發者無法讀取、存取或匯出。</li>
+        </ul>
+
+        <h2>3. 零第三方分析、廣告或追蹤 SDK</h2>
+        <p>本應用<strong>不整合</strong>任何第三方數據分析、行為追蹤或廣告 SDK；不要求 App 追蹤透明度（ATT）權限，亦不讀取或共享廣告識別碼（IDFA）。</p>
+
+        <h2>4. 零雲端 AI：純端側 Apple Vision 辨識</h2>
+        <p>當您使用發票、收據或訂單截圖辨識功能時，文字與金額解析完全在您的裝置端透過 <strong>Apple Vision</strong> 系統框架執行，圖片與文字絕不會上傳至任何遠端 AI 伺服器。</p>
+
+        <h2>5. 生物辨識隱私鎖（Face ID / Touch ID）</h2>
+        <p>若您啟用隱私鎖，生物辨識流程完全由 iOS 系統框架（<code>LocalAuthentication</code>）於裝置安全隔區（Secure Enclave）內本機處理。本應用僅接收驗證是否通過的結果，絕不接觸或儲存您的臉部或指紋資訊。</p>
+
+        <h2>6. 付款與訂閱處理</h2>
+        <p>所有訂閱（月度會員、含 7 天免費試用的年度會員）及終身買斷皆由 Apple App Store（StoreKit 2）官方直接處理，開發者無法接觸或儲存您的付款方式或 Apple 帳號資訊。</p>
+
+        <h2>7. 您的資料控制與刪除權</h2>
+        <ul>
+          <li>您可隨時在應用內編輯、匯出備份（JSON/CSV）或刪除任何記錄。</li>
+          <li>您可隨時關閉 iCloud 同步，或於系統「設定 → Apple 帳號 → iCloud」管理與刪除雲端資料；移除本應用即會清除本機資料。</li>
+        </ul>
+
+        <h2>8. 政策更新與聯絡我們</h2>
+        <p>如本隱私政策因功能更新或法規需求調整，將於本頁更新生效日期。如有任何疑問，請聯絡：</p>
+        <p><strong>聯絡信箱</strong>：<a href="mailto:support@whachan.com">support@whachan.com</a></p>
+        <div class="footer-links">
+          相關條款：<a href="worthy_termsofservice.html">使用條款與訂閱協議 (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+
+      <!-- English -->
+      <article data-lang="en">
+        <span class="brand-badge">WORTHY · 2.0</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective Date: December 8, 2026 · App: Worthy (物值) · Developer: WHA CHAN</p>
+        <p>Thank you for using Worthy (the "App"). Worthy is built on a local-first, privacy-by-design architecture. This Privacy Policy explains how the App handles your personal asset ledger, optional iCloud sync, on-device OCR, and Face ID privacy lock.</p>
+
+        <h2>1. Zero Personal Data Collection &amp; No Account Required</h2>
+        <p>You can use Worthy without creating an account or signing in. We collect <strong>zero personal data</strong>—no name, phone number, email address, device identifier, or usage profile—and we operate no proprietary backend servers to store or inspect your ledger.</p>
+
+        <h2>2. 100% Local SwiftData Storage &amp; Optional iCloud Private Database</h2>
+        <ul>
+          <li><strong>100% Local Storage</strong>: All items, subscriptions, maintenance expenses, usage logs, photos, and preferences are stored locally on your device using Apple SwiftData. Widgets and the Share Extension read and write strictly through a file-protected local App Group container on your device.</li>
+          <li><strong>Optional Apple iCloud Private Database Sync</strong>: If you enable iCloud Sync (Pro feature), your ledger syncs directly across your own Apple devices via your personal Apple iCloud Private Database. Access is controlled exclusively by your Apple ID; the developer cannot read, access, or export your iCloud data.</li>
+        </ul>
+
+        <h2>3. Zero Third-Party Analytics, Tracking, or Advertising SDKs</h2>
+        <p>Worthy includes <strong>zero third-party analytics, telemetry, crash-reporting, or advertising SDKs</strong>. We do not request App Tracking Transparency (ATT) permission and never access or share the Advertising Identifier (IDFA).</p>
+
+        <h2>4. Zero Remote AI — On-Device Apple Vision Only</h2>
+        <p>Receipt and screenshot text recognition runs 100% on-device using <strong>Apple Vision</strong>. Your photos and extracted text are never sent to remote AI models or external servers.</p>
+
+        <h2>5. On-Device Face ID / Touch ID Privacy Lock</h2>
+        <p>When you enable the Privacy Lock, biometric authentication is handled strictly on-device by iOS <code>LocalAuthentication</code> inside Apple's Secure Enclave. Worthy only receives a boolean pass/fail result and never accesses or stores biometric data.</p>
+
+        <h2>6. Purchases &amp; Subscriptions</h2>
+        <p>All subscriptions (Monthly, Yearly with 7-day free trial) and Lifetime one-time purchases are processed exclusively by Apple App Store via StoreKit 2. The developer never sees or stores your payment details.</p>
+
+        <h2>7. Your Data Control &amp; Deletion</h2>
+        <ul>
+          <li>You can edit, export (JSON/CSV backup), or delete any item or subscription at any time inside the App.</li>
+          <li>You may disable iCloud Sync at any time or manage/delete iCloud data in iOS <em>Settings → Apple Account → iCloud</em>. Deleting the App removes all local data from your device.</li>
+        </ul>
+
+        <h2>8. Updates &amp; Contact</h2>
+        <p>We may update this Privacy Policy as the App evolves and will post the updated effective date here. For any privacy questions, contact us at:</p>
+        <p><strong>Support Email</strong>: <a href="mailto:support@whachan.com">support@whachan.com</a></p>
+        <div class="footer-links">
+          Related: <a href="worthy_termsofservice.html">Terms of Use &amp; Subscription Terms (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["zh-Hans", "zh-Hant", "en"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === code);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("lang") ? normalize(params.get("lang")) : normalize(navigator.language || navigator.userLanguage);
+      setLang(initial);
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

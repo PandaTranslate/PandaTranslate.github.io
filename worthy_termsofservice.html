@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Terms of Use — Worthy (物值)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --border: #e9e6df;
+      --text: #1a1a1d;
+      --body: #3f3f46;
+      --muted: #6b6b73;
+      --accent: #178a68;
+      --accent-soft: rgba(23, 138, 104, 0.12);
+      --pill-bg: #f0eee8;
+      --shadow: 0 4px 18px rgba(26, 26, 29, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0f12;
+        --card: #181a20;
+        --border: #262933;
+        --text: #f4f4f6;
+        --body: #c8ccd6;
+        --muted: #8e929e;
+        --accent: #34c79b;
+        --accent-soft: rgba(52, 199, 155, 0.16);
+        --pill-bg: #20232b;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-container">
+      <div class="lang-bar" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn" type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" type="button" data-set-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" type="button" data-set-lang="en">English</button>
+      </div>
+
+      <!-- Simplified Chinese -->
+      <article data-lang="zh-Hans">
+        <span class="brand-badge">WORTHY · 物值 2.0</span>
+        <h1>使用条款与订阅协议（EULA）</h1>
+        <p class="meta">生效日期：2026 年 12 月 8 日 · 适用应用：物值（Worthy）· 开发者：WHA CHAN</p>
+        <p>欢迎使用物值（Worthy，以下简称“本应用”）。下载、安装或使用本应用即表示您同意受本协议约束。本协议由您与开发者 WHA CHAN 订立，而非与 Apple Inc.（“Apple”）订立。</p>
+
+        <h2>1. 许可范围与产品说明</h2>
+        <p>开发者授予您一项不可转让的有限许可，允许您在您拥有或控制的 Apple 品牌设备上，依据 Apple 媒体服务条款与条件中的《使用规则》安装和使用本应用。本应用用于个人物品日均成本、订阅账单、持有周期与保修记录的本地管理与可视化统计，计算结果仅供个人参考，不构成专业财务或税务建议。</p>
+
+        <h2>2. Worthy Pro 订阅与永久买断条款（StoreKit 2）</h2>
+        <p>本应用通过 Apple App Store 提供以下 3 种 Worthy Pro 升级方案（实际价格以 App Store 购买页展示为准）：</p>
+        <ul>
+          <li><strong>月度会员（自动续费订阅）</strong>：按月计费，解锁全部 Pro 权益（无限物品与订阅数量、iCloud 私人云同步、单品回本小组件、多币种与高级统计、完整数据导出等）。</li>
+          <li><strong>年度会员（含 7 天免费试用，自动续费订阅）</strong>：符合条件的新用户可享 <strong>7 天免费试用</strong>。试用期结束前如未取消，将自动转为按年计费的自动续费订阅；试用期间购买其他方案后，未使用的试用时长将被作废。</li>
+          <li><strong>永久买断（一次性购买）</strong>：一次付费，永久解锁全部 Worthy Pro 功能，无后续续费扣款。</li>
+          <li><strong>家人共享（Family Sharing）</strong>：支持通过 Apple「家人共享」与家庭成员共享符合条件的 Worthy Pro 权益。</li>
+        </ul>
+
+        <h2>3. 自动续费、取消与退款规则</h2>
+        <ul>
+          <li><strong>扣款与自动续期</strong>：确认购买后，费用将直接从您的 Apple 账户扣除。除非您在当前订阅周期结束前至少 <strong>24 小时</strong>关闭自动续费，否则月度/年度订阅将自动续期，并在当前周期结束前 24 小时内扣取下一周期费用。</li>
+          <li><strong>管理、取消与恢复购买</strong>：您可随时在设备「设置 → Apple 账户 → 订阅」中管理或取消订阅。更换设备或重装应用后，可在应用内点击「恢复购买」免费恢复已购权益。</li>
+          <li><strong>退款</strong>：所有交易、发票与退款请求均由 Apple App Store 按其官方政策直接处理（可通过 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交）。</li>
+        </ul>
+
+        <h2>4. 本地数据所有权与到期不锁数据承诺</h2>
+        <p>您在本应用中记录的所有物品、订阅、图片与账本数据均 <strong>100% 归您个人所有</strong>，并完整保存在您本机（及您个人的 iCloud 私人数据库）。即使您的 Pro 订阅到期或取消，<strong>您已录入的历史数据绝不会被锁定、隐藏或删除</strong>，您仍可随时查看、编辑与导出您的全部已有数据。</p>
+
+        <h2>5. 维护、支持与免责声明</h2>
+        <p>开发者对本应用的维护与技术支持承担全部责任，Apple 不承担任何维护或支持义务。本应用按“现状”提供，在适用法律允许的最大范围内，开发者与 Apple 不对间接损失或数据误操作承担超出法律规定范围的责任。</p>
+
+        <h2>6. 第三方受益人与 Apple 标准 EULA</h2>
+        <p>您与开发者确认并同意，<strong>Apple 及其子公司是本协议的第三方受益人</strong>；在您接受本协议后，Apple 有权作为第三方受益人对您执行本协议。本协议同时遵循并补充 Apple 官方《<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">许可应用程序最终用户许可协议（Standard EULA）</a>》。</p>
+
+        <h2>7. 条款更新与联系我们</h2>
+        <p>我们可能随产品迭代或法规变化修订本协议，修订后继续使用即视为同意更新条款。如有任何问题或反馈，请联系：</p>
+        <p><strong>联系邮箱</strong>：<a href="mailto:support@whachan.com">support@whachan.com</a></p>
+        <div class="footer-links">
+          相关条款：<a href="worthy_privacypolicy.html">隐私政策</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article data-lang="zh-Hant">
+        <span class="brand-badge">WORTHY · 物值 2.0</span>
+        <h1>使用條款與訂閱協議（EULA）</h1>
+        <p class="meta">生效日期：2026 年 12 月 8 日 · 適用應用：物值（Worthy）· 開發者：WHA CHAN</p>
+        <p>歡迎使用物值（Worthy，以下簡稱「本應用」）。下載、安裝或使用本應用即表示您同意受本協議約束。本協議由您與開發者 WHA CHAN 訂立，而非與 Apple Inc.（「Apple」）訂立。</p>
+
+        <h2>1. 授權範圍與產品說明</h2>
+        <p>開發者授予您一項不可轉讓的有限授權，允許您在您擁有或控制的 Apple 品牌裝置上，依照 Apple 媒體服務條款與條件中的《使用規則》安裝及使用本應用。本應用用於個人物品日均成本、訂閱帳單與持有週期管理，統計結果僅供個人參考。</p>
+
+        <h2>2. Worthy Pro 訂閱與終身買斷條款（StoreKit 2）</h2>
+        <p>本應用透過 Apple App Store 提供以下 3 種 Worthy Pro 方案（實際價格以 App Store 顯示為準）：</p>
+        <ul>
+          <li><strong>月度會員（自動續訂）</strong>：按月計費，解鎖全部 Pro 功能（無限物品與訂閱、iCloud 私人雲端同步、單品回本小工具、完整資料匯出等）。</li>
+          <li><strong>年度會員（含 7 天免費試用，自動續訂）</strong>：符合資格的新用戶可享 <strong>7 天免費試用</strong>。試用期結束前若未取消，將自動轉為年度續訂方案；試用期間購買其他方案後，未使用之試用時長將自動作廢。</li>
+          <li><strong>終身買斷（一次性購買）</strong>：一次付費，永久解鎖全部 Worthy Pro 權益，無後續續訂費用。</li>
+          <li><strong>家人共享（Family Sharing）</strong>：支援透過 Apple「家人共享」與家庭成員共享符合條件的 Worthy Pro 權益。</li>
+        </ul>
+
+        <h2>3. 自動續訂、取消與退款規則</h2>
+        <ul>
+          <li><strong>扣款與自動續期</strong>：確認購買後費用將由您的 Apple 帳號扣除。除非您在目前訂閱週期結束前至少 <strong>24 小時</strong>關閉自動續訂，否則訂閱將自動續期，並於週期結束前 24 小時內收取下一週期費用。</li>
+          <li><strong>管理、取消與恢復購買</strong>：您可隨時前往裝置「設定 → Apple 帳號 → 訂閱項目」管理或取消訂閱；更換裝置或重裝後可點擊「恢復購買」恢復權益。</li>
+          <li><strong>退款</strong>：所有付款與退款均由 Apple App Store 依官方政策直接處理（可透過 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> 申請）。</li>
+        </ul>
+
+        <h2>4. 本機資料所有權與到期不鎖定承諾</h2>
+        <p>您在本應用中記錄的所有物品、訂閱與帳本資料均 <strong>100% 歸您個人所有</strong>。即使您的 Pro 訂閱到期或取消，<strong>您既有的歷史資料絕不會被鎖定、隱藏或刪除</strong>，您仍可隨時檢視、編輯與匯出全部既有資料。</p>
+
+        <h2>5. 維護、支援與第三方受益人</h2>
+        <p>開發者對本應用的維護與技術支援承擔全部責任，Apple 不負維護或支援義務。您與開發者共同確認，<strong>Apple 及其子公司為本協議之第三方受益人</strong>，有權對您執行本協議。本協議同時遵循 Apple 官方《<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard EULA</a>》。</p>
+
+        <h2>6. 條款更新與聯絡我們</h2>
+        <p>如本協議隨版本或法規調整，將於本頁公布最新生效日期。如有任何問題，請聯絡：</p>
+        <p><strong>聯絡信箱</strong>：<a href="mailto:support@whachan.com">support@whachan.com</a></p>
+        <div class="footer-links">
+          相關條款：<a href="worthy_privacypolicy.html">隱私政策</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+
+      <!-- English -->
+      <article data-lang="en">
+        <span class="brand-badge">WORTHY · 2.0</span>
+        <h1>Terms of Use &amp; Subscription Terms (EULA)</h1>
+        <p class="meta">Effective Date: December 8, 2026 · App: Worthy (物值) · Developer: WHA CHAN</p>
+        <p>Welcome to Worthy (the "App"). By downloading, installing, or using the App, you agree to these Terms of Use ("Terms" or "EULA"). These Terms are concluded between you and the developer (WHA CHAN) only, and not with Apple Inc. ("Apple").</p>
+
+        <h2>1. Scope of License &amp; Service Description</h2>
+        <p>The developer grants you a non-transferable license to use Worthy on Apple-branded devices you own or control, as permitted by the Usage Rules in the Apple Media Services Terms and Conditions. Worthy helps you track personal item daily costs, subscriptions, warranties, and holding periods locally for personal reference only and does not constitute financial or tax advice.</p>
+
+        <h2>2. Worthy Pro Tiers (StoreKit 2)</h2>
+        <p>Worthy offers three Pro upgrade options through the Apple App Store (actual prices are displayed in the App Store purchase sheet):</p>
+        <ul>
+          <li><strong>Monthly Subscription (Auto-Renewable)</strong>: Billed monthly, unlocking all Pro features (unlimited items and subscriptions, iCloud Private Database sync, single-item payback widgets, advanced analytics, and full export).</li>
+          <li><strong>Yearly Subscription (Auto-Renewable, 7-Day Free Trial)</strong>: Eligible new subscribers receive a <strong>7-day free trial</strong>. Unless canceled before the trial ends, the subscription automatically renews at the yearly rate. Any unused portion of a free trial is forfeited upon purchasing a subscription.</li>
+          <li><strong>Lifetime Pro (One-Time Purchase)</strong>: Single non-consumable purchase that permanently unlocks all Worthy Pro features with no recurring charges.</li>
+          <li><strong>Family Sharing</strong>: Eligible Worthy Pro purchases support Apple Family Sharing across your family group.</li>
+        </ul>
+
+        <h2>3. Auto-Renewal, Cancellation &amp; Refunds</h2>
+        <ul>
+          <li><strong>Billing &amp; Auto-Renewal</strong>: Payment is charged to your Apple Account at confirmation of purchase. Monthly and Yearly subscriptions automatically renew unless auto-renew is turned off at least <strong>24 hours</strong> before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period.</li>
+          <li><strong>Managing, Canceling &amp; Restoring</strong>: You can manage or cancel subscriptions anytime in your device's <em>Settings → Apple Account → Subscriptions</em>. You can restore purchases anytime inside the App after reinstalling or switching devices.</li>
+          <li><strong>Refunds</strong>: All billing and refund requests are handled directly by Apple App Store under Apple's official refund policy via <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+        </ul>
+
+        <h2>4. Local Data Ownership &amp; Expiry Guarantee</h2>
+        <p>All items, subscriptions, photos, and ledger records you create in Worthy belong <strong>100% to you</strong> and remain stored on your device (and your personal iCloud Private Database if enabled). If a Pro subscription expires or is canceled, <strong>your existing data is never locked, hidden, or deleted</strong>—you can always view, edit, and export all existing records.</p>
+
+        <h2>5. Maintenance, Support &amp; Disclaimer</h2>
+        <p>The developer, not Apple, is solely responsible for maintenance and support of the App. The App is provided "as is" to the fullest extent permitted by applicable law.</p>
+
+        <h2>6. Third-Party Beneficiary &amp; Apple Standard EULA</h2>
+        <p>You and the developer acknowledge and agree that <strong>Apple and Apple's subsidiaries are third-party beneficiaries</strong> of these Terms, and upon your acceptance Apple will have the right to enforce these Terms against you. These Terms supplement Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard EULA</a>.</p>
+
+        <h2>7. Updates &amp; Contact</h2>
+        <p>We may update these Terms as needed; continued use after updates constitutes acceptance. For support or inquiries, contact WHA CHAN:</p>
+        <p><strong>Support Email</strong>: <a href="mailto:support@whachan.com">support@whachan.com</a></p>
+        <div class="footer-links">
+          Related: <a href="worthy_privacypolicy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["zh-Hans", "zh-Hant", "en"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === code);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("lang") ? normalize(params.get("lang")) : normalize(navigator.language || navigator.userLanguage);
+      setLang(initial);
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
