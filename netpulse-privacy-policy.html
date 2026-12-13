@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetPulse Privacy Policy / 隐私政策</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0f12;
+        --card: #141920;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #242c36;
+        --accent: #2dd4bf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 24px; margin: 0; }
+    h2 { font-size: 18px; margin: 24px 0 10px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .lang-switch { display: flex; gap: 8px; }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .section-lang { display: none; }
+    .section-lang.active { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>NetPulse</h1>
+        <div class="meta">Effective Date / 生效日期: 2026-12-13</div>
+      </div>
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button id="btn-zh" class="active" onclick="setLang('zh')">简体中文</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <article id="lang-zh" class="section-lang active">
+      <h2>隐私政策</h2>
+      <p>NetPulse 是一款专注于本地隐私的带宽达标验真与链路稳定性基准测试工具。我们坚持数据最小化与本地优先原则，不会收集、出售或追踪您的个人身份信息。</p>
+
+      <h2>1. 本地数据存储</h2>
+      <ul>
+        <li>您的所有测速记录（下载/上传速率、空闲与负载延迟、RPM、测试节点与时间）、宽带签约目标、自定义 HTTPS 测速端点及应用偏好设置，均仅保存在您本机设备的本地存储（SwiftData 与 UserDefaults）中。</li>
+        <li>开发者不运营任何用于收集、同步或分析您个人测速记录的云端服务器。</li>
+      </ul>
+
+      <h2>2. 网络测速与可选公网 IP 查询</h2>
+      <ul>
+        <li><strong>测速连接</strong>：当您主动发起测速或刷新节点延迟时，设备会直接向测速端点或您自定义的 HTTPS 地址发起标准 HTTPS/WebSocket 请求以测量吞吐量与延迟。</li>
+        <li><strong>公网 IP 与归属地识别（可随时关闭）</strong>：为在主界面展示当前网络出口 IP、地区与运营商，在「自动查询外网 IP 与归属地」开关开启时，设备会直接向第三方公开元数据接口发起只读 HTTPS 查询。这些第三方接口会按标准网络协议看到您的出口 IP 地址。您可随时在「设置 → 隐私与关于」中关闭该选项。</li>
+      </ul>
+
+      <h2>3. 零追踪与零第三方广告 SDK</h2>
+      <ul>
+        <li>NetPulse 不集成任何第三方广告 SDK、行为统计 SDK 或崩溃追踪 SDK，不访问您的 IDFA、通讯录、照片库或精确 GPS 定位。</li>
+        <li>我们不会跨 App 或跨网站追踪您的活动。</li>
+      </ul>
+
+      <h2>4. 数据控制与删除</h2>
+      <p>您可以随时在应用内删除单条或全部历史测速记录、导出 CSV 文件，或直接卸载 NetPulse 以彻底清除设备上的所有本地数据。</p>
+
+      <h2>5. 联系我们</h2>
+      <p>如果您对本隐私政策有任何疑问或需要技术支持，请通过邮箱联系我们：<a href="mailto:speedbaby@foxmail.com?subject=NetPulse%20Support">speedbaby@foxmail.com</a></p>
+    </article>
+
+    <article id="lang-en" class="section-lang">
+      <h2>Privacy Policy</h2>
+      <p>NetPulse is an on-device bandwidth benchmark and link stability diagnostic utility designed with privacy first. We do not collect, sell, or track your personal data.</p>
+
+      <h2>1. On-Device Data Storage</h2>
+      <ul>
+        <li>All benchmark records (download/upload throughput, idle and loaded latency, RPM, endpoint metadata, and timestamps), plan benchmark targets, custom HTTPS endpoints, and preferences are stored strictly on your device using SwiftData and UserDefaults.</li>
+        <li>We do not operate any backend servers to collect, sync, or profile your test history.</li>
+      </ul>
+
+      <h2>2. Network Benchmarks &amp; Optional Public IP Lookup</h2>
+      <ul>
+        <li><strong>Benchmark Requests</strong>: When you initiate a benchmark or refresh endpoint latency, your device connects directly via HTTPS/WebSocket to the selected measurement endpoint or your custom HTTPS server.</li>
+        <li><strong>Public IP &amp; Region Lookup (Optional)</strong>: When "Auto lookup public IP &amp; region" is enabled, your device makes direct read-only HTTPS requests to public IP metadata endpoints solely to display your exit IP, city, and carrier. As with any network request, those endpoints receive your network's public IP address. You can disable this feature anytime in Settings &rarr; Privacy &amp; about.</li>
+      </ul>
+
+      <h2>3. No Tracking &amp; No Third-Party Analytics</h2>
+      <ul>
+        <li>NetPulse contains no advertising SDKs, third-party analytics, or cross-app tracking, and does not request access to IDFA, Contacts, Photos, or GPS location.</li>
+      </ul>
+
+      <h2>4. Your Control</h2>
+      <p>You can delete individual or all benchmark records inside the app at any time, export your data to CSV, or uninstall NetPulse to permanently remove all on-device data.</p>
+
+      <h2>5. Contact &amp; Support</h2>
+      <p>If you have questions about this Privacy Policy or need technical support, please contact us at: <a href="mailto:speedbaby@foxmail.com?subject=NetPulse%20Support">speedbaby@foxmail.com</a></p>
+    </article>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('lang-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    }
+    if ((navigator.language || '').toLowerCase().indexOf('zh') !== 0) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
