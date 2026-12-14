@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Terms of Service (EULA) — Panda Translate</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --pill-bg: #f1f5f9;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --pill-bg: #1b2640;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-container">
+      <div class="lang-bar" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn active" type="button" role="tab" aria-selected="true" data-set-lang="en">English</button>
+        <button class="lang-btn" type="button" role="tab" aria-selected="false" data-set-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" type="button" role="tab" aria-selected="false" data-set-lang="zh-Hant">繁體中文</button>
+      </div>
+
+      <!-- English (Default for direct reading & review) -->
+      <article data-lang="en" class="active">
+        <span class="brand-badge">PANDA TRANSLATE</span>
+        <h1>Terms of Service &amp; End User License Agreement (EULA)</h1>
+        <p class="meta">Effective Date: December 14, 2026 · App: Panda Translate (App Store ID: 1458077707) · Developer: WHA CHAN</p>
+        <p>Welcome to Panda Translate (the "App"). By downloading, installing, or using the App, you agree to be bound by these Terms of Service ("Terms" or "EULA"). This Agreement is concluded between you and the developer (WHA CHAN) only, and not with Apple Inc. ("Apple"). The developer, not Apple, is solely responsible for the App and its content.</p>
+
+        <h2>1. Service Description &amp; Scope of License</h2>
+        <p>The developer grants you a limited, non-transferable license to install and use Panda Translate on Apple-branded devices that you own or control, as permitted by the Usage Rules in the Apple Media Services Terms and Conditions.</p>
+        <p>Panda Translate 2.0 provides on-device multilingual real-time text translation, on-device speech recognition and voice translation, text-to-speech playback, and a built-in local Cantonese and Traditional Chinese lexicon assistance engine.</p>
+
+        <h2>2. System Offline Language Packs</h2>
+        <p>Certain language pairs require downloading Apple's system offline language packs through the built-in iOS Translate service. Availability, download speed, and language support depend on Apple's system environment and compatible device versions (iOS 18 or later).</p>
+
+        <h2>3. Translation Accuracy &amp; Acceptable Use</h2>
+        <ul>
+          <li><strong>Reference Only</strong>: Machine translation, speech transcription, and local lexicon conversions are provided for everyday communication, travel, and language study reference only. They do not constitute authoritative medical, legal, financial, or emergency advice, and you should not rely on them in safety-critical or high-stakes situations.</li>
+          <li><strong>Lawful Use</strong>: You agree not to use the App for any unlawful, harmful, or infringing purpose, and not to reverse-engineer, decompile, tamper with, or bypass in-app purchase controls.</li>
+        </ul>
+
+        <h2>4. Free Daily Quota &amp; Panda Translate Pro</h2>
+        <ul>
+          <li><strong>Free Tier</strong>: Free users receive a fixed daily free translation quota (currently 30 free translations per day) with zero advertisements.</li>
+          <li><strong>Panda Translate Pro</strong>: Upgrading to Panda Translate Pro via Apple App Store (Weekly Pro, Yearly Pro, or one-time Lifetime Pro) unlocks unlimited offline translations and all Pro features.</li>
+          <li><strong>Billing &amp; Renewal Terms</strong>: Complete subscription, auto-renewal, cancellation, restoration, and refund rules are detailed in our <a href="./pandatranslate_subscription.html">Subscription Information</a> page.</li>
+        </ul>
+
+        <h2>5. Intellectual Property, Maintenance &amp; Third-Party Beneficiary</h2>
+        <ul>
+          <li><strong>Intellectual Property</strong>: All software code, user interface designs, built-in lexicon assets, trademarks, and branding of Panda Translate remain the intellectual property of WHA CHAN or respective licensors.</li>
+          <li><strong>Maintenance &amp; Claims</strong>: The developer is solely responsible for maintenance, customer support, and addressing any product liability, regulatory, or third-party intellectual property claims relating to the App. Apple has no obligation to furnish maintenance or support.</li>
+          <li><strong>Apple Standard EULA &amp; Third-Party Beneficiary</strong>: You and the developer acknowledge and agree that <strong>Apple and Apple's subsidiaries are third-party beneficiaries</strong> of these Terms, and upon your acceptance, Apple has the right (and is deemed to have accepted the right) to enforce these Terms against you as a third-party beneficiary. These Terms align with and supplement Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard Licensed Application EULA</a>.</li>
+        </ul>
+
+        <h2>6. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>The App is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, or consequential damages arising from translation inaccuracies, system language pack unavailability, or device data loss. Nothing in these Terms limits statutory consumer rights that cannot be excluded under applicable law.</p>
+
+        <h2>7. Governing Law, Changes &amp; Contact Information</h2>
+        <p>These Terms are governed by the laws of the Hong Kong Special Administrative Region, without prejudice to mandatory consumer protection laws applicable in your jurisdiction of residence. We may update these Terms periodically and publish the latest effective date on this page; continued use after updates take effect constitutes acceptance.</p>
+        <ul>
+          <li><strong>Developer</strong>: WHA CHAN (Panda Translate)</li>
+          <li><strong>Email</strong>: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>Website</strong>: <a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
+        </ul>
+        <div class="footer-links">
+          Related: <a href="./pandatranslate_privacypolicy.html">Privacy Policy</a> · <a href="./pandatranslate_subscription.html">Subscription Information</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </div>
+      </article>
+
+      <!-- Simplified Chinese -->
+      <article data-lang="zh-Hans">
+        <span class="brand-badge">PANDA TRANSLATE · 熊猫翻译</span>
+        <h1>用户协议与最终用户许可协议（EULA）</h1>
+        <p class="meta">生效日期：2026 年 12 月 14 日 · 适用应用：Panda Translate（熊猫翻译，App Store ID: 1458077707）· 开发者：WHA CHAN</p>
+        <p>欢迎使用 Panda Translate（以下简称“本应用”）。下载、安装或使用本应用即表示您同意受本协议约束。本协议由您与本应用开发者（WHA CHAN）订立，而非与 Apple Inc.（以下简称“Apple”）订立。开发者（而非 Apple）对本应用及其内容承担全部责任。</p>
+
+        <h2>1. 服务说明与许可范围</h2>
+        <p>开发者授予您一项有限、不可转让的许可，允许您在您拥有或控制的 Apple 品牌设备上，按照 Apple 媒体服务条款与条件中的《使用规则》安装和使用本应用。</p>
+        <p>Panda Translate 2.0 提供多语言实时文本互译、端侧语音识别转写翻译、语音朗读以及内置粤语/繁体本地离线词库引擎辅助能力。</p>
+
+        <h2>2. 系统离线语言包说明</h2>
+        <p>部分语种需通过 iOS 系统内置「翻译」组件下载系统离线语言包。语言包的可用性、下载状态及支持范围受 Apple 系统环境及设备系统版本（iOS 18 及以上）支持限制。</p>
+
+        <h2>3. 翻译准确性与合理使用免责</h2>
+        <ul>
+          <li><strong>仅供参考</strong>：机器翻译、语音转写与本地词库转换结果仅供日常沟通、旅行及语言学习参考，不构成医疗、法律、金融或紧急救护等领域的权威专业意见。请勿在涉及生命安全或重大法律财务决策的场景下直接依赖翻译结果。</li>
+          <li><strong>合规使用</strong>：您不得将本应用用于任何违法违规用途，亦不得对本应用进行反向工程、反编译、篡改或破解内购验证。</li>
+        </ul>
+
+        <h2>4. 免费额度与 Panda Translate Pro 会员</h2>
+        <ul>
+          <li><strong>免费额度</strong>：免费用户无需广告干扰，每日享有固定免费翻译次数（当前为每日 30 次）。</li>
+          <li><strong>Pro 会员权益</strong>：通过 Apple App Store 购买 Panda Translate Pro（周度会员、年度会员或一次性永久买断）即可解锁无限次离线翻译与全部 Pro 能力。</li>
+          <li><strong>续费与买断规则</strong>：详细的自动续费、取消订阅、恢复购买与退款规则请参阅《<a href="./pandatranslate_subscription.html">订阅说明</a>》。</li>
+        </ul>
+
+        <h2>5. 知识产权、维护支持与 Apple 第三方受益条款</h2>
+        <ul>
+          <li><strong>知识产权</strong>：本应用的软件代码、界面设计、内置词库资源、商标与品牌标识均归开发者 WHA CHAN 或相关权利人所有。</li>
+          <li><strong>维护与索赔责任</strong>：开发者对本应用的维护、客服支持以及任何产品责任、合规性或第三方知识产权索赔承担全部责任，Apple 不承担维护或支持义务。</li>
+          <li><strong>Apple 第三方受益人与标准 EULA</strong>：您与开发者共同确认并同意，<strong>Apple 及其子公司是本协议的第三方受益人</strong>；在您接受本协议后，Apple 有权（且视为已接受该权利）作为第三方受益人对您执行本协议。本协议遵循并补充 Apple 官方《<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">许可应用程序最终用户许可协议（Standard EULA）</a>》。</li>
+        </ul>
+
+        <h2>6. 免责声明与责任限制</h2>
+        <p>本应用按“现状”和“可用”状态提供，不附带任何明示或默示保证。在适用法律允许的最大范围内，开发者不对因翻译偏差、系统离线语言包不可用或设备数据丢失所导致的间接、附带或后果性损失承担责任。本条款不影响适用法律下不可排除的法定消费者权益。</p>
+
+        <h2>7. 适用法律、条款变更与联系方式</h2>
+        <p>本协议受香港特别行政区法律管辖，同时不影响您所在司法辖区强制适用的消费者保护法规。我们可能随产品更新或法规变化修订本协议并在本页面公布最新生效日期；条款更新后继续使用本应用即视为接受修订内容。</p>
+        <ul>
+          <li><strong>开发者</strong>：WHA CHAN（Panda Translate）</li>
+          <li><strong>联系邮箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>官方网站</strong>：<a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
+        </ul>
+        <div class="footer-links">
+          相关条款：<a href="./pandatranslate_privacypolicy.html">隐私政策</a> · <a href="./pandatranslate_subscription.html">订阅说明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article data-lang="zh-Hant">
+        <span class="brand-badge">PANDA TRANSLATE · 熊貓翻譯</span>
+        <h1>使用者協議與最終使用者授權協議（EULA）</h1>
+        <p class="meta">生效日期：2026 年 12 月 14 日 · 適用應用：Panda Translate（熊貓翻譯，App Store ID: 1458077707）· 開發者：WHA CHAN</p>
+        <p>歡迎使用 Panda Translate（以下簡稱「本應用」）。下載、安裝或使用本應用即表示您同意受本協議約束。本協議由您與本應用開發者（WHA CHAN）訂立，而非與 Apple Inc.（以下簡稱「Apple」）訂立。開發者（而非 Apple）對本應用及其內容承擔全部責任。</p>
+
+        <h2>1. 服務說明與授權範圍</h2>
+        <p>開發者授予您一項有限、不可轉讓之授權，允許您於您擁有或控制的 Apple 品牌裝置上，依照 Apple 媒體服務條款與條件中的《使用規則》安裝及使用本應用。</p>
+        <p>Panda Translate 2.0 提供多語言即時文字互譯、裝置端語音辨識轉寫翻譯、語音朗讀及內建粵語/繁體本機離線詞庫引擎輔助能力。</p>
+
+        <h2>2. 系統離線語言包說明</h2>
+        <p>部分語種需透過 iOS 系統內建「翻譯」元件下載系統離線語言包。語言包的可用性、下載狀態及支援範圍受 Apple 系統環境及裝置系統版本（iOS 18 及以上）支援限制。</p>
+
+        <h2>3. 翻譯準確性與合理使用免責</h2>
+        <ul>
+          <li><strong>僅供參考</strong>：機器翻譯、語音轉寫及本機詞庫轉換結果僅供日常溝通、旅行與語言學習參考，不構成醫療、法律、金融或緊急救護等領域之權威專業意見。請勿於涉及生命安全或重大法律財務決策之情境下直接依賴翻譯結果。</li>
+          <li><strong>合規使用</strong>：您不得將本應用用於任何違法違規用途，亦不得對本應用進行反向工程、反編譯、竄改或破解應用程式內購驗證。</li>
+        </ul>
+
+        <h2>4. 免費額度與 Panda Translate Pro 會員</h2>
+        <ul>
+          <li><strong>免費額度</strong>：免費使用者無廣告干擾，每日享有固定免費翻譯次數（目前為每日 30 次）。</li>
+          <li><strong>Pro 會員權益</strong>：透過 Apple App Store 購買 Panda Translate Pro（週度會員、年度會員或一次性永久買斷）即可解鎖無限次離線翻譯及全部 Pro 功能。</li>
+          <li><strong>續訂與買斷規則</strong>：詳細之自動續訂、取消訂閱、恢復購買與退款規則請參閱《<a href="./pandatranslate_subscription.html">訂閱說明</a>》。</li>
+        </ul>
+
+        <h2>5. 智慧財產權、維護支援與 Apple 第三方受益條款</h2>
+        <ul>
+          <li><strong>智慧財產權</strong>：本應用的軟體程式碼、介面設計、內建詞庫資源、商標與品牌識別均歸開發者 WHA CHAN 或相關權利人所有。</li>
+          <li><strong>維護與索賠責任</strong>：開發者對本應用的維護、客服支援以及任何產品責任、合規性或第三方智慧財產權索賠承擔全部責任，Apple 不負任何維護或支援義務。</li>
+          <li><strong>Apple 第三方受益人與標準 EULA</strong>：您與開發者共同確認並同意，<strong>Apple 及其子公司為本協議之第三方受益人</strong>；在您接受本協議後，Apple 有權（且視為已接受該權利）作為第三方受益人對您執行本協議。本協議遵循並補充 Apple 官方《<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">授權應用程式最終使用者授權協議（Standard EULA）</a>》。</li>
+        </ul>
+
+        <h2>6. 免責聲明與責任限制</h2>
+        <p>本應用依「現狀」及「可用」狀態提供，不附帶任何明示或默示保證。於適用法律允許的最大範圍內，開發者不對因翻譯偏差、系統離線語言包無法使用或裝置資料遺失所引起的間接、附帶或衍生性損害承擔責任。本條款不影響適用法律下不可排除的法定消費者權益。</p>
+
+        <h2>7. 適用法律、條款變更與聯絡方式</h2>
+        <p>本協議受香港特別行政區法律管轄，同時不影響您所在司法管轄區強制適用之消費者保護法規。我們可能隨產品更新或法規調整修訂本協議並於本頁面公布最新生效日期；條款更新後繼續使用本應用即視為接受修訂內容。</p>
+        <ul>
+          <li><strong>開發者</strong>：WHA CHAN（Panda Translate）</li>
+          <li><strong>聯絡信箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>官方網站</strong>：<a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
+        </ul>
+        <div class="footer-links">
+          相關條款：<a href="./pandatranslate_privacypolicy.html">隱私政策</a> · <a href="./pandatranslate_subscription.html">訂閱說明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["en", "zh-Hans", "zh-Hant"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          var active = btn.getAttribute("data-set-lang") === code;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("lang")) {
+        setLang(normalize(params.get("lang")));
+      }
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
