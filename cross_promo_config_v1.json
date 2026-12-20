@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "providerToken": "",
+  "excludedAppIDs": [
+    "1332764696",
+    "1615177935"
+  ],
+  "overlayPolicy": {
+    "enabled": true,
+    "minAppSessions": 2,
+    "delayAfterResultSeconds": 1.2,
+    "globalCooldownDays": 7,
+    "perAppDismissCooldownDays": 30
+  },
+  "storefrontRouting": {
+    "CN": [
+      "6777063645",
+      "6759790914",
+      "1458077707",
+      "6843205181"
+    ],
+    "TW": [
+      "6759790914",
+      "1458077707",
+      "6843205181",
+      "6777063645"
+    ],
+    "HK": [
+      "6759790914",
+      "6843205181",
+      "1458077707"
+    ],
+    "DEFAULT": [
+      "6759790914",
+      "6843205181",
+      "1458077707"
+    ]
+  },
+  "apps": {
+    "6777063645": {
+      "slug": "cantoflow",
+      "urlScheme": "cantonese",
+      "defaultName": "CantoFlow"
+    },
+    "6759790914": {
+      "slug": "worthy",
+      "urlScheme": "worthy",
+      "defaultName": "Worthy"
+    },
+    "1458077707": {
+      "slug": "panda",
+      "urlScheme": "",
+      "defaultName": "Panda Translate"
+    },
+    "6843205181": {
+      "slug": "reelslim",
+      "urlScheme": "reelslim",
+      "defaultName": "ReelSlim"
+    }
+  },
+  "customCopy": {
+    "6777063645": {
+      "en": "Learn authentic Cantonese with pronunciation",
+      "zh-Hans": "零基础学地道粤语，发音练习",
+      "zh-Hant": "零基礎學道地粵語，發音練習",
+      "zh-Hant-HK": "學地道廣東話，即時發音練習",
+      "ja": "基礎から学ぶ広東語と発音練習",
+      "ko": "기초부터 배우는 광둥어와 발음 연습",
+      "de": "Kantonesisch lernen mit Aussprache",
+      "fr": "Cantonais et prononciation dès zéro",
+      "es": "Aprende cantonés con pronunciación",
+      "pt-PT": "Aprenda cantonês com pronúncia",
+      "ru": "Кантонский с нуля и произношение",
+      "ar": "تعلّم الكانتونية والنطق الصحيح",
+      "id": "Belajar bahasa Kanton dan pelafalan",
+      "vi": "Học tiếng Quảng Đông và phát âm",
+      "nl": "Leer Kantonees met uitspraak",
+      "fi": "Opi kantoninkiinaa ja ääntämistä"
+    },
+    "6759790914": {
+      "en": "Track cost per day for smarter spending",
+      "zh-Hans": "记录资产日均成本，理性消费",
+      "zh-Hant": "記錄資產日均成本，理性消費",
+      "zh-Hant-HK": "記錄物品日均成本，精明消費",
+      "ja": "日割りコストを記録し、賢く消費",
+      "ko": "일일 비용 기록으로 현명한 소비",
+      "de": "Tageskosten erfassen, klüger kaufen",
+      "fr": "Suivez le coût par jour de vos biens",
+      "es": "Mide el coste diario de tus compras",
+      "pt-PT": "Controle o custo diário dos bens",
+      "ru": "Учёт стоимости в день для покупок",
+      "ar": "تتبّع التكلفة اليومية لإنفاق أذكى",
+      "id": "Catat biaya harian, belanja bijak",
+      "vi": "Tính chi phí mỗi ngày để chi tiêu",
+      "nl": "Volg dagkosten voor slimmer kopen",
+      "fi": "Seuraa päiväkustannusta fiksusti"
+    },
+    "1458077707": {
+      "en": "Fast offline voice translation",
+      "zh-Hans": "离线语音翻译，多语种即时互译",
+      "zh-Hant": "離線語音翻譯，多語種即時互譯",
+      "zh-Hant-HK": "離線語音翻譯，多語言即時互譯",
+      "ja": "オフライン音声翻訳、多言語を即翻訳",
+      "ko": "오프라인 음성 번역, 다국어 즉시 통역",
+      "de": "Schnelle Offline-Sprachübersetzung",
+      "fr": "Traduction vocale hors ligne rapide",
+      "es": "Traducción de voz sin conexión",
+      "pt-PT": "Tradução de voz offline rápida",
+      "ru": "Быстрый офлайн-перевод речи",
+      "ar": "ترجمة صوتية فورية دون إنترنت",
+      "id": "Terjemahan suara offline cepat",
+      "vi": "Dịch giọng nói ngoại tuyến nhanh",
+      "nl": "Snelle offline spraakvertaling",
+      "fi": "Nopea offline-puhekäännös"
+    },
+    "6843205181": {
+      "en": "Smart photo & video cleanup to free space",
+      "zh-Hans": "智能清理相册视频，释放存储空间",
+      "zh-Hant": "智慧清理相簿影片，釋放儲存空間",
+      "zh-Hant-HK": "智能清理相簿影片，釋放手機空間",
+      "ja": "写真と動画を賢く整理し空き容量確保",
+      "ko": "사진과 동영상 스마트 정리로 공간 확보",
+      "de": "Fotos & Videos smart bereinigen",
+      "fr": "Nettoyage malin photos et vidéos",
+      "es": "Limpia fotos y vídeos para liberar",
+      "pt-PT": "Limpe fotos e vídeos com rapidez",
+      "ru": "Умная очистка фото и видео",
+      "ar": "تنظيف ذكي للصور والفيديو",
+      "id": "Bersihkan foto & video, hemat ruang",
+      "vi": "Dọn ảnh và video thông minh",
+      "nl": "Slim foto's en video's opschonen",
+      "fi": "Siivoa kuvat ja videot älykkäästi"
+    }
+  }
+}
