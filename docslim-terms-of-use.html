@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Terms of Use — DocSlim</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --note-bg: rgba(2, 132, 199, 0.07);
+      --warn-bg: rgba(217, 119, 6, 0.08);
+      --warn-border: #d97706;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --note-bg: rgba(56, 189, 248, 0.10);
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <nav class="top-nav" aria-label="DocSlim Legal Navigation">
+        <a href="./docslim-privacy-policy.html">Privacy Policy</a>
+        <a href="./docslim-terms-of-use.html" class="active">Terms of Use</a>
+        <a href="./docslim-subscription-terms.html">Subscription Terms</a>
+      </nav>
+
+      <span class="brand-badge">DOCSLIM</span>
+      <h1>Terms of Use (EULA)</h1>
+      <p class="meta">Effective Date: 2026-12-20 &middot; App: DocSlim (iOS / iPadOS) &middot; Developer: WHA CHAN</p>
+
+      <p>By downloading, installing, or using DocSlim (the "App"), you agree to these Terms of Use, which supplement the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard End User License Agreement (Standard EULA)</a>. If you do not agree to these terms, do not use the App.</p>
+
+      <h2>1. Software License</h2>
+      <p>Subject to your compliance with these Terms and the Apple Standard EULA, WHA CHAN grants you a limited, non-exclusive, non-transferable, revocable license to download and use DocSlim on Apple-branded devices that you own or control, solely for your personal or internal business document scanning, compression, redaction, and signing needs.</p>
+      <p>You may not copy, modify, reverse engineer, decompile, disassemble, rent, lease, sublicense, or redistribute the App or any portion of its source code or design, except to the extent expressly permitted by applicable law.</p>
+
+      <h2>2. User Responsibility for Local Documents &amp; Passwords</h2>
+      <div class="callout-warn">
+        <strong>Important Notice on Local Storage &amp; Passwords:</strong> DocSlim stores all documents, signatures, and search indexes exclusively on your device and excludes them from iCloud backup. <strong>DocSlim does not store, transmit, or recover your vault passwords, PDF passwords, or lost files.</strong>
+      </div>
+      <ul>
+        <li><strong>Backup Responsibility:</strong> Because DocSlim does not upload your documents to developer servers or iCloud backup, uninstalling the App or losing your device will permanently delete your local documents unless you have manually exported backups.</li>
+        <li><strong>Password Safekeeping:</strong> You are solely responsible for remembering and safeguarding any passcodes or PDF encryption passwords you set. We have no technical means to reset or recover forgotten passwords or decrypt locked files.</li>
+        <li><strong>Lawful Use &amp; Redaction Verification:</strong> You are solely responsible for the legality of documents you scan, redact, or sign, and for verifying that redacted content meets your compliance or confidentiality requirements before sharing.</li>
+      </ul>
+
+      <h2>3. Auto-Renewable Subscriptions &amp; Lifetime Purchases</h2>
+      <p>DocSlim offers optional Pro features via auto-renewable subscriptions (DocSlim Pro Yearly with a 3-day free trial for eligible users, and DocSlim Pro Monthly) as well as a one-time non-consumable purchase (DocSlim Pro Lifetime). All billing, renewals, cancellations, and refunds are managed through Apple App Store (StoreKit 2).</p>
+      <p>For full details on pricing, trial eligibility, auto-renewal, cancellation steps, refunds, and restoring purchases, please review our <a href="./docslim-subscription-terms.html">DocSlim Subscription Terms</a>.</p>
+
+      <h2>4. Disclaimers &amp; Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, DocSlim is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, accuracy of OCR output, or non-infringement.</p>
+      <p>To the fullest extent permitted by law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of documents, data, profits, or business interruption arising out of or related to your use of or inability to use the App, even if advised of the possibility of such damages.</p>
+
+      <h2>5. Accessibility Statement</h2>
+      <p>We are committed to making DocSlim accessible to all users, including support for iOS Dynamic Type, VoiceOver labels, and high-contrast light and dark appearances. If you encounter any accessibility barriers or have suggestions for improvement, please contact us so we can address them.</p>
+
+      <h2>6. Changes to These Terms &amp; Contact</h2>
+      <p>We may update these Terms of Use from time to time. Continued use of DocSlim after an updated effective date constitutes acceptance of the revised Terms. For questions, support, or accessibility feedback, please contact:</p>
+      <ul>
+        <li><strong>Developer:</strong> WHA CHAN</li>
+        <li><strong>Contact Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+      </ul>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; DocSlim</span>
+        <span>
+          <a href="./docslim-privacy-policy.html">Privacy Policy</a> &middot;
+          <a href="./docslim-subscription-terms.html">Subscription Terms</a> &middot;
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </span>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
