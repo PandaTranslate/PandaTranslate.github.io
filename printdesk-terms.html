@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Terms of Use — PrintDesk</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --note-bg: rgba(2, 132, 199, 0.07);
+      --warn-bg: rgba(217, 119, 6, 0.08);
+      --warn-border: #d97706;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --note-bg: rgba(56, 189, 248, 0.10);
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="PrintDesk Legal Navigation">
+          <a href="./printdesk-privacy.html">Privacy Policy / 隐私政策</a>
+          <a href="./printdesk-terms.html" class="active">Terms of Use / 用户协议</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">PRINTDESK</span>
+        <h1>Terms of Use (EULA)</h1>
+        <p class="meta">Effective Date: 2026-12-22 &middot; App: PrintDesk (iOS) &middot; Developer: WHA CHAN</p>
+
+        <p>By downloading, installing, or using PrintDesk (the "App"), you agree to these Terms of Use, which supplement the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard End User License Agreement (Standard EULA)</a>. If you do not agree to these terms, please do not use the App.</p>
+
+        <h2>1. Software License &amp; Permitted Use</h2>
+        <p>Subject to your compliance with these Terms and the Apple Standard EULA, WHA CHAN grants you a limited, non-exclusive, non-transferable, revocable license to download and use PrintDesk on Apple-branded devices that you own or control, strictly for your personal or internal office wireless printing, document layout, and local scanning needs.</p>
+        <p>You may not copy, modify, reverse engineer, decompile, disassemble, rent, lease, sublicense, or redistribute the App or any part of its source code or design, except to the extent expressly permitted by applicable law.</p>
+
+        <h2>2. Local Processing &amp; User Responsibility</h2>
+        <div class="callout-warn">
+          <strong>Local-First Responsibility:</strong> PrintDesk processes all photos, documents, web pages, and scanned outputs locally on your device without cloud storage. You remain solely responsible for verifying print layouts, paper dimensions, and backing up any files you wish to keep.
+        </div>
+        <ul>
+          <li><strong>Lawful Content &amp; Rights:</strong> You are solely responsible for ensuring that you have the legal right to scan, format, reproduce, or print any documents, photos, web pages, or identification materials processed with the App.</li>
+          <li><strong>Output Verification:</strong> Before printing or submitting ID photos, labels, or official forms, please verify alignment, scale, margins, and compliance with the requirements of the receiving authority.</li>
+        </ul>
+
+        <h2>3. Third-Party Web Pages &amp; Local Network Devices</h2>
+        <ul>
+          <li><strong>Local Printers &amp; Scanners:</strong> PrintDesk communicates with wireless printers and scanners using open standards (AirPrint, IPP/IPPS, and eSCL/AirScan). Hardware availability, paper handling, ink/toner supply readings, and Wi-Fi router stability depend on your local network environment and device firmware. PrintDesk is an independent utility and is not affiliated with or endorsed by any printer or scanner manufacturer.</li>
+          <li><strong>Third-Party Websites:</strong> When you use Web Page Printing to load external URLs, those websites are operated by independent third parties. WHA CHAN is not responsible for the content, availability, accuracy, or privacy practices of external websites.</li>
+        </ul>
+
+        <h2>4. Free v1.0 Release &amp; Future Optional Subscriptions</h2>
+        <p>PrintDesk version 1.0 is completely free to use and includes no in-app purchases or paid subscriptions. If future versions introduce optional paid features or auto-renewable subscriptions, all pricing, billing cycles, renewal terms, and cancellation instructions will be clearly disclosed prior to purchase and managed exclusively through Apple App Store (StoreKit), and these Terms will be updated accordingly.</p>
+
+        <h2>5. Disclaimers &amp; Limitation of Liability</h2>
+        <p>To the maximum extent permitted by applicable law, PrintDesk is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, hardware compatibility, or non-infringement.</p>
+        <p>To the fullest extent permitted by law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of documents, media, paper, ink, or business interruption arising out of or related to your use of or inability to use the App.</p>
+
+        <h2>6. Changes to These Terms &amp; Support Contact</h2>
+        <p>We may update these Terms of Use from time to time. Continued use of PrintDesk after an updated effective date constitutes acceptance of the revised Terms. For support or inquiries, please contact:</p>
+        <ul>
+          <li><strong>Developer:</strong> WHA CHAN</li>
+          <li><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        </ul>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">PRINTDESK</span>
+        <h1>用户协议（最终用户许可协议）</h1>
+        <p class="meta">生效日期：2026-12-22 &middot; 应用：PrintDesk（iOS）&middot; 开发者：WHA CHAN</p>
+
+        <p>下载、安装或使用 PrintDesk（以下简称“本应用”），即表示您同意受本用户协议的约束。本协议作为 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（Standard EULA）</a> 的补充条款适用。如您不同意本协议，请勿使用本应用。</p>
+
+        <h2>1. 软件许可与使用范围</h2>
+        <p>在您遵守本协议及 Apple 标准最终用户许可协议的前提下，WHA CHAN 授予您一项有限的、非独占的、不可转让且可撤销的许可，允许您在您拥有或控制的 Apple 品牌设备上下载并使用 PrintDesk，仅用于个人或内部办公的无线打印、印前排版及局域网扫描需求。</p>
+        <p>除适用法律明确允许的情形外，您不得复制、修改、反向工程、反编译、反汇编、出租、出借、再许可或重新分发本应用或其任何源代码与设计。</p>
+
+        <h2>2. 本地处理与用户责任边界</h2>
+        <div class="callout-warn">
+          <strong>本地处理提示：</strong>PrintDesk 的照片拼版、证件照排布、证件合印、网页转 PDF 与扫描输出均在您的设备本地完成，不提供开发者云端存储。请您在打印前核对版面与纸张尺寸，并自行备份重要文件。
+        </div>
+        <ul>
+          <li><strong>合法合规使用：</strong>您需自行确保您对通过本应用扫描、排版、复制或打印的任何文档、照片、网页及证件材料拥有合法权利，并遵守相关法律法规与版权规定。</li>
+          <li><strong>输出核对义务：</strong>在打印证件照、标签或正式材料前，请先核对尺寸比例、边距与清晰度是否满足接收机构的要求。</li>
+        </ul>
+
+        <h2>3. 第三方网页与局域网设备免责声明</h2>
+        <ul>
+          <li><strong>局域网打印机与扫描仪：</strong>PrintDesk 仅通过开放标准协议（AirPrint、IPP/IPPS、eSCL/AirScan）与局域网内的无线设备通信。设备在线状态、耗材读数、进纸控制及 Wi-Fi 稳定性取决于您的局域网环境与硬件固件。本应用为独立工具软件，与任何打印机或扫描仪硬件厂商均无隶属或背书关系。</li>
+          <li><strong>第三方网页内容：</strong>当您使用“网页打印”功能加载外部网址时，相关网页由独立第三方运营，WHA CHAN 不对第三方网站的内容、可用性、准确性或隐私实践承担责任。</li>
+        </ul>
+
+        <h2>4. v1.0 免费使用与未来可选订阅说明</h2>
+        <p>PrintDesk v1.0 版本完全免费使用，不包含任何应用内购买或付费订阅。如未来版本推出可选高级功能或自动续费订阅，所有价格、计费周期、自动续费规则及取消方式均将在购买前明确公示，并统一通过 Apple App Store（StoreKit）结算与管理，本协议亦将同步更新。</p>
+
+        <h2>5. 免责声明与责任限制</h2>
+        <p>在适用法律允许的最大范围内，PrintDesk 按<strong>“现状”</strong>及<strong>“现有”</strong>基础提供，不附带任何明示、默示或法定的保证，包括但不限于适销性、特定用途适用性、特定硬件兼容性或不侵权的默示保证。</p>
+        <p>在法律允许的最大范围内，WHA CHAN 不对因使用或无法使用本应用而导致的任何间接、附带、特殊、后果性或惩罚性损害，或任何文件、耗材、纸张损失及业务中断承担责任。</p>
+
+        <h2>6. 协议变更与技术支持联系方式</h2>
+        <p>我们可能不定期更新本用户协议；您在生效日期更新后继续使用 PrintDesk，即视为接受修订后的协议。如需技术支持或反馈，请联系：</p>
+        <ul>
+          <li><strong>开发者：</strong>WHA CHAN</li>
+          <li><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        </ul>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; PrintDesk</span>
+        <span>
+          <a href="./printdesk-privacy.html">Privacy Policy / 隐私政策</a> &middot;
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '用户协议 — PrintDesk' : 'Terms of Use — PrintDesk';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>
