@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>ReelSlim — Support &amp; FAQ | 技术支持与常见问题</title>
+  <title>ReelSlim — Support | 技术支持</title>
   <style>
     :root {
       --bg: #f5f6f9;
@@ -17,6 +17,8 @@
       --note-bg: rgba(10, 132, 255, 0.07);
       --warn-bg: rgba(217, 119, 6, 0.08);
       --warn-border: #d97706;
+      --ok-bg: rgba(16, 185, 129, 0.08);
+      --ok-border: #10b981;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -30,6 +32,8 @@
         --note-bg: rgba(64, 156, 255, 0.12);
         --warn-bg: rgba(245, 158, 11, 0.12);
         --warn-border: #f59e0b;
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-border: #34d399;
       }
     }
     * { box-sizing: border-box; }
@@ -104,73 +108,43 @@
     }
     h2 {
       font-size: 1.15rem;
-      margin: 28px 0 12px;
+      margin: 28px 0 10px;
       padding-top: 4px;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 18px 0 6px;
     }
     p, li {
       color: var(--text);
       font-size: 0.96rem;
     }
-    ul {
+    ul, ol {
       padding-left: 20px;
       margin: 8px 0 14px;
     }
     li { margin-bottom: 7px; }
-    .contact-card {
+    .meta {
       background: var(--note-bg);
       border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      margin-bottom: 22px;
     }
-    .contact-card p { margin: 4px 0 10px; font-size: 0.94rem; }
-    .cta-btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 9px 16px;
-      border-radius: 10px;
-    }
-    .cta-btn:hover { opacity: 0.92; }
-    details {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
-      background: var(--surface);
-    }
-    summary {
-      font-weight: 600;
-      font-size: 0.96rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      font-size: 1.1rem;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    details[open] summary::after { content: "−"; }
-    details p {
-      margin: 10px 0 2px;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-    .callout-warn {
-      background: var(--warn-bg);
-      border-left: 3.5px solid var(--warn-border);
+    .meta p { margin: 4px 0; font-size: 0.9rem; }
+    .callout {
       border-radius: 12px;
       padding: 13px 15px;
       margin: 14px 0 18px;
       font-size: 0.93rem;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--warn-border);
     }
     .muted { color: var(--muted); }
     code {
@@ -188,6 +162,9 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    .footer-links {
+      margin-top: 6px;
+    }
     [data-lang="zh"] { display: none; }
     html[data-active-lang="zh"] [data-lang="en"] { display: none; }
     html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
@@ -197,19 +174,19 @@
   <main class="container">
     <div class="topbar">
       <nav class="nav" aria-label="Legal Navigation">
-        <a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">
+        <a href="./trimbyte-privacy-policy.html">
           <span data-lang="en">Privacy Policy</span>
           <span data-lang="zh">隐私政策</span>
         </a>
-        <a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">
+        <a href="./trimbyte-terms-of-use.html">
           <span data-lang="en">Terms of Use</span>
           <span data-lang="zh">用户协议</span>
         </a>
-        <a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">
+        <a href="./trimbyte-subscription-terms.html">
           <span data-lang="en">Subscription Terms</span>
           <span data-lang="zh">订阅说明</span>
         </a>
-        <a class="active" href="https://pandatranslate.github.io/trimbyte-support.html">
+        <a class="active" href="./trimbyte-support.html">
           <span data-lang="en">Support</span>
           <span data-lang="zh">技术支持</span>
         </a>
@@ -219,111 +196,131 @@
 
     <!-- ENGLISH -->
     <article data-lang="en">
-      <h1>ReelSlim Support &amp; FAQ</h1>
-      <div class="contact-card">
-        <p><strong>Need help with ReelSlim?</strong> We're here to assist with compression, cleanup, Private Vault, or billing questions. We typically respond within 1–2 business days.</p>
-        <p><strong>Developer:</strong> WHA CHAN &middot; <strong>App Store ID:</strong> <code>6843205181</code> &middot; <strong>Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
-        <a class="cta-btn" href="mailto:speedbaby@foxmail.com?subject=ReelSlim%20Support">Email Support</a>
+      <h1>ReelSlim Support</h1>
+      <div class="meta">
+        <p><strong>App:</strong> ReelSlim (iPhone &amp; iPad)</p>
+        <p><strong>Developer:</strong> WHA CHAN</p>
+        <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <p><strong>Related Policies:</strong> <a href="./trimbyte-privacy-policy.html">Privacy Policy</a> &middot; <a href="./trimbyte-terms-of-use.html">Terms of Use</a> &middot; <a href="./trimbyte-subscription-terms.html">Subscription Terms</a></p>
+      </div>
+
+      <div class="callout callout-ok">
+        <strong>About ReelSlim:</strong> ReelSlim is an on-device storage and privacy utility compatible with iPhone and iPad. It combines hardware-accelerated 4K/HDR video compression, batch HEIC photo shrinking, smart library cleanup with Swipe-by-Month organizing, and an AES-256-GCM encrypted Private Vault—all running locally on your device with zero media uploads and zero ads.
       </div>
 
       <h2>Frequently Asked Questions</h2>
 
-      <details open>
-        <summary>1. Does ReelSlim upload my photos, videos, or Private Vault files?</summary>
-        <p>Never. All video compression, HEIC photo shrinking, duplicate/blur scanning, offline OCR text extraction, Share Extension transfers, and AES-256-GCM Private Vault encryption run 100% locally on your iPhone. There is no account system and no developer media server.</p>
-      </details>
+      <h3>1. How do I compress 4K HDR videos and compare quality?</h3>
+      <ol>
+        <li>Open the <strong>Compress</strong> tab and select a video from your Photo Library (or try the built-in sample video without using your free quota).</li>
+        <li>Choose a compression preset and start hardware-accelerated HEVC compression directly on your device.</li>
+        <li>Preview and compare the compressed result against the original video before deciding what to keep.</li>
+        <li>ReelSlim saves the compressed copy to your Photo Library first and asks for your explicit confirmation before moving the original to Apple Photos' <strong>Recently Deleted</strong> album (recoverable for 30 days).</li>
+      </ol>
 
-      <details>
-        <summary>2. What happens to deleted photos or original videos after compression?</summary>
-        <p>ReelSlim never silently deletes files. Every deletion requires your explicit confirmation via the iOS system dialog and moves items to Apple Photos' <strong>Recently Deleted</strong> album, where you can recover them for up to 30 days. When compressing a video or shrinking photos, the new copy is saved first before asking whether to remove the original.</p>
-      </details>
-
-      <details>
-        <summary>3. How does Private Vault encryption work, and what if I uninstall the app?</summary>
-        <p>Private Vault encrypts imported photos and videos locally using AES-256-GCM chunked encryption, protected by Face ID, Touch ID, and/or a 6-digit PIN (PBKDF2-HMAC-SHA256) stored in your device's Keychain. Because nothing is backed up to our servers, uninstalling ReelSlim or forgetting your PIN without being able to authenticate via device biometrics/passcode will permanently make local Vault files unrecoverable. Always restore important items to Photos before uninstalling.</p>
-      </details>
-
-      <details>
-        <summary>4. What is included in the Free Tier vs. ReelSlim Pro?</summary>
-        <p>Free users receive <strong>1 free video compression</strong> (plus unlimited tries with the built-in sample video), <strong>10 free photo cleanups/shrinks</strong>, <strong>3 free Private Vault encrypted items</strong>, and <strong>20 free daily swipes</strong>. ReelSlim Pro (Weekly at $4.99/week, Monthly at $6.99/month, Yearly at $29.99/year with a 3-day free trial for eligible accounts, or one-time Lifetime at $49.99, plus a $29.99 welcome offer) unlocks unlimited usage across all features.</p>
-      </details>
-
-      <details>
-        <summary>5. How do I cancel a subscription, restore purchases, or request a refund?</summary>
-        <p><strong>Cancel:</strong> Open <strong>iPhone Settings &rarr; Apple Account &rarr; Subscriptions &rarr; ReelSlim</strong> (or tap <strong>Settings &rarr; Manage Subscription</strong> inside ReelSlim) at least 24 hours before renewal.<br />
-        <strong>Restore:</strong> Tap <strong>Restore Purchases</strong> on the Paywall or Settings screen while signed into the same Apple Account.<br />
-        <strong>Refund:</strong> All payments are processed by Apple. Submit refund requests directly at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
-      </details>
-
-      <details>
-        <summary>6. How do I use the Share Extension from Photos or Files?</summary>
-        <p>Select one or more photos or videos in Apple Photos or the Files app, tap the iOS <strong>Share</strong> button, and choose <strong>ReelSlim</strong>. You can send items directly to Compress or Private Vault. Files pass locally via the on-device App Group container and temporary copies are cleaned up automatically.</p>
-      </details>
-
-      <h2>Helpful Links</h2>
+      <h3>2. What is included in the free tier?</h3>
+      <p>Every user can test all core workflows on-device before upgrading to ReelSlim Pro:</p>
       <ul>
-        <li><a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">Privacy Policy</a></li>
-        <li><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">Terms of Use</a></li>
-        <li><a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">Subscription Terms (App Store 3.1.2)</a></li>
-        <li><a href="https://apps.apple.com/app/id6843205181" target="_blank" rel="noopener">ReelSlim on the App Store</a></li>
+        <li><strong>1 free real video compression</strong> (plus unlimited tests with the built-in sample video, which never consumes quota);</li>
+        <li><strong>10 free photo cleanups / HEIC photo shrinks</strong>;</li>
+        <li><strong>3 free Private Vault encrypted items</strong>;</li>
+        <li><strong>20 free swipes per day</strong> in Swipe-by-Month organizing.</li>
+      </ul>
+
+      <h3>3. How does Private Vault encryption work? Can lost data be recovered?</h3>
+      <p>Items imported into Private Vault from Photos or the Files app are encrypted locally using <strong>AES-256-GCM chunked encryption</strong> (4 MB chunks). Your Vault encryption key and optional 6-digit PIN hash (<strong>PBKDF2-HMAC-SHA256</strong>) are stored solely in your device's Keychain and unlocked via <strong>Face ID / Touch ID</strong> and/or your independent 6-digit PIN.</p>
+      <div class="callout callout-warn">
+        <strong>Important — Irrecoverable Data Notice:</strong> ReelSlim has no cloud backup or developer server. Encryption keys never leave your device. <strong>If you uninstall ReelSlim, erase or lose your device, or forget your Vault PIN and cannot authenticate via biometrics/passcode, your encrypted Vault files cannot be recovered.</strong> Please export or restore important media to Photos before uninstalling the app.
+      </div>
+
+      <h3>4. How do I manage or cancel a subscription, or restore purchases?</h3>
+      <ul>
+        <li><strong>Manage or Cancel Subscription:</strong> Go to <strong>iOS Settings &rarr; Apple Account &rarr; Subscriptions</strong>, or open <strong>ReelSlim &rarr; Settings &rarr; Manage Subscription</strong> to cancel or switch plans anytime.</li>
+        <li><strong>Restore Purchases:</strong> After reinstalling ReelSlim or switching to a new device signed into the same Apple Account, tap <strong>Restore Purchases</strong> on the Paywall or Settings screen to restore active subscriptions or Lifetime access.</li>
+      </ul>
+
+      <h3>5. How do I request a refund?</h3>
+      <p>All App Store purchases, subscriptions, and renewals are billed and managed directly by Apple Inc. To request a refund, submit your request on Apple's official portal: <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
+
+      <h2>Contact Support</h2>
+      <p>If you run into an issue, please email us with your iOS/iPadOS version, device model, and a brief description of the problem:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        <li><strong>Developer:</strong> WHA CHAN</li>
       </ul>
     </article>
 
     <!-- SIMPLIFIED CHINESE -->
     <article data-lang="zh">
-      <h1>ReelSlim 技术支持与常见问题</h1>
-      <div class="contact-card">
-        <p><strong>在使用 ReelSlim 时遇到问题？</strong>无论关于视频/照片压缩、智能整理、隐私保险箱还是订阅账单，都欢迎随时发邮件联系我们，我们通常会在 1–2 个工作日内回复。</p>
-        <p><strong>开发者：</strong>WHA CHAN &middot; <strong>App Store ID：</strong><code>6843205181</code> &middot; <strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
-        <a class="cta-btn" href="mailto:speedbaby@foxmail.com?subject=ReelSlim%20%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81">发送邮件联系支持</a>
+      <h1>ReelSlim 技术支持</h1>
+      <div class="meta">
+        <p><strong>应用名称：</strong>ReelSlim（兼容 iPhone 与 iPad）</p>
+        <p><strong>开发者：</strong>WHA CHAN</p>
+        <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <p><strong>相关条款：</strong><a href="./trimbyte-privacy-policy.html">隐私政策</a> &middot; <a href="./trimbyte-terms-of-use.html">用户协议</a> &middot; <a href="./trimbyte-subscription-terms.html">订阅说明</a></p>
+      </div>
+
+      <div class="callout callout-ok">
+        <strong>产品简介：</strong>ReelSlim 是一款兼容 iPhone 与 iPad 的端侧空间管理与隐私保护工具，集硬件加速 4K/HDR 视频压缩、批量 HEIC 照片瘦身、相册智能整理与按月滑卡以及 AES-256-GCM 加密隐私保险箱于一体。全部处理均在设备本地离线完成，不上传媒体，无广告。
       </div>
 
       <h2>常见问题（FAQ）</h2>
 
-      <details open>
-        <summary>1. ReelSlim 会上传我的照片、视频或保险箱文件吗？</summary>
-        <p>绝不会。所有视频压缩、照片转 HEIC 瘦身、重复/模糊扫描、离线 OCR 文字识别、Share Extension 传输以及 AES-256-GCM 隐私保险箱加密均 100% 在你的 iPhone 本地运行，无账号体系、无开发者媒体服务器。</p>
-      </details>
+      <h3>1. 如何压缩 4K HDR 视频并对比画质效果？</h3>
+      <ol>
+        <li>打开<strong>「压缩」</strong>标签页，从系统相册选择视频（也可直接使用内置示例视频测试，不消耗免费额度）。</li>
+        <li>选择压缩预设，调用设备硬件加速在本地进行 HEVC 视频压缩。</li>
+        <li>压缩完成后可预览并对比原片与压缩结果。</li>
+        <li>ReelSlim 会先将压缩后的新副本保存到系统相册，再由你明确确认是否将原片移入苹果系统相册「最近删除」（保留 30 天可恢复）。</li>
+      </ol>
 
-      <details>
-        <summary>2. 删除的照片或压缩后的原视频去哪儿了？能否恢复？</summary>
-        <p>ReelSlim 绝不静默删除任何文件。所有删除均需经由 iOS 系统弹窗确认，删除后会进入系统相册的<strong>「最近删除」</strong>并保留 30 天，期间可随时还原。压缩视频或照片时，应用会先保存新文件，再由你确认是否删除原片。</p>
-      </details>
-
-      <details>
-        <summary>3. 隐私保险箱如何加密？卸载 App 后文件还能找回吗？</summary>
-        <p>隐私保险箱使用 AES-256-GCM 本地分块加密，并由 Face ID / Touch ID 及/或 6 位独立密码（PBKDF2-HMAC-SHA256 存于本机 Keychain）保护。由于没有云端备份服务器，卸载 ReelSlim 或遗忘密码且无法通过本机生物/锁屏认证时，开发者无法找回任何本地加密文件。卸载前请务必先将重要文件还原至系统相册。</p>
-      </details>
-
-      <details>
-        <summary>4. 免费版与 ReelSlim Pro 的区别是什么？</summary>
-        <p>免费用户享有 <strong>1 次免费视频压缩</strong>（内置示例视频不消耗额度）、<strong>10 张免费照片清理/瘦身</strong>、<strong>3 项免费隐私保险箱加密</strong>以及 <strong>每日 20 次免费滑卡整理</strong>。升级 ReelSlim Pro（每周订阅 $4.99/周、月度订阅 $6.99/月、年度订阅 $29.99/年［符合资格用户享 3 天免费试用］或一次性终身买断 $49.99，另提供 $29.99 新用户礼遇一次性买断）即可解锁全部功能无限制使用。</p>
-      </details>
-
-      <details>
-        <summary>5. 如何取消订阅、恢复购买或申请退款？</summary>
-        <p><strong>取消订阅：</strong>请至少在续费前 24 小时前往 <strong>iPhone「设置」&rarr;「Apple 账户」&rarr;「订阅」&rarr; ReelSlim</strong>（或在应用内 <strong>「设置」&rarr;「管理订阅」</strong>）关闭自动续费。<br />
-        <strong>恢复购买：</strong>使用同一 Apple 账户在付费墙或设置页点击<strong>「恢复购买」</strong>。<br />
-        <strong>申请退款：</strong>所有内购均由苹果统一扣款与管理，请访问苹果官方渠道 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交退款申请。</p>
-      </details>
-
-      <details>
-        <summary>6. 如何从系统相册或「文件」App 快速分享到 ReelSlim？</summary>
-        <p>在系统相册或「文件」App 中选中照片/视频，点击系统<strong>分享</strong>按钮并选择 <strong>ReelSlim</strong>，即可一键导入压缩或存入隐私保险箱。传输全程通过本机 App Group 容器完成，导入后自动清理临时文件。</p>
-      </details>
-
-      <h2>相关合规链接</h2>
+      <h3>2. 免费额度包含哪些内容？</h3>
+      <p>升级 ReelSlim Pro 前，每位用户均可免费体验全部核心功能：</p>
       <ul>
-        <li><a href="https://pandatranslate.github.io/trimbyte-privacy-policy.html">《隐私政策》</a></li>
-        <li><a href="https://pandatranslate.github.io/trimbyte-terms-of-use.html">《用户协议》</a></li>
-        <li><a href="https://pandatranslate.github.io/trimbyte-subscription-terms.html">《订阅条款说明（App Store 3.1.2）》</a></li>
-        <li><a href="https://apps.apple.com/app/id6843205181" target="_blank" rel="noopener">前往 App Store 查看 ReelSlim</a></li>
+        <li><strong>1 个真实视频免费压缩</strong>（内置示例视频无限次体验，不消耗额度）；</li>
+        <li><strong>10 张照片免费清理 / 批量转 HEIC 瘦身</strong>；</li>
+        <li><strong>3 项隐私保险箱免费加密存储</strong>；</li>
+        <li><strong>每日 20 次免费按月滑卡整理</strong>。</li>
+      </ul>
+
+      <h3>3. 隐私保险箱是如何加密的？忘记密码或卸载后能找回吗？</h3>
+      <p>从系统相册或「文件」App 导入隐私保险箱的内容，会使用 <strong>AES-256-GCM 本地分块加密</strong>（4 MB 分块）存储在应用沙盒内。加密主密钥及可选的 6 位独立密码哈希（<strong>PBKDF2-HMAC-SHA256</strong>）仅保存在本机 iOS Keychain 中，通过 <strong>Face ID / Touch ID</strong> 及/或 6 位独立密码解锁。</p>
+      <div class="callout callout-warn">
+        <strong>重要提示 — 数据不可恢复：</strong>ReelSlim 不设云端备份服务器，加密密钥永不离开你的设备。<strong>如果忘记保险箱密码且无法通过本机生物识别/系统密码验证，或直接卸载 ReelSlim、抹掉/遗失设备，保险箱内的加密数据将无法恢复。</strong>卸载应用前请务必先将重要文件还原至系统相册。
+      </div>
+
+      <h3>4. 如何管理或取消订阅？如何恢复购买？</h3>
+      <ul>
+        <li><strong>管理与取消订阅：</strong>前往 <strong>系统「设置」&rarr;「Apple 账户」&rarr;「订阅」</strong>，或在应用内 <strong>「设置」&rarr;「管理订阅」</strong> 中随时取消或切换方案。</li>
+        <li><strong>恢复购买：</strong>重装应用或更换设备后，使用同一 Apple 账户登录并在付费墙或设置页点击<strong>「恢复购买」</strong>即可恢复有效订阅或终身买断权益。</li>
+      </ul>
+
+      <h3>5. 如何申请退款？</h3>
+      <p>所有 App Store 内购、订阅与续费款项均由苹果公司统一收取与管理。如需申请退款，请前往苹果官方页面提交申请：<a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>。</p>
+
+      <h2>联系支持</h2>
+      <p>如遇问题，请通过邮件联系我们，并附上 iOS/iPadOS 版本号、设备型号与问题简述：</p>
+      <ul>
+        <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        <li><strong>开发者：</strong>WHA CHAN</li>
       </ul>
     </article>
 
     <footer>
       <span data-lang="en">&copy; 2026 WHA CHAN &middot; ReelSlim for iOS</span>
       <span data-lang="zh">&copy; 2026 WHA CHAN &middot; ReelSlim（iOS）</span>
+      <div class="footer-links">
+        <span data-lang="en">
+          <a href="./trimbyte-privacy-policy.html">Privacy Policy</a> &middot;
+          <a href="./trimbyte-terms-of-use.html">Terms of Use</a> &middot;
+          <a href="./trimbyte-subscription-terms.html">Subscription Terms</a>
+        </span>
+        <span data-lang="zh">
+          <a href="./trimbyte-privacy-policy.html">隐私政策</a> &middot;
+          <a href="./trimbyte-terms-of-use.html">用户协议</a> &middot;
+          <a href="./trimbyte-subscription-terms.html">订阅说明</a>
+        </span>
+      </div>
     </footer>
   </main>
 
