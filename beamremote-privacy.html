@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — BeamRemote</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --note-bg: rgba(2, 132, 199, 0.07);
+      --ok-bg: rgba(16, 185, 129, 0.08);
+      --ok-border: #10b981;
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --note-bg: rgba(56, 189, 248, 0.10);
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-border: #34d399;
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="BeamRemote Legal Navigation">
+          <a href="./beamremote-privacy.html" class="active">Privacy Policy / 隐私政策</a>
+          <a href="./beamremote-terms.html">Terms of Use / 使用条款</a>
+          <a href="./beamremote-support.html">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">BEAMREMOTE</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective Date: 2026-12-22 &middot; App: BeamRemote (iOS) &middot; Developer: WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>Data Not Collected:</strong> BeamRemote is a local-only iOS utility for smart TV remote control, local photo/video DLNA media casting, and ReplayKit browser screen mirroring. All discovery, control commands, media streaming, and screen mirroring stay strictly on your device and home Wi-Fi network. We require no account, operate no cloud servers, collect zero personal data, include zero advertising or analytics SDKs, and perform zero tracking.
+        </div>
+
+        <h2>1. Local-Only Architecture</h2>
+        <p>BeamRemote runs entirely on your iPhone and communicates exclusively within your local Wi-Fi network:</p>
+        <ul>
+          <li><strong>Compatible Smart TV Remote Control:</strong> Device discovery and remote control commands are sent directly between your iPhone and compatible smart TVs over your local network.</li>
+          <li><strong>Local Photo &amp; Video DLNA Casting:</strong> Selected photos and videos are served from your iPhone via a temporary local HTTP server directly to compatible DLNA media renderers on the same Wi-Fi network. No media files are uploaded to external servers.</li>
+          <li><strong>ReplayKit Browser Screen Mirroring:</strong> Screen frames captured by the iOS ReplayKit broadcast extension are delivered locally to a web browser viewing address on your home Wi-Fi network. Frames are never routed through or stored on developer servers.</li>
+        </ul>
+
+        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
+        <p>In alignment with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <ul>
+          <li><strong>No Account Required:</strong> You do not need to create an account, sign in, or submit any personal information to use BeamRemote.</li>
+          <li><strong>No Cloud Servers:</strong> WHA CHAN does not operate backend servers that receive, store, or process your media, screen broadcasts, device lists, or pairing tokens.</li>
+          <li><strong>Zero Advertising, Analytics &amp; IDFA:</strong> BeamRemote contains no advertising networks, no analytics or telemetry SDKs, no crash-reporting trackers, no IDFA collection, and no App Tracking Transparency (ATT) tracking across apps or websites.</li>
+        </ul>
+
+        <h2>3. Permissions &amp; On-Device Storage</h2>
+        <p>BeamRemote uses only the minimum iOS capabilities required for its core local features:</p>
+        <ul>
+          <li><strong>Local Network (<code>NSLocalNetworkUsageDescription</code>):</strong> Used strictly to discover compatible smart TVs on your home Wi-Fi network, send remote control commands, serve local HTTP media streams for DLNA casting, and host the local browser screen mirroring stream.</li>
+          <li><strong>Photo Library (<code>NSPhotoLibraryUsageDescription</code>):</strong> Used strictly when you actively pick photos or videos to cast. Selected media is read locally and transferred over your local Wi-Fi network only; it is never uploaded to any cloud service.</li>
+          <li><strong>Keychain:</strong> Used strictly to store local TV pairing credentials securely on your iPhone so you do not have to re-pair on each session. Pairing credentials never leave your device except to authenticate directly with the paired TV on your local network.</li>
+          <li><strong>App Group (<code>group.com.whachan.beamremote</code>):</strong> Used strictly for local inter-process communication between the main BeamRemote app and its ReplayKit broadcast extension to share selected video quality presets and live screen frames. Data in this App Group remains on-device and is not uploaded anywhere.</li>
+        </ul>
+        <p>You can review, grant, or revoke system permissions at any time in iOS <strong>Settings &rarr; Privacy &amp; Security</strong>.</p>
+
+        <h2>4. Support Emails</h2>
+        <p>BeamRemote sends no background network requests outside your local Wi-Fi network. If you choose to email us for support using your Mail app, your email address and message content are used solely to respond to your inquiry and are never sold, rented, or shared with third parties.</p>
+
+        <h2>5. Children's Privacy</h2>
+        <p>BeamRemote does not knowingly collect personal information from children under 13 (or the applicable minimum age in your jurisdiction), as the App collects no personal data from any user.</p>
+
+        <h2>6. Policy Updates &amp; Contact</h2>
+        <p>We may update this Privacy Policy to reflect app updates or legal requirements, updating the effective date above when changes are made. For privacy inquiries, please contact:</p>
+        <ul>
+          <li><strong>Developer:</strong> WHA CHAN</li>
+          <li><strong>Contact Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        </ul>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">BEAMREMOTE</span>
+        <h1>隐私政策</h1>
+        <p class="meta">生效日期：2026-12-22 &middot; 应用：BeamRemote（iOS）&middot; 开发者：WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>不收集任何数据：</strong>BeamRemote 是一款纯本地局域网运行的 iOS 工具应用，用于兼容智能电视遥控、本地照片/视频 DLNA 投屏以及 ReplayKit 浏览器屏幕镜像。所有设备发现、遥控指令、媒体流与屏幕镜像画面均仅在您的设备本地与家庭 Wi-Fi 局域网内传输。本应用无需账号、无云端服务器、不收集或上传任何个人数据、不含任何广告或统计 SDK，也不进行跨应用追踪。
+        </div>
+
+        <h2>1. 纯本地局域网架构</h2>
+        <p>BeamRemote 完全在您的 iPhone 本地运行，仅在当前局域网内通信：</p>
+        <ul>
+          <li><strong>兼容智能电视遥控：</strong>设备发现与遥控指令直接在您的 iPhone 与局域网内兼容智能电视之间发送。</li>
+          <li><strong>本地照片与视频 DLNA 投屏：</strong>您主动选择的照片和视频仅通过 iPhone 临时启动的本地 HTTP 服务直接传输至同一 Wi-Fi 下的兼容 DLNA 播放设备，不会上传至任何外部服务器。</li>
+          <li><strong>ReplayKit 浏览器屏幕镜像：</strong>由 iOS ReplayKit 广播扩展采集的实时画面仅在本地通过家庭 Wi-Fi 提供给局域网内的网页浏览器观看地址，绝不经由或存储于开发者服务器。</li>
+        </ul>
+
+        <h2>2. 不收集数据与零追踪</h2>
+        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <ul>
+          <li><strong>免账号使用：</strong>使用 BeamRemote 无需注册、登录或提交任何个人身份信息。</li>
+          <li><strong>无云端服务器：</strong>WHA CHAN 不运营任何用于接收、存储或处理您的媒体文件、录屏画面、设备列表或配对凭据的后端服务器。</li>
+          <li><strong>零广告、零统计、零 IDFA：</strong>本应用不含任何广告网络、行为分析或遥测 SDK、崩溃追踪器，不采集 IDFA，也不进行 ATT（应用追踪透明度）跨应用或跨网站追踪。</li>
+        </ul>
+
+        <h2>3. 权限用途与本地存储说明</h2>
+        <p>BeamRemote 仅申请并使用实现本地核心功能所需的最小 iOS 权限与存储机制：</p>
+        <ul>
+          <li><strong>本地网络（<code>NSLocalNetworkUsageDescription</code>）：</strong>仅用于在家庭 Wi-Fi 内发现兼容智能电视、发送遥控指令、提供本地 HTTP 媒体流（DLNA 投屏）以及提供本地浏览器屏幕镜像服务。</li>
+          <li><strong>照片图库（<code>NSPhotoLibraryUsageDescription</code>）：</strong>仅在您主动选择照片或视频进行投屏时用于本地读取并通过局域网传输，绝不上传至任何云端。</li>
+          <li><strong>钥匙串（Keychain）：</strong>仅用于在设备本地安全存储局域网电视配对凭据，方便后续重连。凭据仅用于与已配对的局域网电视直接鉴权，不会外发。</li>
+          <li><strong>App Group（<code>group.com.whachan.beamremote</code>）：</strong>仅用于在 BeamRemote 主应用与 ReplayKit 广播扩展之间本地共享画质预设与实时视频帧。数据仅留存于设备本地，不上传至任何位置。</li>
+        </ul>
+        <p>您可随时在 iOS <strong>设置 &rarr; 隐私与安全性</strong> 中查看、开启或撤回上述系统权限。</p>
+
+        <h2>4. 支持邮件</h2>
+        <p>BeamRemote 不会在您的家庭 Wi-Fi 之外发起任何后台网络请求。如您主动通过系统邮件应用发送支持邮件，您的邮箱地址与邮件内容仅用于回复您的问题，绝不出售、出租或共享给第三方。</p>
+
+        <h2>5. 儿童隐私</h2>
+        <p>BeamRemote 不收集任何用户的个人信息，因此也不会有意收集 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）的任何个人信息。</p>
+
+        <h2>6. 政策更新与联系方式</h2>
+        <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修改顶部生效日期。如您对本隐私政策有任何疑问，请联系：</p>
+        <ul>
+          <li><strong>开发者：</strong>WHA CHAN</li>
+          <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        </ul>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; BeamRemote</span>
+        <span>
+          <a href="./beamremote-terms.html">Terms of Use / 使用条款</a> &middot;
+          <a href="./beamremote-support.html">Support / 支持</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '隐私政策 — BeamRemote' : 'Privacy Policy — BeamRemote';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>
