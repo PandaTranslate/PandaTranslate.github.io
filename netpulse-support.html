@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetPulse Support / 技术支持</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0f12;
+        --card: #141920;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #242c36;
+        --accent: #2dd4bf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 24px; margin: 0; }
+    h2 { font-size: 18px; margin: 24px 0 10px; }
+    h3 { font-size: 15px; margin: 16px 0 6px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 15px; margin: 6px 0; }
+    ul, ol { padding-left: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .lang-switch { display: flex; gap: 8px; }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .section-lang { display: none; }
+    .section-lang.active { display: block; }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>NetPulse Support / 技术支持</h1>
+        <div class="meta">Updated / 更新日期: 2026-12-22 · Developer: WHA CHAN</div>
+      </div>
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button id="btn-zh" class="active" onclick="setLang('zh')">简体中文</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <article id="lang-zh" class="section-lang active">
+      <h2>欢迎使用 NetPulse</h2>
+      <p>NetPulse 是一款适用于 iPhone 与 iPad 的本地优先网络测速与延迟诊断工具，支持自适应多线程 HTTPS 吞吐量测试、空闲与负载延迟（RPM）、宽带签约达标率分析及 A/B 历史对比。</p>
+
+      <h2>快速上手</h2>
+      <ol>
+        <li>打开应用后点击「开始测速」，自动执行下载、上传、空闲延迟、负载延迟及 RPM 响应性测试。</li>
+        <li>点击结果摘要卡片可查看波形曲线、达标率、缓冲膨胀等级与连接信息。</li>
+        <li>点击节点卡片可查看自动选路状态，或手动选择区域公开 HTTPS 测速节点、添加自定义 HTTPS 端点。</li>
+        <li>完成两次及以上测速后，可在「历史记录」中选择任意两条进行 A/B 对比并导出结果卡片。</li>
+      </ol>
+
+      <h2>常见问题（FAQ）</h2>
+      <h3>1. 蜂窝网络（4G/5G）测速是否消耗流量？</h3>
+      <p>会消耗较多移动流量。千兆或高速 5G 网络下，单次多线程饱和测速可能产生数十至数百 MB 的下行与上行数据。如流量受限，请在 Wi-Fi 环境下测速或选择低流量节点预设。</p>
+
+      <h3>2. 为什么上传速率显示为不可用或 0 Mbps？</h3>
+      <p>部分只读 CDN 下载镜像不支持上传请求，应用会自动解耦尝试公开 HTTPS / M-Lab NDT7 WebSocket（<code>wss://</code>）上传端点。若当前网络环境导致上传端点超时或不可达，应用会自动降级并正常保存下载与延迟结果。</p>
+
+      <h3>3. 如何关闭公网 IP 与运营商查询？</h3>
+      <p>进入「设置 → 隐私与关于」，关闭「自动查询外网 IP 与归属地」开关即可。关闭后应用不再向第三方元数据接口发起 IP 查询。</p>
+
+      <h3>4. 如何导出或删除我的历史测速记录？</h3>
+      <p>所有测速记录仅保存在本机（SwiftData 与 UserDefaults）。您可以在应用内单条删除、清空全部历史记录、导出 CSV 文件，或直接卸载应用彻底清除本地数据。</p>
+
+      <h2>联系我们</h2>
+      <p>如遇测速异常、功能建议或合规咨询，请发送邮件至：<a href="mailto:speedbaby@foxmail.com?subject=NetPulse%20Support">speedbaby@foxmail.com</a>（邮件中注明设备型号、iOS/iPadOS 版本与网络类型有助于更快定位问题）。</p>
+      <p>隐私政策：<a href="https://pandatranslate.github.io/netpulse-privacy-policy.html">查看 NetPulse 隐私政策</a></p>
+    </article>
+
+    <article id="lang-en" class="section-lang">
+      <h2>Welcome to NetPulse</h2>
+      <p>NetPulse is a privacy-first network speed and latency diagnostic utility for iPhone and iPad. It provides adaptive multi-stream HTTPS throughput testing, idle and loaded latency (RPM), broadband plan attainment, and side-by-side A/B history comparison.</p>
+
+      <h2>Quick Start</h2>
+      <ol>
+        <li>Tap Start on the dashboard to run download, upload, idle ping, loaded latency, and RPM responsiveness measurements.</li>
+        <li>Tap the result summary card to inspect waveforms, plan attainment, bufferbloat grade, and connection details.</li>
+        <li>Tap the Node card to view RTT-based automatic routing, select regional public HTTPS nodes, or add a custom HTTPS endpoint.</li>
+        <li>After running two or more tests, open History to compare any two records side by side or export a share card.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>1. Does testing on cellular (4G/5G) use mobile data?</h3>
+      <p>Yes. Multi-stream saturation benchmarks can consume tens to hundreds of megabytes per run on fast 5G or gigabit connections. If you have a metered plan, run tests on Wi-Fi or choose a low-data endpoint preset.</p>
+
+      <h3>2. Why does upload occasionally show unavailable or 0 Mbps?</h3>
+      <p>Read-only download mirrors do not accept upload payloads, so NetPulse decouples uploads to public HTTPS or M-Lab NDT7 WebSocket (<code>wss://</code>) endpoints. If an upload endpoint times out or is unreachable on your network, the app gracefully degrades and still saves download and latency results.</p>
+
+      <h3>3. How can I disable public IP and carrier lookup?</h3>
+      <p>Open Settings &rarr; Privacy &amp; about and turn off &ldquo;Auto lookup public IP &amp; region&rdquo;. When disabled, no IP metadata requests are made.</p>
+
+      <h3>4. How do I export or delete my benchmark history?</h3>
+      <p>All records stay locally on your device using SwiftData and UserDefaults. You can delete individual or all records inside the app, export history to CSV, or uninstall NetPulse to remove all stored data.</p>
+
+      <h2>Contact Support</h2>
+      <p>For troubleshooting, feedback, or questions, email us at: <a href="mailto:speedbaby@foxmail.com?subject=NetPulse%20Support">speedbaby@foxmail.com</a> (please include your device model, iOS/iPadOS version, and network type for faster assistance).</p>
+      <p>Privacy Policy: <a href="https://pandatranslate.github.io/netpulse-privacy-policy.html">Read the NetPulse Privacy Policy</a></p>
+    </article>
+
+    <footer>
+      &copy; 2026 NetPulse · Developed by WHA CHAN
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('lang-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    }
+    if ((navigator.language || '').toLowerCase().indexOf('zh') !== 0) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
