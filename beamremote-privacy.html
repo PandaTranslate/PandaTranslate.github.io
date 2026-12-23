@@ -220,10 +220,10 @@
       <article id="lang-en" class="lang-section active" lang="en">
         <span class="brand-badge">BEAMREMOTE</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: 2026-12-22 &middot; App: BeamRemote (iOS) &middot; Developer: WHA CHAN</p>
+        <p class="meta">Effective Date: 2026-12-24 &middot; Version: v1.1 &middot; App: BeamRemote (iOS) &middot; Developer: WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>Data Not Collected:</strong> BeamRemote is a local-only iOS utility for smart TV remote control, local photo/video DLNA media casting, and ReplayKit browser screen mirroring. All discovery, control commands, media streaming, and screen mirroring stay strictly on your device and home Wi-Fi network. We require no account, operate no cloud servers, collect zero personal data, include zero advertising or analytics SDKs, and perform zero tracking.
+          <strong>Data Not Collected:</strong> BeamRemote is a local-only iOS utility for smart TV remote control, local photo/video DLNA media casting, and ReplayKit browser screen mirroring. All discovery, control commands, media streaming, and screen mirroring stay strictly on your device and home Wi-Fi network. We require no account, operate no cloud servers, collect zero personal data, include zero advertising or analytics SDKs, and perform zero tracking. Optional in-app purchases and subscriptions are processed solely by Apple through the App Store.
         </div>
 
         <h2>1. Local-Only Architecture</h2>
@@ -247,18 +247,26 @@
         <ul>
           <li><strong>Local Network (<code>NSLocalNetworkUsageDescription</code>):</strong> Used strictly to discover compatible smart TVs on your home Wi-Fi network, send remote control commands, serve local HTTP media streams for DLNA casting, and host the local browser screen mirroring stream.</li>
           <li><strong>Photo Library (<code>NSPhotoLibraryUsageDescription</code>):</strong> Used strictly when you actively pick photos or videos to cast. Selected media is read locally and transferred over your local Wi-Fi network only; it is never uploaded to any cloud service.</li>
-          <li><strong>Keychain:</strong> Used strictly to store local TV pairing credentials securely on your iPhone so you do not have to re-pair on each session. Pairing credentials never leave your device except to authenticate directly with the paired TV on your local network.</li>
+          <li><strong>Keychain:</strong> Used strictly to store local TV pairing credentials and local free trial session counters securely on your iPhone so you do not have to re-pair on each session. This data never leaves your device except when pairing credentials authenticate directly with the paired TV on your local network.</li>
           <li><strong>App Group (<code>group.com.whachan.beamremote</code>):</strong> Used strictly for local inter-process communication between the main BeamRemote app and its ReplayKit broadcast extension to share selected video quality presets and live screen frames. Data in this App Group remains on-device and is not uploaded anywhere.</li>
         </ul>
         <p>You can review, grant, or revoke system permissions at any time in iOS <strong>Settings &rarr; Privacy &amp; Security</strong>.</p>
 
-        <h2>4. Support Emails</h2>
+        <h2>4. In-App Purchases &amp; Subscription Processing</h2>
+        <p>BeamRemote v1.1 offers optional BeamRemote Pro auto-renewable subscriptions and a one-time Lifetime unlock through Apple's StoreKit 2 framework:</p>
+        <ul>
+          <li><strong>Processed Exclusively by Apple:</strong> All payments, renewals, subscription management, and refund requests are handled exclusively by Apple via the App Store. WHA CHAN never receives, accesses, or stores your payment card details, billing address, or Apple ID credentials.</li>
+          <li><strong>On-Device Entitlement Verification:</strong> BeamRemote verifies your active purchase or subscription status locally on your device using Apple-signed StoreKit 2 transactions. Local quota counters (such as remaining free remote sessions) are stored solely in your device Keychain and are never transmitted to any developer server.</li>
+          <li><strong>No Third-Party Monetization or Tracking SDKs:</strong> BeamRemote does not integrate third-party subscription analytics, attribution, or advertising SDKs, does not collect IDFA, and does not track you across apps or websites.</li>
+        </ul>
+
+        <h2>5. Support Emails</h2>
         <p>BeamRemote sends no background network requests outside your local Wi-Fi network. If you choose to email us for support using your Mail app, your email address and message content are used solely to respond to your inquiry and are never sold, rented, or shared with third parties.</p>
 
-        <h2>5. Children's Privacy</h2>
+        <h2>6. Children's Privacy</h2>
         <p>BeamRemote does not knowingly collect personal information from children under 13 (or the applicable minimum age in your jurisdiction), as the App collects no personal data from any user.</p>
 
-        <h2>6. Policy Updates &amp; Contact</h2>
+        <h2>7. Policy Updates &amp; Contact</h2>
         <p>We may update this Privacy Policy to reflect app updates or legal requirements, updating the effective date above when changes are made. For privacy inquiries, please contact:</p>
         <ul>
           <li><strong>Developer:</strong> WHA CHAN (Independent Developer)</li>
@@ -271,10 +279,10 @@
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
         <span class="brand-badge">BEAMREMOTE</span>
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026-12-22 &middot; 应用：BeamRemote（iOS）&middot; 开发者：WHA CHAN</p>
+        <p class="meta">生效日期：2026-12-24 &middot; 版本：v1.1 &middot; 应用：BeamRemote（iOS）&middot; 开发者：WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>不收集任何数据：</strong>BeamRemote 是一款纯本地局域网运行的 iOS 工具应用，用于兼容智能电视遥控、本地照片/视频 DLNA 投屏以及 ReplayKit 浏览器屏幕镜像。所有设备发现、遥控指令、媒体流与屏幕镜像画面均仅在您的设备本地与家庭 Wi-Fi 局域网内传输。本应用无需账号、无云端服务器、不收集或上传任何个人数据、不含任何广告或统计 SDK，也不进行跨应用追踪。
+          <strong>不收集任何数据：</strong>BeamRemote 是一款纯本地局域网运行的 iOS 工具应用，用于兼容智能电视遥控、本地照片/视频 DLNA 投屏以及 ReplayKit 浏览器屏幕镜像。所有设备发现、遥控指令、媒体流与屏幕镜像画面均仅在您的设备本地与家庭 Wi-Fi 局域网内传输。本应用无需账号、无云端服务器、不收集或上传任何个人数据、不含任何广告或统计 SDK，也不进行跨应用追踪。可选的应用内购买与订阅均由 Apple 通过 App Store 独立处理。
         </div>
 
         <h2>1. 纯本地局域网架构</h2>
@@ -298,18 +306,26 @@
         <ul>
           <li><strong>本地网络（<code>NSLocalNetworkUsageDescription</code>）：</strong>仅用于在家庭 Wi-Fi 内发现兼容智能电视、发送遥控指令、提供本地 HTTP 媒体流（DLNA 投屏）以及提供本地浏览器屏幕镜像服务。</li>
           <li><strong>照片图库（<code>NSPhotoLibraryUsageDescription</code>）：</strong>仅在您主动选择照片或视频进行投屏时用于本地读取并通过局域网传输，绝不上传至任何云端。</li>
-          <li><strong>钥匙串（Keychain）：</strong>仅用于在设备本地安全存储局域网电视配对凭据，方便后续重连。凭据仅用于与已配对的局域网电视直接鉴权，不会外发。</li>
+          <li><strong>钥匙串（Keychain）：</strong>仅用于在设备本地安全存储局域网电视配对凭据及本地免费体验次数计数，方便后续重连。相关数据仅留存于设备本地；其中配对凭据仅用于与已配对的局域网电视直接鉴权，不会外发。</li>
           <li><strong>App Group（<code>group.com.whachan.beamremote</code>）：</strong>仅用于在 BeamRemote 主应用与 ReplayKit 广播扩展之间本地共享画质预设与实时视频帧。数据仅留存于设备本地，不上传至任何位置。</li>
         </ul>
         <p>您可随时在 iOS <strong>设置 &rarr; 隐私与安全性</strong> 中查看、开启或撤回上述系统权限。</p>
 
-        <h2>4. 支持邮件</h2>
+        <h2>4. 应用内购买与订阅处理</h2>
+        <p>BeamRemote v1.1 通过 Apple StoreKit 2 框架提供可选的 BeamRemote Pro 自动续期订阅与一次性终身买断方案：</p>
+        <ul>
+          <li><strong>完全由 Apple 处理支付：</strong>所有购买、续期、订阅管理与退款申请均由 Apple 通过 App Store 独立完成。WHA CHAN 不会获取、访问或存储您的银行卡信息、账单地址或 Apple ID 凭据。</li>
+          <li><strong>设备本地权益校验：</strong>BeamRemote 直接在您的设备本地通过 Apple 签名的 StoreKit 2 交易记录校验您的 Pro 权益状态。本地体验次数计数（如剩余免费遥控连接会话数）仅保存在设备钥匙串（Keychain）中，不会上传至任何开发者服务器。</li>
+          <li><strong>零第三方商业化与追踪 SDK：</strong>本应用不集成任何第三方订阅统计、归因或广告 SDK，不采集 IDFA，也不进行跨应用或跨网站追踪。</li>
+        </ul>
+
+        <h2>5. 支持邮件</h2>
         <p>BeamRemote 不会在您的家庭 Wi-Fi 之外发起任何后台网络请求。如您主动通过系统邮件应用发送支持邮件，您的邮箱地址与邮件内容仅用于回复您的问题，绝不出售、出租或共享给第三方。</p>
 
-        <h2>5. 儿童隐私</h2>
+        <h2>6. 儿童隐私</h2>
         <p>BeamRemote 不收集任何用户的个人信息，因此也不会有意收集 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）的任何个人信息。</p>
 
-        <h2>6. 政策更新与联系方式</h2>
+        <h2>7. 政策更新与联系方式</h2>
         <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修改顶部生效日期。如您对本隐私政策有任何疑问，请联系：</p>
         <ul>
           <li><strong>开发者：</strong>WHA CHAN（独立开发者）</li>
