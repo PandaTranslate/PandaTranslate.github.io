@@ -122,7 +122,7 @@
       <h2>3. 诊断统计与追踪说明</h2>
       <ul>
         <li><strong>无第三方广告与追踪</strong>：应用不含任何第三方广告 SDK，不请求 App Tracking Transparency 授权，也不收集 IDFA（<code>NSPrivacyTracking = false</code>）。</li>
-        <li><strong>分析与崩溃诊断</strong>：仅使用第一方无 IDFA 的匿名分析与崩溃诊断服务（Firebase Analytics Without AdIdSupport / Crashlytics），用于功能稳定性与体验改进，不关联个人身份。</li>
+        <li><strong>分析与崩溃诊断</strong>：仅使用官方核心分析产物 <code>FirebaseAnalyticsCore</code>（不含 IDFA 与 AdIdSupport，<code>NSPrivacyTracking = false</code>）及 Firebase Crashlytics 进行匿名分析与崩溃诊断，用于功能稳定性与体验改进，不关联个人身份。应用会就 Pro 订阅与试用自动续订状态上报匿名购买/订阅状态事件（不含个人身份信息，不关联用户身份，不用于跨应用追踪，仅用于产品聚合分析），与 App Store Connect 隐私标签中的 Purchase History（Analytics、Not Linked、Not Tracking）严格一致。</li>
       </ul>
       <h2>4. 数据删除与联系我们</h2>
       <p>您可随时在应用内清空巡检档案与信任白名单，或卸载应用彻底清除所有本地数据。联系邮箱：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
@@ -146,7 +146,7 @@
       <h2>3. 診斷統計與追蹤說明</h2>
       <ul>
         <li><strong>無第三方廣告與追蹤</strong>：應用不含任何第三方廣告 SDK，不請求 App Tracking Transparency 授權，亦不收集 IDFA（<code>NSPrivacyTracking = false</code>）。</li>
-        <li><strong>分析與當機診斷</strong>：僅使用第一方無 IDFA 的匿名分析與當機診斷服務（Firebase Analytics Without AdIdSupport / Crashlytics），用於功能穩定性與體驗改進，不關聯個人身份。</li>
+        <li><strong>分析與當機診斷</strong>：僅使用官方核心分析產物 <code>FirebaseAnalyticsCore</code>（不含 IDFA 與 AdIdSupport，<code>NSPrivacyTracking = false</code>）及 Firebase Crashlytics 進行匿名分析與當機診斷，用於功能穩定性與體驗改進，不關聯個人身份。應用會就 Pro 訂閱與試用自動續訂狀態回報匿名購買/訂閱狀態事件（不含個人身份資訊，不關聯使用者身份，不用於跨應用追蹤，僅用於產品聚合分析），與 App Store Connect 隱私權標籤中的 Purchase History（Analytics、Not Linked、Not Tracking）嚴格一致。</li>
       </ul>
       <h2>4. 資料刪除與聯絡我們</h2>
       <p>您可隨時在應用內清空巡檢檔案與信任白名單，或解除安裝應用徹底清除所有本機資料。聯絡信箱：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
@@ -170,7 +170,7 @@
       <h2>3. Diagnostics &amp; Tracking</h2>
       <ul>
         <li><strong>No Third-Party Ads or Tracking</strong>: NetSentry contains no third-party advertising SDKs, does not request App Tracking Transparency permission, and does not collect the IDFA (<code>NSPrivacyTracking = false</code>).</li>
-        <li><strong>Analytics &amp; Crash Diagnostics</strong>: Uses only first-party, IDFA-free anonymous analytics and crash diagnostics (Firebase Analytics Without AdIdSupport / Crashlytics) to improve app stability and experience, without identifying you personally.</li>
+        <li><strong>Analytics &amp; Crash Diagnostics</strong>: Uses only the official core artifact <code>FirebaseAnalyticsCore</code> (which excludes IDFA and AdIdSupport, <code>NSPrivacyTracking = false</code>) and Firebase Crashlytics for anonymous analytics and crash diagnostics to improve app stability and experience, without identifying you personally. NetSentry reports anonymous purchase and subscription status events for Pro subscriptions and trial auto-renewal status (containing no personally identifiable information, not linked to user identity, not used for cross-app tracking, and used solely for aggregate product analytics), strictly aligned with the App Store Connect privacy label Purchase History (Analytics, Not Linked, Not Tracking).</li>
       </ul>
       <h2>4. Data Deletion &amp; Contact</h2>
       <p>You can clear archives and trusted devices inside the app at any time or uninstall the app to remove all local data. Contact: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
@@ -194,7 +194,7 @@
       <h2>3. التشخيص والتتبع</h2>
       <ul>
         <li><strong>دون إعلانات أو تتبع من جهات خارجية</strong>: لا يحتوي التطبيق على أي حزم SDK إعلانية من جهات خارجية، ولا يطلب إذن App Tracking Transparency، ولا يجمع معرّف IDFA (<code>NSPrivacyTracking = false</code>).</li>
-        <li><strong>التحليلات وتشخيص الأعطال</strong>: يقتصر الاستخدام على خدمات التحليل وتشخيص الأعطال المجهولة الهوية من الطرف الأول دون IDFA (Firebase Analytics Without AdIdSupport / Crashlytics) لتحسين استقرار التطبيق وتجربة الاستخدام، دون ربطها بهويتك الشخصية.</li>
+        <li><strong>التحليلات وتشخيص الأعطال</strong>: يقتصر الاستخدام على الحزمة الأساسية الرسمية <code>FirebaseAnalyticsCore</code> (التي لا تتضمن IDFA أو AdIdSupport، مع <code>NSPrivacyTracking = false</code>) وFirebase Crashlytics للتحليلات وتشخيص الأعطال بشكل مجهول الهوية لتحسين استقرار التطبيق وتجربة الاستخدام دون ربطها بهويتك الشخصية. يرسل التطبيق أحداثاً مجهولة الهوية لحالة الشراء والاشتراك فيما يخص اشتراكات Pro وحالة التجديد التلقائي للتجربة المجانية (دون معلومات تعريف شخصية، دون ربط بهوية المستخدم، دون استخدام للتتبع عبر التطبيقات، وفقط للتحليل المجمّع للمنتج)، وذلك بما يتوافق تماماً مع ملصق الخصوصية في App Store Connect ضمن Purchase History (Analytics وNot Linked وNot Tracking).</li>
       </ul>
       <h2>4. حذف البيانات والتواصل</h2>
       <p>يمكنك مسح الأرشيف وقائمة الأجهزة الموثوقة من داخل التطبيق في أي وقت أو حذف التطبيق لإزالة جميع البيانات المحلية. للتواصل: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
@@ -218,7 +218,7 @@
       <h2>3. Diagnostik &amp; Penjejakan</h2>
       <ul>
         <li><strong>Tiada Iklan atau Penjejakan Pihak Ketiga</strong>: NetSentry tidak mengandungi sebarang SDK pengiklanan pihak ketiga, tidak meminta kebenaran App Tracking Transparency, dan tidak mengumpul IDFA (<code>NSPrivacyTracking = false</code>).</li>
-        <li><strong>Analitik &amp; Diagnostik Kerosakan</strong>: Hanya menggunakan perkhidmatan analitik tanpa nama dan diagnostik kerosakan pihak pertama tanpa IDFA (Firebase Analytics Without AdIdSupport / Crashlytics) bagi meningkatkan kestabilan dan pengalaman aplikasi, tanpa mengenal pasti identiti peribadi anda.</li>
+        <li><strong>Analitik &amp; Diagnostik Kerosakan</strong>: Hanya menggunakan artifak teras rasmi <code>FirebaseAnalyticsCore</code> (yang tidak mengandungi IDFA atau AdIdSupport, <code>NSPrivacyTracking = false</code>) dan Firebase Crashlytics bagi analitik tanpa nama serta diagnostik kerosakan untuk meningkatkan kestabilan dan pengalaman aplikasi tanpa mengenal pasti identiti peribadi anda. NetSentry melaporkan acara status pembelian dan langganan tanpa nama bagi langganan Pro dan status pembaharuan automatik percubaan (tiada maklumat pengenalan peribadi, tidak dipautkan kepada identiti pengguna, tidak digunakan untuk penjejakan silang aplikasi, dan hanya untuk analitik agregat produk), selaras dengan label privasi App Store Connect untuk Purchase History (Analytics, Not Linked, Not Tracking).</li>
       </ul>
       <h2>4. Pemadaman Data &amp; Hubungi Kami</h2>
       <p>Anda boleh memadam arkib dan peranti dipercayai pada bila-bila masa atau menyahpasang aplikasi untuk membuang semua data tempatan. Hubungi: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
