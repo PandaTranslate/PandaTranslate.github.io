@@ -247,7 +247,7 @@
         <ul>
           <li><strong>Local Network (<code>NSLocalNetworkUsageDescription</code>):</strong> Used strictly to discover compatible smart TVs on your home Wi-Fi network, send remote control commands, serve local HTTP media streams for DLNA casting, and host the local browser screen mirroring stream.</li>
           <li><strong>Photo Library (<code>NSPhotoLibraryUsageDescription</code>):</strong> Used strictly when you actively pick photos or videos to cast. Selected media is read locally and transferred over your local Wi-Fi network only; it is never uploaded to any cloud service.</li>
-          <li><strong>Keychain:</strong> Used strictly to store local TV pairing credentials and local free trial session counters securely on your iPhone so you do not have to re-pair on each session. This data never leaves your device except when pairing credentials authenticate directly with the paired TV on your local network.</li>
+          <li><strong>Keychain:</strong> Used strictly to store local TV pairing credentials, local free trial session counters, and a local cache of your StoreKit entitlement snapshot (<code>v1.entitlementSnapshotCache</code>) securely on your iPhone. The entitlement snapshot cache is used solely for fast offline verification of your Pro entitlement status and never leaves your device or gets uploaded to any cloud service, maintaining our <strong>Data Not Collected</strong> commitment. Only pairing credentials authenticate directly with the paired TV on your local network.</li>
           <li><strong>App Group (<code>group.com.whachan.beamremote</code>):</strong> Used strictly for local inter-process communication between the main BeamRemote app and its ReplayKit broadcast extension to share selected video quality presets and live screen frames. Data in this App Group remains on-device and is not uploaded anywhere.</li>
         </ul>
         <p>You can review, grant, or revoke system permissions at any time in iOS <strong>Settings &rarr; Privacy &amp; Security</strong>.</p>
@@ -256,7 +256,7 @@
         <p>BeamRemote v1.1 offers optional BeamRemote Pro auto-renewable subscriptions and a one-time Lifetime unlock through Apple's StoreKit 2 framework:</p>
         <ul>
           <li><strong>Processed Exclusively by Apple:</strong> All payments, renewals, subscription management, and refund requests are handled exclusively by Apple via the App Store. WHA CHAN never receives, accesses, or stores your payment card details, billing address, or Apple ID credentials.</li>
-          <li><strong>On-Device Entitlement Verification:</strong> BeamRemote verifies your active purchase or subscription status locally on your device using Apple-signed StoreKit 2 transactions. Local quota counters (such as remaining free remote sessions) are stored solely in your device Keychain and are never transmitted to any developer server.</li>
+          <li><strong>On-Device Entitlement Verification:</strong> BeamRemote verifies your active purchase or subscription status locally on your device using Apple-signed StoreKit 2 transactions. Local quota counters (such as remaining free remote sessions) and the cached StoreKit entitlement snapshot (<code>v1.entitlementSnapshotCache</code>) are stored solely in your device Keychain and are never transmitted to any developer server.</li>
           <li><strong>No Third-Party Monetization or Tracking SDKs:</strong> BeamRemote does not integrate third-party subscription analytics, attribution, or advertising SDKs, does not collect IDFA, and does not track you across apps or websites.</li>
         </ul>
 
@@ -306,7 +306,7 @@
         <ul>
           <li><strong>本地网络（<code>NSLocalNetworkUsageDescription</code>）：</strong>仅用于在家庭 Wi-Fi 内发现兼容智能电视、发送遥控指令、提供本地 HTTP 媒体流（DLNA 投屏）以及提供本地浏览器屏幕镜像服务。</li>
           <li><strong>照片图库（<code>NSPhotoLibraryUsageDescription</code>）：</strong>仅在您主动选择照片或视频进行投屏时用于本地读取并通过局域网传输，绝不上传至任何云端。</li>
-          <li><strong>钥匙串（Keychain）：</strong>仅用于在设备本地安全存储局域网电视配对凭据及本地免费体验次数计数，方便后续重连。相关数据仅留存于设备本地；其中配对凭据仅用于与已配对的局域网电视直接鉴权，不会外发。</li>
+          <li><strong>钥匙串（Keychain）：</strong>仅用于在设备本地安全存储局域网电视配对凭据、本地免费体验次数计数，以及 StoreKit 权益快照本地缓存（<code>v1.entitlementSnapshotCache</code>）。权益快照缓存仅用于离线快速校验 Pro 权益状态，绝不离开设备、不上传云端，保持 <strong>不收集数据（Data Not Collected）</strong>；其中配对凭据仅用于与已配对的局域网电视直接鉴权，不会外发。</li>
           <li><strong>App Group（<code>group.com.whachan.beamremote</code>）：</strong>仅用于在 BeamRemote 主应用与 ReplayKit 广播扩展之间本地共享画质预设与实时视频帧。数据仅留存于设备本地，不上传至任何位置。</li>
         </ul>
         <p>您可随时在 iOS <strong>设置 &rarr; 隐私与安全性</strong> 中查看、开启或撤回上述系统权限。</p>
@@ -315,7 +315,7 @@
         <p>BeamRemote v1.1 通过 Apple StoreKit 2 框架提供可选的 BeamRemote Pro 自动续期订阅与一次性终身买断方案：</p>
         <ul>
           <li><strong>完全由 Apple 处理支付：</strong>所有购买、续期、订阅管理与退款申请均由 Apple 通过 App Store 独立完成。WHA CHAN 不会获取、访问或存储您的银行卡信息、账单地址或 Apple ID 凭据。</li>
-          <li><strong>设备本地权益校验：</strong>BeamRemote 直接在您的设备本地通过 Apple 签名的 StoreKit 2 交易记录校验您的 Pro 权益状态。本地体验次数计数（如剩余免费遥控连接会话数）仅保存在设备钥匙串（Keychain）中，不会上传至任何开发者服务器。</li>
+          <li><strong>设备本地权益校验：</strong>BeamRemote 直接在您的设备本地通过 Apple 签名的 StoreKit 2 交易记录校验您的 Pro 权益状态。本地体验次数计数（如剩余免费遥控连接会话数）与 StoreKit 权益快照本地缓存（<code>v1.entitlementSnapshotCache</code>）仅保存在设备钥匙串（Keychain）中，不会上传至任何开发者服务器。</li>
           <li><strong>零第三方商业化与追踪 SDK：</strong>本应用不集成任何第三方订阅统计、归因或广告 SDK，不采集 IDFA，也不进行跨应用或跨网站追踪。</li>
         </ul>
 
