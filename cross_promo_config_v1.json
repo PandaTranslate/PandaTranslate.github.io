@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "updatedAt": "2026-12-21T08:00:00Z",
+  "updatedAt": "2026-12-24T07:54:35Z",
   "providerToken": "119095555",
   "excludedAppIDs": [
     "1332764696",
@@ -18,22 +18,26 @@
     "CN": [
       "6777063645",
       "6759790914",
-      "1458077707"
+      "1458077707",
+      "6850175430"
     ],
     "TW": [
       "6777063645",
       "6759790914",
-      "1458077707"
+      "1458077707",
+      "6850175430"
     ],
     "HK": [
       "6777063645",
       "6759790914",
-      "1458077707"
+      "1458077707",
+      "6850175430"
     ],
     "DEFAULT": [
       "6777063645",
       "6759790914",
-      "1458077707"
+      "1458077707",
+      "6850175430"
     ]
   },
   "apps": {
@@ -56,6 +60,11 @@
       "slug": "reelslim",
       "urlScheme": "reelslim",
       "defaultName": "ReelSlim"
+    },
+    "6850175430": {
+      "slug": "beamremote",
+      "urlScheme": "beamremote",
+      "defaultName": "BeamRemote"
     }
   },
   "customCopy": {
@@ -130,6 +139,24 @@
       "vi": "Dọn ảnh và video thông minh",
       "nl": "Slim foto's en video's opschonen",
       "fi": "Siivoa kuvat ja videot älykkäästi"
+    },
+    "6850175430": {
+      "en": "Smart TV remote & screen casting over Wi-Fi",
+      "zh-Hans": "家庭 Wi-Fi 电视遥控与无线投屏",
+      "zh-Hant": "家庭 Wi-Fi 電視遙控與無線投影",
+      "zh-Hant-HK": "家用 Wi-Fi 電視遙控與無線投屏",
+      "ja": "Wi-FiスマートTVリモコンと画面投影",
+      "ko": "Wi-Fi 스마트 TV 리모컨과 화면 미러링",
+      "de": "Smart-TV-Fernbedienung & Cast per WLAN",
+      "fr": "Télécommande TV et écran miroir Wi-Fi",
+      "es": "Control Smart TV y pantalla por Wi-Fi",
+      "pt-PT": "Comando Smart TV e espelhamento Wi-Fi",
+      "ru": "Пульт Smart TV и трансляция по Wi-Fi",
+      "ar": "تحكّم بالتلفاز وبث الشاشة عبر Wi-Fi",
+      "id": "Remote Smart TV & cast layar Wi-Fi",
+      "vi": "Điều khiển TV & chiếu màn hình Wi-Fi",
+      "nl": "Smart-tv bedienen & casten via wifi",
+      "fi": "Ohjaa äly-TV:tä ja peilaa Wi-Fi:llä"
     }
   }
 }
