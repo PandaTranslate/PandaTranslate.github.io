@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "4B2MLPKMS8.com.whachan.beamremote",
+        "appIDs": [
+          "4B2MLPKMS8.com.whachan.beamremote"
+        ],
+        "paths": [
+          "/beamremote",
+          "/beamremote/*"
+        ],
+        "components": [
+          {
+            "/": "/beamremote"
+          },
+          {
+            "/": "/beamremote/*"
+          }
+        ]
+      }
+    ]
+  }
+}
