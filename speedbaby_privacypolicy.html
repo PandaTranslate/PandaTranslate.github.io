@@ -166,22 +166,23 @@
       <article data-lang="zh-Hans">
         <span class="brand-badge">SPEEDBABY · 测速宝</span>
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026 年 11 月 30 日 · 适用应用：测速宝（SpeedBaby，App Store ID: 1332764696）· 开发者：WHA CHAN</p>
+        <p class="meta">生效日期：2026 年 11 月 30 日 · 最后更新日期：2026-12-26 · 适用应用：测速宝（SpeedBaby，App Store ID: 1332764696）· 开发者：WHA CHAN</p>
         <p>感谢您使用测速宝（以下简称“本应用”）。我们高度重视您的隐私与数据安全。本隐私政策清晰说明本应用在 iOS、iPadOS 与 macOS 平台上如何处理您的设备权限、网络测速与诊断数据、iCloud 同步、订阅支付及第三方服务。</p>
 
         <h2>1. 无需账号，不收集个人身份信息</h2>
-        <p>本应用无需注册或登录账号即可使用。我们不会要求您提供姓名、手机号、身份证号或个人住址等身份信息，也没有自建后台数据库来存储您的个人档案。</p>
+        <p>本应用无需注册或登录账号即可使用。我们不会要求您提供姓名、手机号、身份证号或个人住址等身份信息。测速流量无自建中转服务器；仅使用轻量订阅事件接收服务处理 Apple App Store Server Notifications V2，用于订阅状态校验与内部运维统计。</p>
 
-        <h2>2. 测速记录、本地存储与 iCloud 私人云同步</h2>
+        <h2>2. 测速记录、本地存储、配额持久化与 iCloud 私人云同步</h2>
         <ul>
           <li><strong>本地历史记录</strong>：您完成的网络测速结果（下载/上传速率、多连接/单连接模式、空闲与负载延迟、抖动、丢包率、测试时间、节点名称、网络类型及公网 IP/运营商摘要）仅保存在您的设备本地（通过 Apple SwiftData 存储）。您的自定义测速节点地址、节点缓存与偏好设置亦仅存于本机。</li>
           <li><strong>iCloud 私人云同步</strong>：若您在设备中开启了 iCloud，本应用会通过您的 Apple 私人 CloudKit 容器（<code>iCloud.com.nike.SpeedBaby</code>）在您本人的 Apple 设备间同步测速历史。该数据归您个人 iCloud 账户所有，开发者无法读取、访问或导出。</li>
+          <li><strong>跨重装配额持久化</strong>：基础测速与 Pro 工具免费体验次数会通过本机 <code>UserDefaults</code>、系统 <code>Keychain</code> 及您个人私有 <code>iCloud</code> 键值存储（KVS）同步保存计数标记，卸载重装后不会重置；仅保存数值计数标记，不包含个人身份信息。</li>
           <li><strong>小组件、灵动岛与 macOS 菜单栏</strong>：最近一次测速快照与基础网络状态仅通过本机 App Group 共享容器在您设备上的小组件、灵动岛与菜单栏间同步，不会上传至开发者服务器。</li>
         </ul>
 
         <h2>3. 网络测速与直连式专业诊断</h2>
         <ul>
-          <li><strong>全球测速节点与自动匹配</strong>：发起测速时，本应用会向边缘测速节点（包括 Cloudflare Edge、国内及全球公开云测速节点、M-Lab NDT7，或您自行配置的自定义服务器地址）及公开 GeoIP 服务发起标准网络请求，仅用于按实时延迟自动匹配高速节点并测量带宽与连接质量。</li>
+          <li><strong>全球测速节点与辅助服务域名</strong>：发起测速及辅助网络请求时，本应用可能直接访问以下公共服务与静态资源，仅用于按实时延迟匹配高速节点、测量带宽、查询网络信息及检查版本更新：Cloudflare Edge（<code>speed.cloudflare.com</code>）、M-Lab NDT7、Apple CDN（<code>mensura.cdn-apple.com</code>）、公开区域 CDN 镜像节点、远端目录与配置静态页（<code>pandatranslate.github.io</code>）、GeoIP 与公网 IP 查询（<code>whois.pconline.com.cn</code>、<code>myip.ipip.net</code>、<code>ipwho.is</code>、<code>1.1.1.1</code>、<code>icanhazip.com</code>、<code>ident.me</code>）、域名注册查询（<code>rdap.org</code>）及应用版本更新检查（<code>itunes.apple.com/lookup</code>），以及您自行配置的自定义服务器地址。</li>
           <li><strong>直连式网络工具</strong>：当您主动使用全球 Ping、路由追踪、DNS 查询、IP 归属与子网计算、SSL/TLS 证书检测、HTTP 瀑布流分析、游戏延迟监控、全屋 Wi-Fi 死角测绘、流媒体画质测速、TCP 端口扫描、蹭网检测或局域网唤醒（WOL）时，所有探测均由您的设备直接发往您指定的目标地址或公开标准接口，不会经由开发者服务器中转或保存。</li>
         </ul>
 
@@ -193,7 +194,9 @@
 
         <h2>5. 第三方服务与支付</h2>
         <ul>
-          <li><strong>Apple App Store（StoreKit 2）</strong>：所有订阅、3 天免费试用、永久买断、官方优惠码兑换及恢复购买均由 Apple 官方直接处理。开发者不会接触或存储您的支付方式或 Apple 账户密码。</li>
+          <li><strong>Apple App Store（StoreKit 2）</strong>：所有订阅、免费试用或特惠（符合条件的新订阅用户可享应用内及 App Store 结算页所示的首期免费试用或特惠，如年度订阅最高 7 天免费试用，具体以所在地区 App Store 实际展示为准）、永久买断、官方优惠码兑换及恢复购买均由 Apple 官方直接处理。开发者不会接触或存储您的支付方式或 Apple 账户密码。</li>
+          <li><strong>订阅状态校验服务</strong>：我们仅使用轻量订阅事件接收服务处理 Apple App Store Server Notifications V2，用于订阅状态校验与内部运维统计。</li>
+          <li><strong>Apple Search Ads 匿名归因（AAAttribution）</strong>：iOS 端使用 Apple 官方 <code>AdServices</code>（<code>AAAttribution</code> / <code>api-adservices.apple.com</code>）获取匿名渠道归因元数据（如 campaign / ad group / keyword 标识），并关联至第一方无 IDFA Firebase 匿名统计用于衡量推广效果；不读取 IDFA、不请求 ATT、不进行跨 App 追踪。</li>
           <li><strong>无第三方广告与无 IDFA 追踪</strong>：本应用不集成任何第三方广告 SDK，不请求 App 跟踪透明度（ATT）权限，亦不读取或共享设备广告标识符（IDFA）。</li>
           <li><strong>Firebase Analytics（无 IDFA）与 Crashlytics</strong>：仅用于匿名功能使用统计、崩溃日志诊断与稳定性改进，不包含您的个人身份档案，且不用于跨应用跟踪。</li>
         </ul>
@@ -202,7 +205,7 @@
         <ul>
           <li>您可随时在应用内「历史测速」页面单条删除或一键清空所有本地及 iCloud 测速记录，并随时清除自定义测速节点。</li>
           <li>您可随时在系统设置中撤销位置、本地网络或灵动岛权限。</li>
-          <li>卸载本应用即可清除本机数据，云端备份可在系统「设置 → Apple 账户 → iCloud」中管理或删除。</li>
+          <li>卸载本应用可清除本机应用数据与 SwiftData 历史；仅包含数值计数标记的配额状态保存在系统 <code>Keychain</code> 及私有 <code>iCloud</code> KVS 中，卸载重装后不会重置。云端备份可在系统「设置 → Apple 账户 → iCloud」中管理或删除。</li>
         </ul>
 
         <h2>7. 未成年人隐私</h2>
@@ -220,22 +223,23 @@
       <article data-lang="zh-Hant">
         <span class="brand-badge">SPEEDBABY · 測速寶</span>
         <h1>隱私政策</h1>
-        <p class="meta">生效日期：2026 年 11 月 30 日 · 適用應用：測速寶（SpeedBaby，App Store ID: 1332764696）· 開發者：WHA CHAN</p>
+        <p class="meta">生效日期：2026 年 11 月 30 日 · 最後更新日期：2026-12-26 · 適用應用：測速寶（SpeedBaby，App Store ID: 1332764696）· 開發者：WHA CHAN</p>
         <p>感謝您使用測速寶（以下簡稱「本應用」）。我們高度重視您的隱私與資料安全。本隱私政策清晰說明本應用在 iOS、iPadOS 與 macOS 平台上如何處理您的裝置權限、網路測速與診斷資料、iCloud 同步、訂閱支付及第三方服務。</p>
 
         <h2>1. 無需帳號，不收集個人身份資訊</h2>
-        <p>本應用無需註冊或登入帳號即可使用。我們不會要求您提供姓名、電話號碼、身分證號或住址等身份資訊，亦無自建後台資料庫儲存您的個人檔案。</p>
+        <p>本應用無需註冊或登入帳號即可使用。我們不會要求您提供姓名、電話號碼、身分證號或住址等身份資訊。測速流量無自建中轉伺服器；僅使用輕量訂閱事件接收服務處理 Apple App Store Server Notifications V2，用於訂閱狀態校驗與內部維運統計。</p>
 
-        <h2>2. 測速記錄、本機儲存與 iCloud 私人雲端同步</h2>
+        <h2>2. 測速記錄、本機儲存、配額持久化與 iCloud 私人雲端同步</h2>
         <ul>
           <li><strong>本機歷史記錄</strong>：您完成的網路測速結果（下載/上傳速率、多連線/單連線模式、閒置與負載延遲、抖動、遺失率、測試時間、節點名稱、網路類型及公網 IP/電信業者摘要）僅儲存在您的裝置本機（透過 Apple SwiftData 儲存）。您的自訂測速節點、節點快取與偏好設定亦僅存於本機。</li>
           <li><strong>iCloud 私人雲端同步</strong>：若您在裝置開啟了 iCloud，本應用會透過您的 Apple 私人 CloudKit 容器（<code>iCloud.com.nike.SpeedBaby</code>）在您本人的 Apple 裝置間同步測速歷史。開發者無法讀取、存取或匯出您的私人 iCloud 資料。</li>
+          <li><strong>跨重裝配額持久化</strong>：基礎測速與 Pro 工具免費體驗次數會透過本機 <code>UserDefaults</code>、系統 <code>Keychain</code> 及您個人私有 <code>iCloud</code> 鍵值儲存（KVS）同步保存計數標記，解除安裝並重裝後不會重設；僅保存數值計數標記，不包含個人身份資訊。</li>
           <li><strong>桌面小工具、即時動態與 macOS 選單列</strong>：最近一次測速快照與基礎網路狀態僅透過本機 App Group 共享容器在您的裝置上同步，不會上傳至開發者伺服器。</li>
         </ul>
 
         <h2>3. 網路測速與直連式專業診斷</h2>
         <ul>
-          <li><strong>全球測速節點與自動配對</strong>：發起測速時，本應用會向邊緣測速節點（包括 Cloudflare Edge、區域及全球公開雲端測速節點、M-Lab NDT7，或您自行填寫的自訂伺服器位址）及公開 GeoIP 服務發起標準網路請求，僅用於按即時延遲自動配對高速節點並測量頻寬品質。</li>
+          <li><strong>全球測速節點與輔助服務網域</strong>：發起測速及輔助網路請求時，本應用可能直接存取以下公共服務與靜態資源，僅用於按即時延遲配對高速節點、測量頻寬、查詢網路資訊及檢查版本更新：Cloudflare Edge（<code>speed.cloudflare.com</code>）、M-Lab NDT7、Apple CDN（<code>mensura.cdn-apple.com</code>）、公開區域 CDN 鏡像節點、遠端目錄與設定靜態頁（<code>pandatranslate.github.io</code>）、GeoIP 與公網 IP 查詢（<code>whois.pconline.com.cn</code>、<code>myip.ipip.net</code>、<code>ipwho.is</code>、<code>1.1.1.1</code>、<code>icanhazip.com</code>、<code>ident.me</code>）、網域註冊查詢（<code>rdap.org</code>）及應用版本更新檢查（<code>itunes.apple.com/lookup</code>），以及您自行填寫的自訂伺服器位址。</li>
           <li><strong>直連式網路工具</strong>：當您主動使用全球 Ping、路由追蹤、DNS 查詢、IP 歸屬與子網計算、SSL/TLS 憑證檢測、HTTP 瀑布流分析、遊戲延遲監控、全屋 Wi-Fi 死角測繪、串流畫質測速、TCP 連接埠掃描、蹭網偵測或區域網路喚醒（WOL）時，所有探測均由您的裝置直接發往目標位址或公開標準介面，不經由開發者伺服器中轉或保存。</li>
         </ul>
 
@@ -247,7 +251,9 @@
 
         <h2>5. 第三方服務與支付</h2>
         <ul>
-          <li><strong>Apple App Store（StoreKit 2）</strong>：所有訂閱、3 天免費試用、永久買斷、官方優惠碼兌換及恢復購買均由 Apple 官方直接處理。開發者不會接觸或儲存您的付款方式或 Apple 帳號密碼。</li>
+          <li><strong>Apple App Store（StoreKit 2）</strong>：所有訂閱、免費試用或特惠（符合資格的新訂閱用戶可享 App 內及 App Store 結帳頁所示的首期免費試用或特惠，如年度訂閱最高 7 天免費試用，具體以所在地區 App Store 實際顯示為準）、永久買斷、官方優惠碼兌換及恢復購買均由 Apple 官方直接處理。開發者不會接觸或儲存您的付款方式或 Apple 帳號密碼。</li>
+          <li><strong>訂閱狀態校驗服務</strong>：我們僅使用輕量訂閱事件接收服務處理 Apple App Store Server Notifications V2，用於訂閱狀態校驗與內部維運統計。</li>
+          <li><strong>Apple Search Ads 匿名歸因（AAAttribution）</strong>：iOS 端使用 Apple 官方 <code>AdServices</code>（<code>AAAttribution</code> / <code>api-adservices.apple.com</code>）取得匿名通路歸因中繼資料（如 campaign / ad group / keyword 識別），並關聯至第一方無 IDFA Firebase 匿名統計以衡量推廣效果；不讀取 IDFA、不請求 ATT、不進行跨 App 追蹤。</li>
           <li><strong>無第三方廣告與無 IDFA 追蹤</strong>：本應用不整合任何第三方廣告 SDK，不請求 App 追蹤透明度（ATT）權限，亦不讀取或共享裝置廣告識別碼（IDFA）。</li>
           <li><strong>Firebase Analytics（無 IDFA）與 Crashlytics</strong>：僅用於匿名功能使用統計、當機日誌診斷與穩定性改進，不包含個人身份檔案，亦不用於跨應用追蹤。</li>
         </ul>
@@ -256,7 +262,7 @@
         <ul>
           <li>您可隨時在應用內「歷史測速」頁面單筆刪除或一鍵清空所有本機與 iCloud 測速記錄，並隨時清除自訂節點。</li>
           <li>您可隨時在系統設定中撤銷位置、本機網路或即時動態權限。</li>
-          <li>解除安裝本應用即可清除本機資料，雲端備份可在系統「設定 → Apple 帳號 → iCloud」中管理或刪除。</li>
+          <li>解除安裝本應用可清除本機應用資料與 SwiftData 歷史；僅包含數值計數標記的配額狀態保存在系統 <code>Keychain</code> 及私有 <code>iCloud</code> KVS 中，重裝後不會重設。雲端備份可在系統「設定 → Apple 帳號 → iCloud」中管理或刪除。</li>
         </ul>
 
         <h2>7. 未成年人隱私</h2>
@@ -274,22 +280,23 @@
       <article data-lang="en">
         <span class="brand-badge">SPEEDBABY</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: November 30, 2026 · App: SpeedBaby (App Store ID: 1332764696) · Developer: WHA CHAN</p>
+        <p class="meta">Effective Date: November 30, 2026 · Last Updated: 2026-12-26 · App: SpeedBaby (App Store ID: 1332764696) · Developer: WHA CHAN</p>
         <p>Thank you for using SpeedBaby (the "App"). Your privacy and data security matter to us. This Privacy Policy explains how SpeedBaby handles device permissions, network speed test and diagnostic data, iCloud sync, subscriptions, and third-party services on iOS, iPadOS, and macOS.</p>
 
         <h2>1. No Account Required &amp; No Personal Identity Collection</h2>
-        <p>SpeedBaby works without registration or login. We do not ask for your name, phone number, government ID, or physical address, and we do not operate a developer-hosted backend storing personal user profiles.</p>
+        <p>SpeedBaby works without registration or login. We do not ask for your name, phone number, government ID, or physical address. Speed test traffic does not pass through any developer-hosted relay server; we only operate a lightweight subscription event receiver to process Apple App Store Server Notifications V2 for subscription status verification and internal operational metrics.</p>
 
-        <h2>2. Speed Test History, Local Storage &amp; Private iCloud Sync</h2>
+        <h2>2. Speed Test History, Local Storage, Quota Persistence &amp; Private iCloud Sync</h2>
         <ul>
           <li><strong>On-Device Storage</strong>: Completed speed test results (download/upload throughput, multi/single connection mode, idle and loaded ping, jitter, packet loss, timestamp, node name, network type, and public IP/ISP summary) are stored locally on your device via Apple SwiftData. Custom test endpoints, cached node lists, and preferences also remain on your device.</li>
           <li><strong>Private iCloud Sync</strong>: If iCloud is enabled on your device, your test history syncs across your own Apple devices through your private Apple CloudKit container (<code>iCloud.com.nike.SpeedBaby</code>). The developer cannot read, access, or export your private iCloud data.</li>
+          <li><strong>Cross-Reinstall Quota Persistence</strong>: Free trial counters for basic speed tests and Pro tools are synced and stored using local <code>UserDefaults</code>, the system <code>Keychain</code>, and your private <code>iCloud</code> Key-Value Store (KVS), so they do not reset after uninstalling and reinstalling. Only numeric counter flags are stored, with no personal identity information.</li>
           <li><strong>Widgets, Dynamic Island &amp; macOS Menu Bar</strong>: Your latest test snapshot and basic network state are shared locally through an on-device App Group container strictly to render Widgets, Live Activities, and the macOS Menu Bar monitor.</li>
         </ul>
 
         <h2>3. Speed Tests &amp; Direct On-Device Diagnostics</h2>
         <ul>
-          <li><strong>Global Test Nodes &amp; Auto-Routing</strong>: When you run a speed test, the App connects directly to edge speed test endpoints (including Cloudflare Edge, regional and global public cloud mirrors, M-Lab NDT7, or your custom server URL) and public GeoIP lookups solely to select a low-latency server and measure throughput.</li>
+          <li><strong>Global Test Nodes &amp; Auxiliary Service Domains</strong>: When running speed tests and auxiliary network requests, the App may connect directly to the following public services and static endpoints solely for low-latency server selection, bandwidth measurement, network info lookups, and version checks: Cloudflare Edge (<code>speed.cloudflare.com</code>), M-Lab NDT7, Apple CDN (<code>mensura.cdn-apple.com</code>), public regional CDN mirrors, remote catalog and configuration static pages (<code>pandatranslate.github.io</code>), GeoIP and public IP lookup services (<code>whois.pconline.com.cn</code>, <code>myip.ipip.net</code>, <code>ipwho.is</code>, <code>1.1.1.1</code>, <code>icanhazip.com</code>, <code>ident.me</code>), <code>rdap.org</code>, app version update checks (<code>itunes.apple.com/lookup</code>), and any custom server URL you configure.</li>
           <li><strong>Direct Network Diagnostics</strong>: When you use Global Ping, Traceroute, DNS Lookup, IP/Subnet Lookup, SSL/TLS Inspector, HTTP Waterfall, Game Ping Monitor, Wi-Fi Room Coverage, Streaming Quality, TCP Port Scanner, LAN Device Scanner, or Wake-on-LAN, all requests are sent directly from your device to your chosen targets or public resolvers without proxying through developer servers.</li>
         </ul>
 
@@ -301,7 +308,9 @@
 
         <h2>5. Third-Party Services &amp; Payments</h2>
         <ul>
-          <li><strong>Apple App Store (StoreKit 2)</strong>: All subscriptions, 3-day free trials, lifetime purchases, offer code redemptions, and purchase restorations are processed exclusively by Apple. We never see or store your payment credentials.</li>
+          <li><strong>Apple App Store (StoreKit 2)</strong>: All subscriptions, introductory offers (eligible new subscribers may receive an introductory free trial or special offer as shown in the app and on the App Store checkout sheet, for example, up to a 7-day free trial on the Yearly plan; actual terms depend on your region's App Store offer), lifetime purchases, offer code redemptions, and purchase restorations are processed exclusively by Apple. We never see or store your payment credentials.</li>
+          <li><strong>Subscription Status Verification Service</strong>: We operate a lightweight subscription event receiver solely to process Apple App Store Server Notifications V2 for subscription status verification and internal operational metrics.</li>
+          <li><strong>Apple Search Ads Anonymous Attribution (AAAttribution)</strong>: On iOS, SpeedBaby uses Apple's official <code>AdServices</code> (<code>AAAttribution</code> / <code>api-adservices.apple.com</code>) to retrieve anonymous channel attribution metadata (such as campaign, ad group, and keyword identifiers) and associates it with first-party IDFA-free Firebase anonymous analytics to measure campaign effectiveness. It does not read IDFA, does not request ATT permission, and does not perform cross-app tracking.</li>
           <li><strong>No Third-Party Ads or Cross-App Tracking</strong>: SpeedBaby does not integrate any third-party advertising SDKs, does not request App Tracking Transparency (ATT) permission, and never accesses or shares your advertising identifier (IDFA).</li>
           <li><strong>Firebase Analytics (IDFA-free) &amp; Crashlytics</strong>: Used solely for anonymous usage diagnostics, crash reporting, and stability improvements; data does not contain personal identity profiles and is never used for cross-app tracking.</li>
         </ul>
@@ -310,7 +319,7 @@
         <ul>
           <li>You can delete individual records or clear all local and iCloud history directly inside the App (History → Clear All) and remove custom endpoints anytime.</li>
           <li>You can revoke Location, Local Network, or Live Activities permissions anytime in device Settings.</li>
-          <li>Uninstalling the App deletes local data; cloud backups can be managed or deleted under Settings → Apple Account → iCloud.</li>
+          <li>Uninstalling the App deletes local app data and SwiftData history; numeric-only free-quota markers stored in the system <code>Keychain</code> and private <code>iCloud</code> KVS persist across reinstalls. Cloud backups can be managed or deleted under Settings → Apple Account → iCloud.</li>
         </ul>
 
         <h2>7. Children's Privacy</h2>
@@ -328,21 +337,22 @@
       <article data-lang="ja">
         <span class="brand-badge">SPEEDBABY</span>
         <h1>プライバシーポリシー</h1>
-        <p class="meta">発効日：2026年11月30日 · 対象アプリ：SpeedBaby（App Store ID: 1332764696）· 開発者：WHA CHAN</p>
+        <p class="meta">発効日：2026年11月30日 · 最終更新日：2026-12-26 · 対象アプリ：SpeedBaby（App Store ID: 1332764696）· 開発者：WHA CHAN</p>
         <p>SpeedBaby（以下「本アプリ」）をご利用いただきありがとうございます。本プライバシーポリシーでは、iOS・iPadOS・macOS 版における権限、通信速度測定データ、iCloud 同期、課金および外部サービスの取り扱いについて説明します。</p>
 
         <h2>1. アカウント不要・個人識別情報の非収集</h2>
-        <p>本アプリはアカウント登録やログインなしで利用できます。氏名・電話番号・住所等の個人識別情報を要求することはなく、開発者独自のユーザーデータベースも運用していません。</p>
+        <p>本アプリはアカウント登録やログインなしで利用できます。氏名・電話番号・住所等の個人識別情報を要求することはありません。速度測定のトラフィックは開発者の中継サーバーを経由しません。Apple App Store Server Notifications V2 を処理する軽量なサブスクリプションイベント受信サービスのみを、購読状態の検証および内部運用統計のために使用しています。</p>
 
-        <h2>2. 測定履歴・ローカル保存・iCloud プライベート同期</h2>
+        <h2>2. 測定履歴・ローカル保存・利用枠の保持・iCloud プライベート同期</h2>
         <ul>
           <li><strong>端末内保存</strong>：測定結果（下り/上り速度、Ping、ジッター、パケットロス、測定日時、サーバー名、回線種別、IP/プロバイダ概要）およびカスタムノード設定は、Apple SwiftData により端末内にのみ保存されます。</li>
           <li><strong>iCloud 同期</strong>：iCloud が有効な場合、履歴はお客様個人のプライベート CloudKit コンテナ（<code>iCloud.com.nike.SpeedBaby</code>）を通じてご自身の Apple 端末間で同期されます。開発者が閲覧・取得することはできません。</li>
+          <li><strong>再インストール後の利用枠保持</strong>：基本測定および Pro ツールの無料体験回数は、端末内の <code>UserDefaults</code>、システム <code>Keychain</code>、およびお客様個人のプライベート <code>iCloud</code> キーバリューストア（KVS）に数値カウントフラグとして同期保存され、アンインストール・再インストール後もリセットされません。個人識別情報は含まれません。</li>
           <li><strong>ウィジェット・ライブアクティビティ・macOS メニューバー</strong>：最新のスナップショットは端末内の App Group 経由でのみ共有されます。</li>
         </ul>
 
         <h2>3. 速度測定およびネットワーク診断通信</h2>
-        <p>速度測定や各種診断ツール（Ping、ルート追跡、DNS、IP/サブネット、SSL/TLS、HTTP ウォーターフォール、ゲーム遅延監視、Wi-Fi 死角マップ、ポートスキャン、LAN 端末検知、WOL）の通信は、端末から対象サーバーまたは公開測定ノードへ直接送信され、開発者サーバーを経由・保存しません。</p>
+        <p>速度測定や各種診断ツール（Ping、ルート追跡、DNS、IP/サブネット、SSL/TLS、HTTP ウォーターフォール、ゲーム遅延監視、Wi-Fi 死角マップ、ポートスキャン、LAN 端末検知、WOL）の通信は、端末から対象サーバーまたは公開測定ノードへ直接送信され、開発者サーバーを経由・保存しません。速度測定および補助リクエストでは、Cloudflare Edge（<code>speed.cloudflare.com</code>）、M-Lab NDT7、Apple CDN（<code>mensura.cdn-apple.com</code>）、公開地域 CDN ミラーノード、リモートカタログ・設定静的ページ（<code>pandatranslate.github.io</code>）、GeoIP・グローバル IP 照会（<code>whois.pconline.com.cn</code>、<code>myip.ipip.net</code>、<code>ipwho.is</code>、<code>1.1.1.1</code>、<code>icanhazip.com</code>、<code>ident.me</code>）、<code>rdap.org</code>、およびアプリ更新確認（<code>itunes.apple.com/lookup</code>）にアクセスする場合があります。</p>
 
         <h2>4. 端末権限について</h2>
         <ul>
@@ -352,9 +362,11 @@
 
         <h2>5. 第三者サービス・課金・データ削除</h2>
         <ul>
-          <li><strong>Apple App Store（StoreKit 2）</strong>：サブスクリプション、3日間無料トライアル、買い切り、復元はすべて Apple により処理されます。</li>
-          <li><strong>広告・トラッキングなし / Firebase</strong>：第三者広告 SDK や IDFA トラッキングは一切含まれていません。Firebase は匿名のクラッシュ・安定性分析のみに使用します。</li>
-          <li>履歴はアプリ内「履歴」画面からいつでも個別削除または一括消去できます。</li>
+          <li><strong>Apple App Store（StoreKit 2）</strong>：サブスクリプション、初回無料トライアルまたは特別オファー（対象となる新規登録者は、アプリ内および App Store の決済画面に表示される初回無料トライアルまたは特別オファーを利用できます。例：年額プランでは最大7日間の無料トライアル。実際の条件はお住まいの地域の App Store での表示に基づきます）、買い切り、復元はすべて Apple により処理されます。</li>
+          <li><strong>購読状態検証サービス</strong>：Apple App Store Server Notifications V2 を処理する軽量なサブスクリプションイベント受信サービスのみを、購読状態の検証および内部運用統計のために使用しています。</li>
+          <li><strong>Apple Search Ads 匿名アトリビューション（AAAttribution）</strong>：iOS 版では Apple 公式の <code>AdServices</code>（<code>AAAttribution</code> / <code>api-adservices.apple.com</code>）を用いて匿名のチャネル帰属メタデータ（campaign / ad group / keyword 識別子等）を取得し、IDFA を使用しないファーストパーティの Firebase 匿名統計と紐付けてプロモーション効果を測定します。IDFA の読み取り、ATT 要求、アプリ間トラッキングは行いません。</li>
+          <li><strong>広告・トラッキングなし / Firebase</strong>：第三者広告 SDK や IDFA トラッキングは一切含まれていません。Firebase（IDFA なし）は匿名の機能利用統計・クラッシュ・安定性分析のみに使用します。</li>
+          <li>履歴はアプリ内「履歴」画面からいつでも個別削除または一括消去できます。アンインストールにより端末内データは削除されますが、<code>Keychain</code> およびプライベート <code>iCloud</code> KVS に保存された数値の利用枠カウントは保持されます。</li>
         </ul>
 
         <h2>6. お問い合わせ</h2>
@@ -368,21 +380,22 @@
       <article data-lang="ko">
         <span class="brand-badge">SPEEDBABY</span>
         <h1>개인정보 처리방침</h1>
-        <p class="meta">시행일: 2026년 11월 30일 · 앱: SpeedBaby (App Store ID: 1332764696) · 개발자: WHA CHAN</p>
+        <p class="meta">시행일: 2026년 11월 30일 · 최종 업데이트: 2026-12-26 · 앱: SpeedBaby (App Store ID: 1332764696) · 개발자: WHA CHAN</p>
         <p>SpeedBaby(이하 "본 앱")를 이용해 주셔서 감사합니다. 본 방침은 iOS, iPadOS 및 macOS에서 권한, 속도 측정 및 진단 데이터, iCloud 동기화, 구독 결제 및 제3자 서비스 처리 방식을 안내합니다.</p>
 
         <h2>1. 계정 불필요 및 개인 식별 정보 미수집</h2>
-        <p>본 앱은 회원가입이나 로그인 없이 사용할 수 있습니다. 성명, 전화번호, 주소 등 개인 식별 정보를 요구하지 않으며 별도의 개발자 서버 데이터베이스를 운영하지 않습니다.</p>
+        <p>본 앱은 회원가입이나 로그인 없이 사용할 수 있습니다. 성명, 전화번호, 주소 등 개인 식별 정보를 요구하지 않습니다. 속도 측정 트래픽은 자체 중계 서버를 거치지 않으며, Apple App Store Server Notifications V2를 처리하는 경량 구독 이벤트 수신 서비스만 구독 상태 검증 및 내부 운영 통계 목적으로 사용합니다.</p>
 
-        <h2>2. 측정 기록, 로컬 저장 및 iCloud 비공개 동기화</h2>
+        <h2>2. 측정 기록, 로컬 저장, 할당량 유지 및 iCloud 비공개 동기화</h2>
         <ul>
           <li><strong>기기 내 저장</strong>: 측정 결과(다운로드/업로드 속도, Ping, 지터, 패킷 손실, 시간, 서버명, 네트워크 유형, IP/ISP 요약)와 사용자 지정 노드 설정은 Apple SwiftData를 통해 기기에만 저장됩니다.</li>
           <li><strong>iCloud 동기화</strong>: iCloud 활성화 시 본인 소유의 비공개 Apple CloudKit 컨테이너(<code>iCloud.com.nike.SpeedBaby</code>)로만 동기화되며 개발자는 접근할 수 없습니다.</li>
+          <li><strong>재설치 시 무료 체험 횟수 유지</strong>: 기본 속도 측정 및 Pro 도구 무료 체험 횟수는 기기 내 <code>UserDefaults</code>, 시스템 <code>Keychain</code> 및 개인 비공개 <code>iCloud</code> 키-값 저장소(KVS)에 숫자 카운터 표시로 동기화·저장되어 삭제 후 재설치해도 초기화되지 않습니다. 개인 식별 정보는 포함되지 않습니다.</li>
           <li><strong>위젯·다이내믹 아일랜드·macOS 메뉴 막대</strong>: 최근 측정 스냅샷은 기기 내 App Group 컨테이너를 통해서만 공유됩니다.</li>
         </ul>
 
         <h2>3. 네트워크 측정 및 직접 진단 요청</h2>
-        <p>속도 측정 및 진단 도구(Ping, 경로 추적, DNS, IP/서브넷, SSL/TLS, HTTP 워터폴, 게임 지연 모니터, Wi-Fi 음영 지도, 포트 스캐너, LAN 기기 감지, WOL)는 기기에서 대상 서버 또는 공개 노드로 직접 통신하며 개발자 서버를 경유하거나 저장하지 않습니다.</p>
+        <p>속도 측정 및 진단 도구(Ping, 경로 추적, DNS, IP/서브넷, SSL/TLS, HTTP 워터폴, 게임 지연 모니터, Wi-Fi 음영 지도, 포트 스캐너, LAN 기기 감지, WOL)는 기기에서 대상 서버 또는 공개 노드로 직접 통신하며 개발자 서버를 경유하거나 저장하지 않습니다. 속도 측정 및 보조 요청 시 Cloudflare Edge(<code>speed.cloudflare.com</code>), M-Lab NDT7, Apple CDN(<code>mensura.cdn-apple.com</code>), 공개 지역 CDN 미러 노드, 원격 카탈로그 및 설정 정적 페이지(<code>pandatranslate.github.io</code>), GeoIP 및 공인 IP 조회(<code>whois.pconline.com.cn</code>, <code>myip.ipip.net</code>, <code>ipwho.is</code>, <code>1.1.1.1</code>, <code>icanhazip.com</code>, <code>ident.me</code>), <code>rdap.org</code>, 앱 버전 업데이트 확인(<code>itunes.apple.com/lookup</code>)에 접속할 수 있습니다.</p>
 
         <h2>4. 기기 권한 안내</h2>
         <ul>
@@ -392,9 +405,11 @@
 
         <h2>5. 제3자 서비스, 결제 및 데이터 삭제</h2>
         <ul>
-          <li><strong>Apple App Store(StoreKit 2)</strong>: 모든 구독, 3일 무료 체험, 평생 이용권 및 구매 복원은 Apple에서 직접 처리합니다.</li>
-          <li><strong>광고 및 추적 없음 / Firebase</strong>: 제3자 광고 SDK나 IDFA 추적을 포함하지 않으며, Firebase는 익명 오류 및 안정성 분석에만 사용됩니다.</li>
-          <li>앱 내 '기록' 화면에서 언제든지 개별 삭제 또는 전체 초기화를 할 수 있습니다.</li>
+          <li><strong>Apple App Store(StoreKit 2)</strong>: 모든 구독, 초기 무료 체험 또는 특별 혜택(자격을 갖춘 신규 구독자는 앱 내 및 App Store 결제 화면에 표시된 초기 무료 체험 또는 특별 혜택을 이용할 수 있습니다. 예: 연간 구독 최대 7일 무료 체험, 실제 조건은 해당 지역 App Store 표시 기준), 평생 이용권 및 구매 복원은 Apple에서 직접 처리합니다.</li>
+          <li><strong>구독 상태 검증 서비스</strong>: Apple App Store Server Notifications V2를 처리하는 경량 구독 이벤트 수신 서비스만 구독 상태 검증 및 내부 운영 통계 목적으로 사용합니다.</li>
+          <li><strong>Apple Search Ads 익명 귀속(AAAttribution)</strong>: iOS에서는 Apple 공식 <code>AdServices</code>(<code>AAAttribution</code> / <code>api-adservices.apple.com</code>)를 통해 익명 채널 귀속 메타데이터(campaign / ad group / keyword 식별자 등)를 수신하고, IDFA 없는 자사 Firebase 익명 통계와 연결하여 홍보 효과를 측정합니다. IDFA를 읽지 않으며 ATT 권한을 요청하거나 앱 간 추적을 수행하지 않습니다.</li>
+          <li><strong>광고 및 추적 없음 / Firebase</strong>: 제3자 광고 SDK나 IDFA 추적을 포함하지 않으며, Firebase(IDFA 미사용)는 익명 이용 통계·오류 및 안정성 분석에만 사용합니다.</li>
+          <li>앱 내 '기록' 화면에서 언제든지 개별 삭제 또는 전체 초기화를 할 수 있습니다. 앱 삭제 시 기기 내 데이터는 삭제되지만, <code>Keychain</code> 및 비공개 <code>iCloud</code> KVS에 저장된 숫자 횟수 표시는 유지됩니다.</li>
         </ul>
 
         <h2>6. 문의하기</h2>
@@ -408,30 +423,33 @@
       <article data-lang="ar">
         <span class="brand-badge">SPEEDBABY</span>
         <h1>سياسة الخصوصية</h1>
-        <p class="meta">تاريخ السريان: 30 نوفمبر 2026 · التطبيق: SpeedBaby (معرف App Store: 1332764696) · المطور: WHA CHAN</p>
+        <p class="meta">تاريخ السريان: 30 نوفمبر 2026 · آخر تحديث: 2026-12-26 · التطبيق: SpeedBaby (معرف App Store: 1332764696) · المطور: WHA CHAN</p>
         <p>شكراً لاستخدامك تطبيق SpeedBaby. توضح سياسة الخصوصية هذه كيفية تعامل التطبيق مع أذونات الجهاز وبيانات قياس السرعة وتشخيص الشبكة ومزامنة iCloud والاشتراكات والخدمات الخارجية على iOS وiPadOS وmacOS.</p>
 
         <h2>1. لا حاجة لإنشاء حساب ولا جمع للهوية الشخصية</h2>
-        <p>يعمل التطبيق دون تسجيل حساب أو تسجيل دخول. لا نطلب اسمك أو رقم هاتفك أو عنوانك، ولا نمتلك خادماً لتخزين ملفات المستخدمين الشخصية.</p>
+        <p>يعمل التطبيق دون تسجيل حساب أو تسجيل دخول، ولا نطلب اسمك أو رقم هاتفك أو عنوانك. لا تمرّ حركة قياس السرعة عبر أي خادم وسيط يملكه المطور؛ بل نستخدم فقط خدمة خفيفة لاستقبال أحداث الاشتراكات لمعالجة إشعارات Apple App Store Server Notifications V2 للتحقق من حالة الاشتراك والإحصاءات التشغيلية الداخلية.</p>
 
-        <h2>2. سجل القياسات والتخزين المحلي ومزامنة iCloud الخاصة</h2>
+        <h2>2. سجل القياسات والتخزين المحلي واستمرار الحصة ومزامنة iCloud الخاصة</h2>
         <ul>
           <li><strong>التخزين المحلي</strong>: تُحفظ نتائج قياس السرعة (التنزيل والرفع وزمن الاستجابة والتذبذب وفقدان الحزم واسم الخادم ونوع الشبكة) محلياً على جهازك عبر Apple SwiftData.</li>
           <li><strong>مزامنة iCloud الخاصة</strong>: عند تفعيل iCloud، تتم مزامنة السجل بين أجهزتك فقط عبر حاوية CloudKit الخاصة بك (<code>iCloud.com.nike.SpeedBaby</code>) دون أي صلاحية وصول للمطور.</li>
+          <li><strong>استمرار حصة التجربة بعد إعادة التثبيت</strong>: تُحفظ علامات عدّاد قياسات السرعة الأساسية والتجربة المجانية لأدوات Pro بشكل متزامن عبر <code>UserDefaults</code> المحلية و<code>Keychain</code> للنظام وتخزين القيم والمفاتيح الخاص بك في <code>iCloud</code> (KVS)، فلا تُعاد إلى الصفر عند إلغاء التثبيت وإعادته؛ وتقتصر على علامات عدّاد رقمية دون أي معلومات هوية شخصية.</li>
         </ul>
 
         <h2>3. طلبات قياس السرعة وأدوات التشخيص المباشر</h2>
-        <p>تُرسل جميع طلبات قياس السرعة وأدوات التشخيص (Ping، تتبع المسار، DNS، فحص SSL/TLS، مسح المنافذ، كشف الأجهزة المحلية، وWake-on-LAN) مباشرة من جهازك إلى الخوادم المستهدفة دون المرور عبر خوادم المطور.</p>
+        <p>تُرسل جميع طلبات قياس السرعة وأدوات التشخيص (Ping، تتبع المسار، DNS، فحص SSL/TLS، مسح المنافذ، كشف الأجهزة المحلية، وWake-on-LAN) مباشرة من جهازك إلى الخوادم المستهدفة دون المرور عبر خوادم المطور. وقد تصل طلبات قياس السرعة والخدمات المساعدة إلى: Cloudflare Edge (<code>speed.cloudflare.com</code>) وM-Lab NDT7 وApple CDN (<code>mensura.cdn-apple.com</code>) وعقد CDN الإقليمية العامة وصفحات الدليل والإعدادات الثابتة (<code>pandatranslate.github.io</code>) وخدمات GeoIP وعنوان IP العام (<code>whois.pconline.com.cn</code>، <code>myip.ipip.net</code>، <code>ipwho.is</code>، <code>1.1.1.1</code>، <code>icanhazip.com</code>، <code>ident.me</code>) و<code>rdap.org</code> وفحص تحديثات التطبيق (<code>itunes.apple.com/lookup</code>).</p>
 
         <h2>4. أذونات الجهاز والخدمات الخارجية</h2>
         <ul>
           <li><strong>الموقع (أثناء الاستخدام)</strong>: يُستخدم فقط لقراءة اسم شبكة Wi-Fi (SSID/BSSID) وفق متطلبات iOS، ولا نتابع موقعك في الخلفية.</li>
           <li><strong>الشبكة المحلية</strong>: تُستخدم فقط عند تشغيل كشف الأجهزة أو خريطة تغطية Wi-Fi أو مسح المنافذ أو WOL.</li>
-          <li><strong>المدفوعات والتشخيص المجهول</strong>: تتم معالجة جميع اشتراكات ومشتريات <strong>SpeedBaby Pro</strong> عبر Apple App Store. لا يحتوي التطبيق على أي شبكات إعلانية خارجية أو تتبع عبر التطبيقات (IDFA/ATT)، ويستخدم Firebase فقط لتحليلات الاستقرار والأعطال بشكل مجهول الهوية.</li>
+          <li><strong>المدفوعات والتحقق من الاشتراك</strong>: تتم معالجة جميع اشتراكات ومشتريات <strong>SpeedBaby Pro</strong> والعروض التمهيدية (قد يحصل المشتركون الجدد المؤهلون على تجربة مجانية تمهيدية أو عرض خاص كما هو موضح داخل التطبيق وفي صفحة إتمام الشراء في App Store، مثل تجربة مجانية تصل إلى 7 أيام في الباقة السنوية؛ وتخضع الشروط الفعلية لما يعرضه App Store في منطقتك) عبر Apple App Store فقط. ونستخدم فقط خدمة خفيفة لاستقبال أحداث الاشتراكات لمعالجة إشعارات Apple App Store Server Notifications V2 للتحقق من حالة الاشتراك والإحصاءات التشغيلية الداخلية.</li>
+          <li><strong>إسناد Apple Search Ads المجهول (AAAttribution)</strong>: يستخدم تطبيق iOS إطار <code>AdServices</code> الرسمي من Apple (<code>AAAttribution</code> / <code>api-adservices.apple.com</code>) لجلب بيانات إسناد القناة المجهولة (مثل معرّفات campaign وad group وkeyword) وربطها بإحصاءات Firebase المجهولة الخالية من IDFA لقياس فعالية الحملات، دون قراءة IDFA أو طلب ATT أو إجراء تتبع عبر التطبيقات.</li>
+          <li><strong>لا إعلانات خارجية أو تتبع / Firebase</strong>: لا يحتوي التطبيق على أي شبكات إعلانية خارجية أو تتبع عبر التطبيقات (IDFA/ATT)، ويستخدم Firebase (دون IDFA) فقط لتحليلات الاستخدام المجهولة والاستقرار والأعطال.</li>
         </ul>
 
         <h2>5. التحكم بالبيانات والتواصل</h2>
-        <p>يمكنك حذف سجل القياسات في أي وقت من داخل التطبيق أو إلغاء الأذونات من إعدادات الجهاز. للتواصل: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
+        <p>يمكنك حذف سجل القياسات في أي وقت من داخل التطبيق أو إلغاء الأذونات من إعدادات الجهاز. يؤدي حذف التطبيق إلى مسح البيانات المحلية مع بقاء علامات عدّاد الحصة الرقمية في <code>Keychain</code> و<code>iCloud</code> KVS الخاصة بك. للتواصل: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></p>
         <div class="footer-links">
           روابط ذات صلة: <a href="speedbaby_termsofservice.html">شروط الاستخدام (EULA)</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">اتفاقية Apple القياسية EULA</a>
         </div>
