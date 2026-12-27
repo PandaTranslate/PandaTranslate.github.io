@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Support — KronoGrid</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f2ed;
+      --card: #ffffff;
+      --border: rgba(28, 25, 23, 0.10);
+      --text: #1c1917;
+      --body: #44403c;
+      --muted: #78716c;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.11);
+      --note-bg: rgba(15, 118, 110, 0.06);
+      --ok-bg: rgba(16, 185, 129, 0.08);
+      --ok-border: #10b981;
+      --surface-alt: rgba(28, 25, 23, 0.03);
+      --code-bg: rgba(28, 25, 23, 0.06);
+      --shadow: 0 4px 18px rgba(28, 25, 23, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121110;
+        --card: #1c1a17;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f5f5f4;
+        --body: #d6d3d1;
+        --muted: #a8a29e;
+        --accent: #2dd4bf;
+        --accent-soft: rgba(45, 212, 191, 0.14);
+        --note-bg: rgba(45, 212, 191, 0.09);
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-border: #34d399;
+        --surface-alt: rgba(255, 255, 255, 0.04);
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 26px 0 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .feature-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .feature-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .feature-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    details.faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item .faq-body {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .contact-box {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .contact-box p { margin: 0 0 6px; font-size: 14.5px; }
+    .contact-box p:last-child { margin-bottom: 0; }
+    .app-meta {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 620px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 21px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="KronoGrid Navigation">
+          <a href="./KronoGrid-privacy.html">Privacy Policy / 隐私政策</a>
+          <a href="./KronoGrid-terms.html">Terms of Use / 使用条款</a>
+          <a href="./KronoGrid-support.html" class="active">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">KRONOGRID &middot; iOS / iPadOS v1.0</span>
+        <h1>KronoGrid Support</h1>
+        <p class="subtitle">Three fresh unique-solution logic puzzles every day &mdash; played completely offline on iPhone and iPad.</p>
+
+        <div class="callout-ok">
+          <strong>Offline, Free &amp; Private:</strong> KronoGrid v1.0 (<code>com.whachan.kronogrid</code>) requires no account, contains no ads, no trackers, no in-app purchases, and requests no sensitive permissions. All progress is stored locally on your device via Apple SwiftData.
+        </div>
+
+        <h2>Daily Trio &amp; Practice Modes</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Crowns</h3>
+            <p>Place one crown in every row, column, and colored region. Crowns cannot touch each other, not even diagonally. Tap a cell to cycle empty &rarr; &times; &rarr; crown.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Pulse Path</h3>
+            <p>Drag across orthogonally adjacent tiles in order from 1 to the end, covering the entire grid without crossing walls.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Soluna</h3>
+            <p>Fill the grid with equal suns and moons in every row and column, with no three identical symbols in a row, while obeying all <code>=</code> and <code>&times;</code> signs.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Archive &amp; Practice</h3>
+            <p>Revisit the past 7 UTC daily challenge records in Archive, or launch fresh Practice puzzles anytime for extra warm-ups.</p>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details class="faq-item" open>
+          <summary>Does KronoGrid require an internet connection?</summary>
+          <div class="faq-body">
+            <p>No. Daily puzzles and practice boards are generated deterministically on your device. You can play on airplanes, subways, or anywhere offline.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where is my puzzle progress and streak saved?</summary>
+          <div class="faq-body">
+            <p>All board states, completed challenges, streaks, and settings are stored strictly on your device using Apple SwiftData. There is no account sign-in and no developer cloud server. Uninstalling the app removes all local records.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I enable Colorblind Patterns or turn off Auto-mark &times; / Haptics?</summary>
+          <div class="faq-body">
+            <p>Open the <strong>Settings</strong> tab inside KronoGrid. Under Gameplay, you can toggle <strong>Auto-mark &times; around crowns</strong>, <strong>Haptics</strong>, and <strong>Colorblind patterns</strong>. You can also choose System, Light, or Dark appearance.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are there any in-app purchases or ads in v1.0?</summary>
+          <div class="faq-body">
+            <p>No. KronoGrid v1.0 is completely free with no advertisements, no tracking SDKs, no in-app purchases, and no subscriptions. If future versions introduce optional purchases, they will be handled exclusively through the Apple App Store.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which languages and devices are supported?</summary>
+          <div class="faq-body">
+            <p>KronoGrid supports iPhone and iPad running iOS 17.0 or later, in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish.</p>
+          </div>
+        </details>
+
+        <h2>Contact Support</h2>
+        <div class="contact-box">
+          <p>If you encounter a puzzle issue, display bug, or have feedback to share, please email us:</p>
+          <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com?subject=KronoGrid%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>Developer:</strong> WHA CHAN &middot; <strong>Bundle ID:</strong> <code>com.whachan.kronogrid</code></p>
+        </div>
+        <p class="app-meta">When reporting an issue, please include your app version, iOS version, device model, and the puzzle mode or challenge code if relevant.</p>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">KRONOGRID · 格律每日 · iOS / iPadOS v1.0</span>
+        <h1>格律每日 支持与帮助</h1>
+        <p class="subtitle">每天三道唯一解逻辑谜题 &mdash; 纯离线运行于 iPhone 与 iPad。</p>
+
+        <div class="callout-ok">
+          <strong>纯离线、免费且保护隐私：</strong>KronoGrid（格律每日）v1.0（<code>com.whachan.kronogrid</code>）无需注册登录，零广告、零追踪、零内购、零敏感系统权限。全部解题记录与设置仅通过 Apple SwiftData 保存在设备本地。
+        </div>
+
+        <h2>每日三连与随机练习</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>星冕棋盘（Crowns）</h3>
+            <p>每行、每列、每个色块各放置一枚星冕，且星冕之间（含斜角）不可相邻。点击格子可在空格 &rarr; &times; &rarr; 星冕之间循环切换。</p>
+          </div>
+          <div class="feature-card">
+            <h3>一笔脉络（Pulse Path）</h3>
+            <p>从数字 1 出发，按顺序拖动经过上下左右相邻格子并铺满整个棋盘，不可斜走或跨越阻隔墙。</p>
+          </div>
+          <div class="feature-card">
+            <h3>日月平衡（Soluna）</h3>
+            <p>每行每列太阳与月亮数量相等，禁止连续 3 个相同符号，并同时满足格子间的 <code>=</code> 与 <code>&times;</code> 约束。</p>
+          </div>
+          <div class="feature-card">
+            <h3>归档与随机练习</h3>
+            <p>在“归档”中可回顾近 7 天的 UTC 每日挑战记录；也可随时在“随机练习”中开启新题热身。</p>
+          </div>
+        </div>
+
+        <h2>常见问题</h2>
+
+        <details class="faq-item" open>
+          <summary>游玩格律每日需要联网吗？</summary>
+          <div class="faq-body">
+            <p>不需要。全部每日谜题与练习题均在设备本地确定性生成，飞行模式、地铁或无网络环境下均可正常游玩。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>我的解题进度和连续打卡保存在哪里？</summary>
+          <div class="faq-body">
+            <p>全部棋盘状态、完成记录、连续打卡与偏好设置均仅通过 Apple SwiftData 保存在您的设备本地，不设账号系统或开发者云端服务器。卸载应用后本地记录将被清除。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何开启色盲辅助纹理，或调整自动标 × 与触觉反馈？</summary>
+          <div class="faq-body">
+            <p>进入底部<strong>设置</strong>标签页，在“玩法”分组中即可开关<strong>自动标 ×</strong>、<strong>触觉反馈</strong>和<strong>色盲辅助纹理</strong>，并在“外观”中选择跟随系统、浅色或深色模式。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>v1.0 版本是否有广告或内购？</summary>
+          <div class="faq-body">
+            <p>没有。KronoGrid（格律每日）v1.0 版本免费使用，不包含广告、统计追踪 SDK、应用内购买或付费订阅。若后续版本推出可选内购，将统一通过 Apple App Store 处理。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>支持哪些设备与语言？</summary>
+          <div class="faq-body">
+            <p>支持运行 iOS 17.0 及更高版本的 iPhone 与 iPad，内置简体中文、繁体中文、英文、日文、韩文与西班牙文界面。</p>
+          </div>
+        </details>
+
+        <h2>联系支持</h2>
+        <div class="contact-box">
+          <p>如您遇到题目异常、显示问题或有任何建议，欢迎发邮件联系我们：</p>
+          <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com?subject=KronoGrid%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>开发者：</strong>WHA CHAN &middot; <strong>Bundle ID：</strong><code>com.whachan.kronogrid</code></p>
+        </div>
+        <p class="app-meta">反馈问题时，如能附上应用版本、iOS 系统版本、设备型号以及对应题型或挑战码，将有助于更快排查。</p>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; KronoGrid</span>
+        <span>
+          <a href="./KronoGrid-privacy.html">Privacy Policy / 隐私政策</a> &middot;
+          <a href="./KronoGrid-terms.html">Terms of Use / 使用条款</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '支持与帮助 — KronoGrid（格律每日）' : 'Support — KronoGrid';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>
