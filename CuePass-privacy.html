@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — CuePass</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --border: rgba(28, 25, 23, 0.10);
+      --text: #1c1917;
+      --body: #44403c;
+      --muted: #78716c;
+      --accent: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --note-bg: rgba(217, 119, 6, 0.06);
+      --ok-bg: rgba(16, 185, 129, 0.08);
+      --ok-border: #10b981;
+      --code-bg: rgba(28, 25, 23, 0.06);
+      --shadow: 0 4px 18px rgba(28, 25, 23, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111014;
+        --card: #1a1820;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f5f5f4;
+        --body: #d6d3d1;
+        --muted: #a8a29e;
+        --accent: #fbbf24;
+        --accent-soft: rgba(251, 191, 36, 0.15);
+        --note-bg: rgba(251, 191, 36, 0.08);
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-border: #34d399;
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #111014;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="CuePass Legal Navigation">
+          <a href="./CuePass-privacy.html" class="active">Privacy Policy / 隐私政策</a>
+          <a href="./CuePass-terms.html">Terms of Use / 使用条款</a>
+          <a href="./CuePass-support.html">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">CUEPASS</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0.0 &middot; App: CuePass (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.cuepass</code> &middot; Developer: WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>Data Not Collected:</strong> CuePass is a 100% offline pass-and-play party game app featuring three local games (Word Spy, Spectrum Dial, and Tilt &amp; Forbidden Charades). All built-in word packs, custom packs, match records, and preferences remain strictly on your device. We require no account, operate no servers, show no ads, contain no tracking SDKs, offer no in-app purchases in v1.0.0, and request no sensitive system permissions.
+        </div>
+
+        <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
+        <p>CuePass operates entirely on your iPhone with zero developer-operated backend or cloud services:</p>
+        <ul>
+          <li><strong>Built-In Word Packs:</strong> All 60 built-in themed word packs (10 packs across 6 languages, 360 cards per language) are bundled inside the app. No internet connection is required to browse or play.</li>
+          <li><strong>Local Data Storage (SwiftData &amp; UserDefaults):</strong> Your custom word packs, used-card history, completed session counters, selected pack language, haptics, and sound toggles are stored locally on your device using Apple SwiftData and standard <code>UserDefaults</code> (declared under <code>CA92.1</code> in <code>PrivacyInfo.xcprivacy</code>). Nothing is transmitted to our servers.</li>
+          <li><strong>Deleting Your Data:</strong> You can reset used-card history inside Settings, delete custom packs individually, or uninstall CuePass to permanently remove all locally stored data.</li>
+        </ul>
+
+        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
+        <p>Consistent with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <ul>
+          <li><strong>No Account Registration:</strong> No sign-in, email address, phone number, or user profile is required or collected.</li>
+          <li><strong>Zero Cloud Uploads:</strong> Gameplay sessions, custom packs, player names entered during a local round, identifiers, and diagnostics are never uploaded to external servers.</li>
+          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> CuePass includes zero third-party advertising networks, zero analytics or crash-reporting SDKs, zero third-party dependencies, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
+        </ul>
+
+        <h2>3. Motion Sensor &amp; Zero Sensitive Permissions</h2>
+        <p>During Tilt Charades rounds, CuePass reads real-time device gravity orientation using Apple <code>CoreMotion</code> strictly in memory to detect nod-up (pass) and nod-down (correct) gestures. Motion readings are never recorded, stored, or transmitted, and <code>CoreMotion</code> gravity updates do not trigger any iOS permission prompt. On-screen buttons are always available as an alternative.</p>
+        <p>CuePass v1.0.0 does <strong>not</strong> request or declare any sensitive permission prompts, including:</p>
+        <ul>
+          <li>Camera or Microphone</li>
+          <li>Photo Library (read or write)</li>
+          <li>Location services</li>
+          <li>Contacts or Calendars</li>
+          <li>Push or local Notifications</li>
+          <li>Motion &amp; Fitness history permission (<code>NSMotionUsageDescription</code>)</li>
+          <li>App Tracking Transparency (ATT)</li>
+        </ul>
+
+        <h2>4. Offline Pack Sharing Links (<code>cuepass://pack</code>)</h2>
+        <p>Custom word packs can be shared via local <code>cuepass://pack?v=1&amp;d=...</code> links. The app compresses and encodes the pack payload directly on your device using zlib and Base64URL — no server upload, remote fetch, or cloud link shortener is involved. Incoming links are strictly validated (scheme, version, size, decompression cap, and entry limits) on your device before importing, and malformed payloads are rejected locally without crashing.</p>
+
+        <h2>5. User-Initiated External Actions</h2>
+        <p>CuePass performs external actions only when you explicitly tap a control:</p>
+        <ul>
+          <li><strong>Share Summary Poster or Pack Link:</strong> Invokes the standard iOS share sheet. You decide whether and where to share.</li>
+          <li><strong>More Apps:</strong> Displays a static local catalog of other apps by WHA CHAN with no background network requests. Tapping an entry opens the Apple App Store.</li>
+          <li><strong>Support Emails:</strong> Sent only if you actively email us via your mail app. Your email address and message are used solely to respond to your inquiry and are never sold or shared.</li>
+        </ul>
+
+        <h2>6. Free v1.0.0 Release (No In-App Purchases)</h2>
+        <p>CuePass v1.0.0 contains <strong>no</strong> in-app purchases, <strong>no</strong> subscriptions, and <strong>no</strong> paywall. All 10 built-in word packs per language, custom pack editing, and offline link sharing are completely unlocked and free to use in v1.0.0.</p>
+
+        <h2>7. Children's Privacy</h2>
+        <p>CuePass collects no personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
+
+        <h2>8. Policy Updates &amp; Contact</h2>
+        <p>We may update this Privacy Policy to reflect future releases or legal requirements, revising the effective date above. For privacy inquiries, please contact:</p>
+        <ul>
+          <li><strong>Developer:</strong> WHA CHAN</li>
+          <li><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+        </ul>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">CUEPASS · 传机派对</span>
+        <h1>隐私政策</h1>
+        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0.0 &middot; 应用：CuePass / 传机派对（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.cuepass</code> &middot; 开发者：WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>不收集用户数据：</strong>CuePass（传机派对）是一款纯离线运行的同机传递聚会桌游应用，内置潜伏词局、同频表盘与体感/禁语快答三大玩法。全部内置词包、自定义词包、对局记录与偏好设置均仅保存在您的设备本地。本应用无需注册账号、不设开发者服务器、零广告、零追踪、v1.0.0 零应用内购买，且不请求任何敏感系统权限。
+        </div>
+
+        <h2>1. 纯离线架构与本地存储</h2>
+        <p>CuePass（传机派对）完全在您的 iPhone 本地运行，不设任何开发者后端或云端服务：</p>
+        <ul>
+          <li><strong>内置词包：</strong>全部 60 个主题词包（6 种语言，每种语言 10 个词包共 360 张卡牌）均随应用内置，全程无需联网即可浏览和游玩。</li>
+          <li><strong>本地数据存储（SwiftData 与 UserDefaults）：</strong>您创建的自定义词包、已抽卡牌记录、已完成对局统计、词包语言及触觉/音效开关均仅通过 Apple SwiftData 与标准 <code>UserDefaults</code>（已在 <code>PrivacyInfo.xcprivacy</code> 中声明 <code>CA92.1</code>）保存在设备本地，绝不上传至任何服务器。</li>
+          <li><strong>清除本地数据：</strong>您可在设置中重置已用卡牌记录、删除单个自定义词包，或直接卸载本应用以永久清除全部本地数据。</li>
+        </ul>
+
+        <h2>2. 不收集数据与零追踪</h2>
+        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <ul>
+          <li><strong>零账号注册：</strong>无需登录，不要求也不收集姓名、电子邮箱或手机号。</li>
+          <li><strong>零云端上传：</strong>对局过程、自定义词包、局内输入的玩家昵称、设备标识符或诊断信息均不会上传至任何外部服务器。</li>
+          <li><strong>零广告、零统计、零追踪：</strong>本应用不含任何第三方广告 SDK、行为分析 SDK、崩溃上报 SDK 或第三方依赖库，不使用 IDFA，不请求 ATT（应用追踪透明度）追踪权限。</li>
+        </ul>
+
+        <h2>3. 重力感应与零敏感系统权限</h2>
+        <p>在体感快答回合中，CuePass 仅在内存中通过 Apple <code>CoreMotion</code> 读取实时设备重力方向，用于识别前倾（答对）与后仰（跳过）动作。相关传感器数值不会被记录、保存或上传，且不触发任何 iOS 系统权限弹窗；界面同时提供大尺寸屏幕按钮作为兜底操作。</p>
+        <p>CuePass v1.0.0 不声明、不请求任何敏感系统权限，包括但不限于：</p>
+        <ul>
+          <li>相机与麦克风权限</li>
+          <li>相册权限（读写均不请求）</li>
+          <li>定位权限</li>
+          <li>通讯录与日历权限</li>
+          <li>推送或本地通知权限</li>
+          <li>运动与健身历史权限（无 <code>NSMotionUsageDescription</code>）</li>
+          <li>应用追踪透明度（ATT）权限</li>
+        </ul>
+
+        <h2>4. 离线词包分享链接（<code>cuepass://pack</code>）</h2>
+        <p>自定义词包通过本地 <code>cuepass://pack?v=1&amp;d=...</code> 链接分享。应用直接在设备本地使用 zlib 压缩与 Base64URL 编码生成或解析词包数据，不经过任何中转服务器或云端短链服务。导入时会在本地严格校验协议头、版本号、负载体积、解压上限与词条约束，异常链接将被安全拒绝而不会崩溃。</p>
+
+        <h2>5. 用户主动触发的外部操作</h2>
+        <p>仅在您明确点击相关入口时，应用才会调用以下系统或外部功能：</p>
+        <ul>
+          <li><strong>分享战绩海报或词包链接：</strong>调用 iOS 系统分享面板，是否发送及发送对象完全由您决定。</li>
+          <li><strong>更多作品：</strong>展示内置的同开发者静态应用列表，无后台联网请求；仅在您点击某项时跳转至 Apple App Store。</li>
+          <li><strong>支持邮件：</strong>仅在您主动通过邮件客户端向我们发信时产生。您的邮箱地址与内容仅用于回复您的咨询，绝不出售或共享给第三方。</li>
+        </ul>
+
+        <h2>6. v1.0.0 纯净无内购说明</h2>
+        <p>CuePass（传机派对）v1.0.0 版本<strong>不包含任何应用内购买、订阅收费项或付费墙</strong>，全部语种内置词包、自定义词包编辑与离线链接分享均完全开放免费使用。</p>
+
+        <h2>7. 儿童隐私</h2>
+        <p>CuePass 不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
+
+        <h2>8. 政策更新与联系方式</h2>
+        <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如对本隐私政策有疑问，请联系：</p>
+        <ul>
+          <li><strong>开发者：</strong>WHA CHAN</li>
+          <li><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+        </ul>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; CuePass</span>
+        <span>
+          <a href="./CuePass-terms.html">Terms of Use / 使用条款</a> &middot;
+          <a href="./CuePass-support.html">Support / 支持</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '隐私政策 — CuePass（传机派对）' : 'Privacy Policy — CuePass';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>
