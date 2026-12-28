@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Support — LifeLoop</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --border: rgba(32, 61, 72, 0.14);
+      --text: #1a2128;
+      --body: #3c464f;
+      --muted: #5d6a75;
+      --accent: #203d48;
+      --accent-soft: rgba(32, 61, 72, 0.10);
+      --note-bg: rgba(32, 61, 72, 0.05);
+      --ok-bg: rgba(20, 94, 64, 0.08);
+      --ok-border: #156243;
+      --surface-alt: rgba(32, 61, 72, 0.03);
+      --code-bg: rgba(32, 61, 72, 0.07);
+      --shadow: 0 4px 18px rgba(26, 33, 40, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141923;
+        --card: #1e2533;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #f3f0e8;
+        --body: #d3dbe5;
+        --muted: #a9b4c4;
+        --accent: #6bb0c2;
+        --accent-soft: rgba(107, 176, 194, 0.15);
+        --note-bg: rgba(107, 176, 194, 0.09);
+        --ok-bg: rgba(95, 209, 158, 0.11);
+        --ok-border: #5fd19e;
+        --surface-alt: rgba(255, 255, 255, 0.04);
+        --code-bg: rgba(255, 255, 255, 0.09);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .lang-btn.active { color: #141923; }
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 26px 0 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .feature-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .feature-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .feature-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    details.faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item .faq-body {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .contact-box {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .contact-box p { margin: 0 0 6px; font-size: 14.5px; }
+    .contact-box p:last-child { margin-bottom: 0; }
+    .app-meta {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 620px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 21px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="LifeLoop Navigation">
+          <a href="./LifeLoop-privacy.html">Privacy Policy / 隐私政策</a>
+          <a href="./LifeLoop-terms.html">Terms of Use / 使用条款</a>
+          <a href="./LifeLoop-support.html" class="active">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">LIFELOOP &middot; iOS (iPhone) v1.0</span>
+        <h1>LifeLoop Support</h1>
+        <p class="subtitle">An offline journal-style life choice simulation with 5 scenarios, 15 legacy talents, 30 achievements, and 126 branching events.</p>
+
+        <div class="callout-ok">
+          <strong>Offline, Free &amp; Private:</strong> LifeLoop v1.0 (<code>com.whachan.lifeloop</code>) requires no account, contains no ads, no trackers, no in-app purchases, and requests no sensitive permissions. All progress is stored locally on your device via Apple SwiftData and UserDefaults.
+        </div>
+
+        <h2>Core Features</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>5 Life Scenarios &amp; Talents</h3>
+            <p>Choose from Modern Everyday, Tech Founder, Global Nomad, Imperial Scholar, or Orbital Pioneer, then pick 3 of 5 drawn starter talents to shape every run.</p>
+          </div>
+          <div class="feature-card">
+            <h3>126 Branching Events &amp; Rewind</h3>
+            <p>Advance year by year across a crisp paper-styled timeline, weigh meaningful choices, and use up to 2 free one-year rewinds per life to reconsider key turns.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Legacy Hall &amp; Achievements</h3>
+            <p>Carry legacy points into future lives to unlock additional talents from the catalog of 15 and collect 30 milestones across health, intellect, charm, happiness, and careers.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Epitaph Poster &amp; Seed Links</h3>
+            <p>Generate a 9:16 epitaph summary card to share through the iOS share sheet, or open a deterministic <code>lifeloop://seed?s=42&amp;p=modern_ordinary</code> link for a same-seed challenge.</p>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details class="faq-item" open>
+          <summary>Does LifeLoop require an internet connection?</summary>
+          <div class="faq-body">
+            <p>No. All 5 scenarios, 126 events across 6 languages, talents, achievements, and deterministic seed runs are bundled inside the app. You can play completely offline anywhere.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where are my saved lives, legacy points, and settings stored?</summary>
+          <div class="faq-body">
+            <p>All active runs, archived epitaphs, legacy points, unlocked talents, achievements, and preferences are stored strictly on your device using Apple SwiftData and UserDefaults. There is no account sign-in and no developer cloud server. Uninstalling the app permanently clears all local records.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do Seed Challenge links work?</summary>
+          <div class="faq-body">
+            <p>A seed link such as <code>lifeloop://seed?s=42&amp;p=modern_ordinary</code> encodes a numeric seed (<code>s</code>) and scenario ID (<code>p</code>). Opening it launches the exact same offline starting conditions and event sequence locally on your device. If you already have an active run, LifeLoop asks before replacing it.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are there any in-app purchases or ads in v1.0?</summary>
+          <div class="faq-body">
+            <p>No. LifeLoop v1.0 is completely free with no advertisements, no tracking SDKs, no in-app purchases, and no subscriptions. If future versions introduce optional purchases, they will be handled exclusively through the Apple App Store.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which languages and devices are supported?</summary>
+          <div class="faq-body">
+            <p>LifeLoop v1.0 is designed for iPhone running iOS 17.0 or later, with full UI and narrative content in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish. You can switch content language and Paper Light / Midnight Dark appearance anytime in Settings.</p>
+          </div>
+        </details>
+
+        <h2>Contact Support</h2>
+        <div class="contact-box">
+          <p>If you encounter a narrative typo, display issue, or have feedback to share, please email us:</p>
+          <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com?subject=LifeLoop%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=LifeLoop%20Support">ChanWha1990@gmail.com</a> (also valid for support inquiries and App Review correspondence)</p>
+          <p><strong>Developer:</strong> WHA CHAN &middot; <strong>Bundle ID:</strong> <code>com.whachan.lifeloop</code></p>
+        </div>
+        <p class="app-meta">When reporting an issue, please include your app version, iOS version, device model, content language, and the scenario or seed link if relevant.</p>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">LIFELOOP · 人生重开录 · iOS（iPhone） v1.0</span>
+        <h1>人生重开录 支持与帮助</h1>
+        <p class="subtitle">纯离线手账风文字人生抉择模拟 &mdash; 内置 5 套剧本、15 项传承天赋、30 项成就与 126 个分支事件。</p>
+
+        <div class="callout-ok">
+          <strong>纯离线、免费且保护隐私：</strong>LifeLoop（人生重开录）v1.0（<code>com.whachan.lifeloop</code>）无需注册登录，零广告、零追踪、零内购、零敏感系统权限。全部存档与设置仅通过 Apple SwiftData 与 UserDefaults 保存在设备本地。
+        </div>
+
+        <h2>核心玩法一览</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>5 套剧本与天赋组合</h3>
+            <p>可选“现代普通人、硬核科技创业家、全球数字游民、古风科举世家、星际开拓纪元”5 套剧本，每次开局从抽出的 5 项天赋中选择 3 项开启不同人生起点。</p>
+          </div>
+          <div class="feature-card">
+            <h3>126 个分支事件与时光倒流</h3>
+            <p>在暖米纸感时间轴中逐年推进，面临关键人生分支做出抉择；每局赠送 2 次免费“时光倒流”回退一年重新选择。</p>
+          </div>
+          <div class="feature-card">
+            <h3>家族传承馆与成就</h3>
+            <p>结算后累积传承点解锁全部 15 项天赋，并在人生轨迹中收集 30 项成就，记录更高人生评分与多种结局。</p>
+          </div>
+          <div class="feature-card">
+            <h3>9:16 墓志铭海报与同命挑战</h3>
+            <p>通过 iOS 系统分享面板导出 9:16 墓志铭战绩卡片，或打开 <code>lifeloop://seed?s=42&amp;p=modern_ordinary</code> 链接体验相同随机种子的命运。</p>
+          </div>
+        </div>
+
+        <h2>常见问题</h2>
+
+        <details class="faq-item" open>
+          <summary>游玩人生重开录需要联网吗？</summary>
+          <div class="faq-body">
+            <p>不需要。5 套剧本、6 种语言的 126 个分支事件、天赋、成就与同命种子演算均内置在应用中，飞行模式、地铁或无网络环境下均可畅玩。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>我的存档、传承点和设置保存在哪里？</summary>
+          <div class="faq-body">
+            <p>全部进行中时间轴、已完结墓志铭、传承点、已解锁天赋、成就与偏好设置均仅通过 Apple SwiftData 与 UserDefaults 保存在您的设备本地，不设账号系统或开发者云端服务器。卸载应用后本地记录将被清除。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>同命挑战链接如何使用？</summary>
+          <div class="faq-body">
+            <p>同命挑战链接格式为 <code>lifeloop://seed?s=42&amp;p=modern_ordinary</code>，其中 <code>s</code> 为数字种子，<code>p</code> 为剧本标识。打开链接即可在本地以相同种子与剧本开局；若当前仍有未完结人生，应用会先弹出确认提示避免误覆盖。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>v1.0 版本是否有广告或内购？</summary>
+          <div class="faq-body">
+            <p>没有。LifeLoop（人生重开录）v1.0 版本免费使用，不包含广告、统计追踪 SDK、应用内购买或付费订阅。若后续版本推出可选内购，将统一通过 Apple App Store 处理。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>支持哪些设备与语言？</summary>
+          <div class="faq-body">
+            <p>LifeLoop v1.0 面向运行 iOS 17.0 及更高版本的 iPhone，完整支持简体中文、繁体中文、英文、日文、韩文与西班牙文界面与剧本内容，可在“设置”中随时切换内容语言与浅色/深色外观。</p>
+          </div>
+        </details>
+
+        <h2>联系支持</h2>
+        <div class="contact-box">
+          <p>如您遇到文案瑕疵、显示问题或有任何建议，欢迎发邮件联系我们：</p>
+          <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com?subject=LifeLoop%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=LifeLoop%20Support">ChanWha1990@gmail.com</a>（同样有效，可用于支持反馈与审核沟通）</p>
+          <p><strong>开发者：</strong>WHA CHAN &middot; <strong>Bundle ID：</strong><code>com.whachan.lifeloop</code></p>
+        </div>
+        <p class="app-meta">反馈问题时，如能附上应用版本、iOS 系统版本、设备型号、当前语言以及对应剧本或种子链接，将有助于更快排查。</p>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; LifeLoop</span>
+        <span>
+          <a href="./LifeLoop-privacy.html">Privacy Policy / 隐私政策</a> &middot;
+          <a href="./LifeLoop-terms.html">Terms of Use / 使用条款</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '支持与帮助 — LifeLoop（人生重开录）' : 'Support — LifeLoop';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>

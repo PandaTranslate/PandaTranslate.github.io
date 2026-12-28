@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — LifeLoop</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --border: rgba(32, 61, 72, 0.14);
+      --text: #1a2128;
+      --body: #3c464f;
+      --muted: #5d6a75;
+      --accent: #203d48;
+      --accent-soft: rgba(32, 61, 72, 0.10);
+      --note-bg: rgba(32, 61, 72, 0.05);
+      --ok-bg: rgba(20, 94, 64, 0.08);
+      --ok-border: #156243;
+      --code-bg: rgba(32, 61, 72, 0.07);
+      --shadow: 0 4px 18px rgba(26, 33, 40, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141923;
+        --card: #1e2533;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #f3f0e8;
+        --body: #d3dbe5;
+        --muted: #a9b4c4;
+        --accent: #6bb0c2;
+        --accent-soft: rgba(107, 176, 194, 0.15);
+        --note-bg: rgba(107, 176, 194, 0.09);
+        --ok-bg: rgba(95, 209, 158, 0.11);
+        --ok-border: #5fd19e;
+        --code-bg: rgba(255, 255, 255, 0.09);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .lang-btn.active { color: #141923; }
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="LifeLoop Legal Navigation">
+          <a href="./LifeLoop-privacy.html" class="active">Privacy Policy / 隐私政策</a>
+          <a href="./LifeLoop-terms.html">Terms of Use / 使用条款</a>
+          <a href="./LifeLoop-support.html">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">LIFELOOP</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0 &middot; App: LifeLoop (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.lifeloop</code> &middot; Developer: WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>Data Not Collected:</strong> LifeLoop is a fully offline text-based life choice simulation app. All scenarios, branching events, legacy talents, achievements, and seed challenges run locally on your device. All progress and preferences are stored strictly on your device using Apple SwiftData and UserDefaults. We require no account, operate no cloud servers, collect zero personal data, request zero sensitive permissions, include zero advertising or analytics SDKs, and do not track you across apps or websites.
+        </div>
+
+        <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
+        <p>LifeLoop operates completely offline without developer-operated backend or cloud servers:</p>
+        <ul>
+          <li><strong>On-Device Simulation Engine:</strong> All 5 life scenarios, 15 legacy talents, 30 achievements, and 126 branching events across 6 languages are bundled inside the app and simulated deterministically on your device. No internet connection is required to play.</li>
+          <li><strong>Local Data Storage (SwiftData &amp; UserDefaults):</strong> Your active timeline state, completed life summaries, legacy points, unlocked talents, achievements, and settings (content language, appearance mode, and haptic feedback) are stored exclusively on your device via Apple's SwiftData framework and local UserDefaults (declared under PrivacyInfo reason <code>CA92.1</code>). Nothing is uploaded to our servers or synced to a developer cloud.</li>
+          <li><strong>Deleting Your Data:</strong> Because all data resides solely on your device, uninstalling LifeLoop permanently removes all locally stored life histories, legacy progress, and preferences.</li>
+        </ul>
+
+        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
+        <p>In alignment with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <ul>
+          <li><strong>No Account Registration:</strong> You do not need to create an account, sign in, or provide an email address, phone number, or name to use LifeLoop.</li>
+          <li><strong>Zero Cloud Uploads:</strong> LifeLoop never uploads story choices, gameplay progress, identifiers, or device diagnostics to any external server.</li>
+          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> LifeLoop contains zero third-party advertising networks, zero behavioral analytics or crash-reporting SDKs, zero third-party dependencies, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
+        </ul>
+
+        <h2>3. Zero Sensitive System Permissions</h2>
+        <p>LifeLoop v1.0 does not request or access any sensitive iOS system permissions. Specifically, it does <strong>not</strong> request:</p>
+        <ul>
+          <li>Location services</li>
+          <li>Camera or Microphone</li>
+          <li>Photo Library (read or write)</li>
+          <li>Contacts or Calendars</li>
+          <li>Push or local Notifications</li>
+          <li>App Tracking Transparency (ATT)</li>
+        </ul>
+
+        <h2>4. User-Initiated External Actions</h2>
+        <p>LifeLoop initiates external actions only when you explicitly tap a link, share control, or seed challenge URL:</p>
+        <ul>
+          <li><strong>Epitaph Poster &amp; Seed Challenge Sharing:</strong> Tapping Share renders a 9:16 epitaph summary card locally and invokes the standard iOS share sheet with optional text or a deterministic <code>lifeloop://seed?s=...&amp;p=...</code> link. You control if and where you share it.</li>
+          <li><strong>Incoming Seed Links:</strong> Opening a <code>lifeloop://seed</code> URL parses only the numeric seed and scenario identifier locally on your device to start a matching offline run, without contacting any server.</li>
+          <li><strong>More Apps &amp; Support Links:</strong> Opening "More Apps" displays a static local list of other apps from WHA CHAN; tapping an item opens the Apple App Store on your device. Support emails are sent only if you explicitly choose to contact us using your email app.</li>
+        </ul>
+
+        <h2>5. In-App Purchases &amp; Future Versions</h2>
+        <p>LifeLoop v1.0 contains <strong>no</strong> in-app purchases, <strong>no</strong> paid subscriptions, and <strong>no</strong> paywall. All 5 scenarios, 15 legacy talents, 30 achievements, and gameplay features available in v1.0 are completely free.</p>
+        <p>If future versions introduce optional in-app purchases or subscriptions, all transactions will be processed exclusively by Apple through the App Store (StoreKit). WHA CHAN will never receive or store your payment card or billing details, and this Privacy Policy will be updated accordingly before such features are released.</p>
+
+        <h2>6. Children's Privacy</h2>
+        <p>LifeLoop does not collect personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
+
+        <h2>7. Policy Updates &amp; Contact</h2>
+        <p>We may update this Privacy Policy to reflect future app updates or legal requirements, and will update the effective date above accordingly. For any privacy questions, please contact:</p>
+        <ul>
+          <li><strong>Developer:</strong> WHA CHAN</li>
+          <li><strong>Contact Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        </ul>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">LIFELOOP · 人生重开录</span>
+        <h1>隐私政策</h1>
+        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0 &middot; 应用：LifeLoop / 人生重开录（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.lifeloop</code> &middot; 开发者：WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>不收集用户数据：</strong>LifeLoop（人生重开录）是一款纯离线运行的文字人生抉择模拟应用。全部剧本、分支事件、传承天赋、成就与同命挑战均在设备本地运行，全部存档与偏好设置仅通过 Apple SwiftData 与 UserDefaults 保存在您的设备本地。本应用无需注册账号、不设开发者云端服务器、不上传任何数据、不请求任何敏感系统权限、不含任何广告或统计追踪 SDK，也不进行跨应用追踪。
+        </div>
+
+        <h2>1. 纯离线运行与本地存储</h2>
+        <p>LifeLoop（人生重开录）完全在您的设备本地运行，不设任何开发者后端或云端服务器：</p>
+        <ul>
+          <li><strong>设备端模拟引擎：</strong>内置 5 套人生剧本、15 项传承天赋、30 项成就以及 6 种语言的 126 个分支事件，均随安装包本地携带并在设备端确定性演算，全程无需联网。</li>
+          <li><strong>本地数据存储（SwiftData 与 UserDefaults）：</strong>您进行中的人生时间轴、已完结的墓志铭归档、传承点、已解锁天赋、成就及偏好设置（内容语言、外观模式与触觉反馈）均仅通过 Apple SwiftData 与本地 UserDefaults（PrivacyInfo 已按 <code>CA92.1</code> 声明）保存在您的设备本地，绝不上传至任何服务器或开发者云端。</li>
+          <li><strong>清除本地数据：</strong>由于所有数据仅存储在您的设备本地，直接卸载本应用即可永久清除全部本地存档、传承记录与偏好设置。</li>
+        </ul>
+
+        <h2>2. 不收集数据与零追踪</h2>
+        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <ul>
+          <li><strong>零账号注册：</strong>使用 LifeLoop（人生重开录）无需注册账号，无需登录，无需提供姓名、邮箱或手机号。</li>
+          <li><strong>零云端上传：</strong>本应用不会向任何外部服务器上传您的抉择记录、游玩进度、设备标识符或诊断日志。</li>
+          <li><strong>零广告与零追踪：</strong>本应用不包含任何第三方广告 SDK、行为统计 SDK、崩溃上报追踪器或第三方依赖库，不请求 ATT（应用追踪透明度）权限，也不获取或使用 IDFA。</li>
+        </ul>
+
+        <h2>3. 零敏感系统权限</h2>
+        <p>LifeLoop（人生重开录）v1.0 不请求、不访问任何敏感 iOS 系统权限，包括但不限于：</p>
+        <ul>
+          <li>定位权限</li>
+          <li>相机与麦克风权限</li>
+          <li>相册权限（读写均不请求）</li>
+          <li>通讯录与日历权限</li>
+          <li>推送或本地通知权限</li>
+          <li>应用追踪透明度（ATT）权限</li>
+        </ul>
+
+        <h2>4. 用户主动触发的外部操作</h2>
+        <p>仅在您明确点击相关入口或同命挑战链接时，本应用才会执行以下操作：</p>
+        <ul>
+          <li><strong>墓志铭海报与挑战链接分享：</strong>点击“分享”将在本地渲染 9:16 墓志铭卡片，并调用 iOS 系统分享面板分享图片、文字摘要或 <code>lifeloop://seed?s=...&amp;p=...</code> 确定性挑战链接，是否发送及发送对象完全由您控制。</li>
+          <li><strong>打开同命挑战链接：</strong>通过 <code>lifeloop://seed</code> 链接唤起应用时，仅在本地解析数字种子与剧本标识以开启同局模拟，不发起任何网络请求。</li>
+          <li><strong>更多作品与支持邮件：</strong>点击“更多作品”仅展示内置的静态同开发者应用列表，无后台联网拉取；仅在您点击具体条目时才跳转到 Apple App Store。支持邮件仅在您主动通过邮件应用发信时产生，您的邮箱与内容仅用于回复支持咨询。</li>
+        </ul>
+
+        <h2>5. 无内购说明与后续版本变更</h2>
+        <p>LifeLoop（人生重开录）v1.0 版本<strong>不包含任何应用内购买、订阅收费项或付费墙</strong>，当前版本的 5 套剧本、15 项传承天赋、30 项成就及全部玩法均免费体验。</p>
+        <p>若后续版本引入可选的应用内购买或自动续费订阅功能，相关交易将统一由 Apple App Store（StoreKit）处理，开发者不会接收或保存您的银行卡号或账单信息，本隐私政策亦会在新功能上线时同步更新。</p>
+
+        <h2>6. 儿童隐私</h2>
+        <p>LifeLoop（人生重开录）不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
+
+        <h2>7. 政策更新与联系方式</h2>
+        <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如您对本隐私政策有任何疑问，请联系：</p>
+        <ul>
+          <li><strong>开发者：</strong>WHA CHAN</li>
+          <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+        </ul>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; LifeLoop</span>
+        <span>
+          <a href="./LifeLoop-terms.html">Terms of Use / 使用条款</a> &middot;
+          <a href="./LifeLoop-support.html">Support / 支持</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '隐私政策 — LifeLoop（人生重开录）' : 'Privacy Policy — LifeLoop';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>
