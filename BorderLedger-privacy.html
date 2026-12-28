@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — BorderLedger</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --border: rgba(16, 24, 40, 0.10);
+      --text: #101828;
+      --body: #344054;
+      --muted: #667085;
+      --accent: #1b3b6f;
+      --accent-soft: #e8eef8;
+      --gold: #8a631b;
+      --note-bg: rgba(27, 59, 111, 0.05);
+      --ok-bg: rgba(18, 122, 77, 0.08);
+      --ok-border: #127a4d;
+      --code-bg: rgba(16, 24, 40, 0.06);
+      --shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e141b;
+        --card: #161f29;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f2f5f9;
+        --body: #d0dae5;
+        --muted: #98a8bc;
+        --accent: #90b4fa;
+        --accent-soft: #1d2f4d;
+        --gold: #e3c57e;
+        --note-bg: rgba(144, 180, 250, 0.08);
+        --ok-bg: rgba(74, 222, 149, 0.10);
+        --ok-border: #4ade95;
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active { color: var(--accent); background: var(--accent-soft); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .lang-btn.active { color: #0e141b; }
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 23px; font-weight: 700; color: var(--text); margin: 0 0 6px; line-height: 1.3; }
+    .meta { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+    h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    a { color: var(--accent); text-decoration: none; word-break: break-word; }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="BorderLedger Legal Navigation">
+          <a href="./BorderLedger-privacy.html" class="active">Privacy Policy / 隐私政策</a>
+          <a href="./BorderLedger-terms.html">Terms of Use / 使用条款</a>
+          <a href="./BorderLedger-support.html">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">BORDERLEDGER</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0 &middot; App: BorderLedger (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.borderledger</code> &middot; Developer: WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>Data Not Collected:</strong> BorderLedger is a 100% offline personal residency and travel-day ledger app. All trip entries, tracked rules, document deadline notes, compliance calculations, and exported files remain strictly on your device. We operate no servers or cloud backend, require no account, show no ads, include zero tracking SDKs, and transmit zero personal data off your device.
+        </div>
+
+        <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
+        <p>BorderLedger runs completely locally on your iPhone with no developer-operated backend or cloud synchronization:</p>
+        <ul>
+          <li><strong>Local Data Storage:</strong> Your travel logs, custom and preset rules, home country/region baseline, document expiration reminders, and interface preferences are stored strictly on your device and in the shared on-device App Group container (<code>group.com.whachan.borderledger</code>) solely so the BorderLedger Home Screen Widget can display your pinned rule status.</li>
+          <li><strong>Standard API Usage:</strong> BorderLedger uses <code>UserDefaults</code> strictly for app preferences and widget snapshot metadata (declared under reason <code>CA92.1</code> in <code>PrivacyInfo.xcprivacy</code>, with <code>NSPrivacyTracking = false</code>).</li>
+          <li><strong>Deleting Your Data:</strong> You may delete individual trips, rules, or document reminders inside the app at any time, or uninstall BorderLedger to permanently remove all locally stored records.</li>
+        </ul>
+
+        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
+        <p>Consistent with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <ul>
+          <li><strong>No Account Required:</strong> No registration, login, email address, phone number, or user identity is requested or stored.</li>
+          <li><strong>Zero Cloud Uploads:</strong> Your travel history, countries/regions visited, passport or visa deadlines, GPS coordinates, photos, CSV imports, JSON backups, and audit PDFs are never uploaded to external servers.</li>
+          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> BorderLedger contains zero advertising networks, zero analytics or crash-reporting SDKs, zero third-party cloud APIs, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
+        </ul>
+
+        <h2>3. On-Device Permissions (Only When You Tap)</h2>
+        <p>BorderLedger triggers <strong>zero</strong> permission prompts on cold launch. Optional permissions are requested strictly when you actively tap the corresponding feature:</p>
+        <ul>
+          <li><strong>Photo Library (<code>NSPhotoLibraryUsageDescription</code>):</strong> Requested only when you tap <em>Scan Photos</em> to backfill draft trips. BorderLedger reads photo capture timestamps and EXIF GPS metadata strictly in memory on your device to propose country/region stay drafts. Actual image pixels are never copied or uploaded, and GPS coordinates are resolved offline against bundled Public Domain Natural Earth polygons (never sent to any geocoding server).</li>
+          <li><strong>Location When In Use (<code>NSLocationWhenInUseUsageDescription</code>):</strong> Requested only when you tap <em>Check In</em> for a one-time foreground location fix. The coordinates are matched offline on your device to identify the country/region and discarded immediately after forming the check-in entry. BorderLedger never requests Always/background location, never tracks location continuously, and never calls online reverse-geocoding services (no <code>CLGeocoder</code>).</li>
+        </ul>
+        <p>BorderLedger v1.0 does <strong>not</strong> request Camera, Microphone, Contacts, Calendars, Health, Motion, Background Location, or ATT permissions.</p>
+
+        <h2>4. Offline Exports &amp; Backups</h2>
+        <p>All exports generated by BorderLedger — including Audit Report PDFs, RFC-4180 CSV trip logs, and JSON backup files — are created locally on your device. They leave your device only if you explicitly choose a destination through the standard iOS share sheet or Files document picker.</p>
+
+        <h2>5. Free v1.0 Release</h2>
+        <p>BorderLedger v1.0 is completely free to use with no subscriptions, no ads, and no in-app purchases.</p>
+
+        <h2>6. Children's Privacy</h2>
+        <p>BorderLedger collects no personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
+
+        <h2>7. Policy Updates &amp; Contact</h2>
+        <p>We may update this Privacy Policy for future releases or legal requirements and revise the effective date above. For privacy inquiries, please contact:</p>
+        <ul>
+          <li><strong>Developer:</strong> WHA CHAN</li>
+          <li><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+        </ul>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">BORDERLEDGER · 居境账本</span>
+        <h1>隐私政策</h1>
+        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0 &middot; 应用：BorderLedger / 居境账本（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.borderledger</code> &middot; 开发者：WHA CHAN</p>
+
+        <div class="callout-ok">
+          <strong>不收集用户数据：</strong>BorderLedger（居境账本）是一款 100% 离线运行的个人居留与出行天数记录工具。所有行程记录、跟踪规则、证件到期提醒、天数计算结果与导出文件均仅保存在您的设备本地。我们不运营任何服务器或云端后端、无需注册账号、零广告、零追踪 SDK、不将任何个人数据传出您的设备。
+        </div>
+
+        <h2>1. 纯离线架构与本地存储</h2>
+        <p>BorderLedger（居境账本）完全在您的 iPhone 本地运行，不设任何开发者后端或云端同步服务：</p>
+        <ul>
+          <li><strong>本地数据存储：</strong>您的行程日志、预设与自定义规则、常驻国家/地区基线、证件到期提醒与界面偏好均仅保存在本机，并通过设备本地 App Group 容器（<code>group.com.whachan.borderledger</code>）仅用于向桌面小组件同步已置顶规则的状态摘要。</li>
+          <li><strong>系统标准 API 声明：</strong>应用仅将 <code>UserDefaults</code> 用于本地偏好与小组件快照元数据（已在 <code>PrivacyInfo.xcprivacy</code> 中声明原因代码 <code>CA92.1</code>，且 <code>NSPrivacyTracking = false</code>）。</li>
+          <li><strong>清除本地数据：</strong>您可随时在应用内删除单条行程、规则或证件提醒，或直接卸载 BorderLedger 以永久清除全部本地记录。</li>
+        </ul>
+
+        <h2>2. 不收集数据与零追踪</h2>
+        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <ul>
+          <li><strong>零账号注册：</strong>不要求登录，不收集姓名、电子邮箱、手机号或任何账号凭证。</li>
+          <li><strong>零云端上传：</strong>您的行程历史、到访国家/地区、证件到期日、GPS 坐标、相册照片、CSV 导入内容、JSON 备份及审计级 PDF 报告均不会上传至任何外部服务器。</li>
+          <li><strong>零广告、零分析、零追踪：</strong>不含任何广告网络、行为分析 SDK、崩溃上报 SDK 或第三方云端接口，不使用 IDFA，不请求 ATT（应用追踪透明度）权限。</li>
+        </ul>
+
+        <h2>3. 端侧按需权限（仅在您主动点击时请求）</h2>
+        <p>BorderLedger 冷启动时<strong>零权限弹窗</strong>。以下可选权限仅在您明确点击对应功能按钮时才会触发：</p>
+        <ul>
+          <li><strong>相册读取权限（<code>NSPhotoLibraryUsageDescription</code>）：</strong>仅当您主动点击<em>扫描相册</em>以回溯生成行程草稿时请求。应用仅在设备内存中读取照片拍摄时间与 EXIF GPS 元数据，并通过内置公有领域 Natural Earth 离线地理边界匹配国家/地区。应用不会复制或上传任何照片内容，也不会向在线地理编码服务发送坐标。</li>
+          <li><strong>使用期间定位权限（<code>NSLocationWhenInUseUsageDescription</code>）：</strong>仅当您主动点击<em>定位打卡</em>时发起一次前台单次定位。坐标仅在端侧与离线边界库匹配以识别当前国家/地区，生成打卡记录后即行丢弃。应用不请求始终/后台定位、不进行持续位置追踪，也不调用任何在线逆地理编码服务（无 <code>CLGeocoder</code>）。</li>
+        </ul>
+        <p>BorderLedger v1.0 不请求相机、麦克风、通讯录、日历、健康、运动记录、后台定位或 ATT 追踪权限。</p>
+
+        <h2>4. 离线导出与本地备份</h2>
+        <p>应用生成的审计级 PDF 报告、RFC-4180 标准 CSV 行程表与 JSON 备份文件均在设备本地生成。仅当您主动通过 iOS 系统分享面板或文件选择器指定目标位置时，导出文件才会离开应用沙盒。</p>
+
+        <h2>5. v1.0 免费说明</h2>
+        <p>BorderLedger（居境账本）v1.0 完全免费使用，不含订阅、广告或应用内购买。</p>
+
+        <h2>6. 儿童隐私</h2>
+        <p>BorderLedger 不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
+
+        <h2>7. 政策更新与联系方式</h2>
+        <p>我们可能随版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如对本隐私政策有任何疑问，请联系：</p>
+        <ul>
+          <li><strong>开发者：</strong>WHA CHAN</li>
+          <li><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+        </ul>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; BorderLedger</span>
+        <span>
+          <a href="./BorderLedger-terms.html">Terms of Use / 使用条款</a> &middot;
+          <a href="./BorderLedger-support.html">Support / 支持</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '隐私政策 — BorderLedger（居境账本）' : 'Privacy Policy — BorderLedger';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>

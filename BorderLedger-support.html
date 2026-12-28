@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Support — BorderLedger</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --border: rgba(16, 24, 40, 0.10);
+      --text: #101828;
+      --body: #344054;
+      --muted: #667085;
+      --accent: #1b3b6f;
+      --accent-soft: #e8eef8;
+      --note-bg: rgba(27, 59, 111, 0.05);
+      --ok-bg: rgba(18, 122, 77, 0.08);
+      --ok-border: #127a4d;
+      --surface-alt: rgba(16, 24, 40, 0.03);
+      --code-bg: rgba(16, 24, 40, 0.06);
+      --shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e141b;
+        --card: #161f29;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f2f5f9;
+        --body: #d0dae5;
+        --muted: #98a8bc;
+        --accent: #90b4fa;
+        --accent-soft: #1d2f4d;
+        --note-bg: rgba(144, 180, 250, 0.08);
+        --ok-bg: rgba(74, 222, 149, 0.10);
+        --ok-border: #4ade95;
+        --surface-alt: rgba(255, 255, 255, 0.04);
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--note-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .top-nav a.active { color: var(--accent); background: var(--accent-soft); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .lang-btn.active { color: #0e141b; }
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 24px; font-weight: 700; color: var(--text); margin: 0 0 6px; line-height: 1.3; }
+    .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+    .callout-ok {
+      background: var(--ok-bg);
+      border-left: 3.5px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 26px 0 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 10px; }
+    ul { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      margin: 10px 0 14px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .feature-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .feature-card h3 { font-size: 14.5px; font-weight: 700; color: var(--text); margin: 0 0 6px; line-height: 1.35; }
+    .feature-card p { font-size: 13.5px; line-height: 1.55; margin: 0; }
+    details.faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item .faq-body {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .contact-box {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .contact-box p { margin: 0 0 6px; font-size: 14.5px; }
+    .contact-box p:last-child { margin-bottom: 0; }
+    .app-meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; word-break: break-word; }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 620px) { .feature-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 21px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main-container">
+      <div class="top-bar">
+        <nav class="top-nav" aria-label="BorderLedger Navigation">
+          <a href="./BorderLedger-privacy.html">Privacy Policy / 隐私政策</a>
+          <a href="./BorderLedger-terms.html">Terms of Use / 使用条款</a>
+          <a href="./BorderLedger-support.html" class="active">Support / 支持</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <article id="lang-en" class="lang-section active" lang="en">
+        <span class="brand-badge">BORDERLEDGER &middot; iOS (iPhone) v1.0</span>
+        <h1>BorderLedger Support</h1>
+        <p class="subtitle">Offline residency, visa-day, and tax-presence ledger for international travelers &mdash; built for accuracy and privacy.</p>
+
+        <div class="callout-ok">
+          <strong>Offline, Private &amp; Free:</strong> BorderLedger v1.0 (<code>com.whachan.borderledger</code>) stores all data exclusively on your device with zero account, zero cloud servers, zero ads, and zero in-app purchases.
+        </div>
+
+        <h2>Key Capabilities</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>18 Preset Rules + 2 Custom Modes</h3>
+            <p>Track Schengen 90/180, US SPT / GC / N-400, Canada PR / Citizenship, Australia PR / Citizenship / WHV 88, NZ PRV, UK ILR, Germany EU Blue Card, Ireland Citizenship, Portugal GV, HK PR, Japan PR, Singapore PR, Korea F-5, plus custom rolling/fixed tax and stay rules.</p>
+          </div>
+          <div class="feature-card">
+            <h3>On-Device EXIF Draft Backfill</h3>
+            <p>Scan photo capture dates and EXIF GPS metadata strictly on-device against bundled Public Domain Natural Earth country/region boundaries to review and confirm draft stays.</p>
+          </div>
+          <div class="feature-card">
+            <h3>What-If Simulator &amp; Annual Heatmap</h3>
+            <p>Preview how planned trips affect stay caps and cross-year weighted counts before booking, and inspect your year across a colorblind-conscious 12-month calendar heatmap.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Audit PDF, RFC-4180 CSV &amp; Widget</h3>
+            <p>Export clean single-page Audit PDF summaries, RFC-4180 CSV trip logs, and JSON backups locally, and pin a tracked rule to your Home Screen Widget.</p>
+          </div>
+        </div>
+
+        <h2>RFC-4180 CSV Import Format</h2>
+        <p>BorderLedger imports and exports standard UTF-8 RFC-4180 CSV files with the following header and column layout. Imported rows are added as <strong>drafts</strong> so you can review them before committing:</p>
+        <pre>country_code,start_date,end_date,status,note,tags
+US,2026-01-10,2026-01-20,confirmed,Business trip,
+AU,2026-02-01,2026-04-30,confirmed,Regional work,specifiedWork</pre>
+        <ul>
+          <li><code>country_code</code> (required): 2-letter uppercase ISO-3166-1 alpha-2 country/region code (e.g., <code>US</code>, <code>GB</code>, <code>DE</code>, <code>JP</code>).</li>
+          <li><code>start_date</code> (required): ISO date formatted as <code>YYYY-MM-DD</code>.</li>
+          <li><code>end_date</code> (optional): ISO date formatted as <code>YYYY-MM-DD</code>; must not precede <code>start_date</code>. Leave blank for an ongoing trip.</li>
+          <li><code>status</code> (optional): <code>confirmed</code> (default if blank), <code>draft</code>, or <code>planned</code>.</li>
+          <li><code>note</code> (optional): Free-text memo. Wrap values containing commas, quotes, or newlines in double quotes (escape literal quotes as <code>""</code>).</li>
+          <li><code>tags</code> (optional): Semicolon-separated tags (e.g., <code>specifiedWork</code> for Australia WHV 88).</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details class="faq-item" open>
+          <summary>Does BorderLedger send my trips, photos, or location to any server?</summary>
+          <div class="faq-body">
+            <p>No. BorderLedger has no backend or cloud account. Photo EXIF scanning and one-time <em>Check In</em> location matching run entirely offline against bundled Public Domain Natural Earth polygons. See our <a href="./BorderLedger-privacy.html">Privacy Policy</a> for full details.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why does the app ask for Photo Library or Location permission?</summary>
+          <div class="faq-body">
+            <p>Both permissions are completely optional and never requested at launch. Photo Library access is requested only when you tap <em>Scan Photos</em> to backfill draft trips, and Location (<em>When In Use</em>) is requested only when you tap <em>Check In</em> for a one-time foreground fix. You can also log trips manually or via CSV import without granting either permission.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I back up or transfer my records to a new iPhone?</summary>
+          <div class="faq-body">
+            <p>Open <strong>Settings &rarr; Export JSON Backup</strong> to save a complete local snapshot of your trips, rules, document deadlines, and preferences to Files or iCloud Drive, then use <strong>Restore JSON Backup</strong> on your new device.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does BorderLedger provide legal, immigration, or tax advice?</summary>
+          <div class="faq-body">
+            <p>No. BorderLedger is an independent personal record-keeping utility and is not affiliated with any government or official authority. Always confirm current rules with official immigration or tax authorities and consult a qualified professional for formal advice.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is the Home Screen Widget kept in sync?</summary>
+          <div class="faq-body">
+            <p>Whenever you update trips or pin a rule inside BorderLedger, the app writes a compact summary snapshot to the on-device App Group container (<code>group.com.whachan.borderledger</code>) and requests a WidgetKit timeline reload. No internet connection is required.</p>
+          </div>
+        </details>
+
+        <h2>Contact Support</h2>
+        <div class="contact-box">
+          <p>For bug reports, CSV import questions, rule suggestions, or privacy inquiries, please contact:</p>
+          <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com?subject=BorderLedger%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=BorderLedger%20Support">ChanWha1990@gmail.com</a></p>
+          <p><strong>Developer:</strong> WHA CHAN &middot; <strong>Bundle ID:</strong> <code>com.whachan.borderledger</code></p>
+        </div>
+        <p class="app-meta">When reporting an issue, please include the app version, iOS version, device model, and a brief description (do not email sensitive passport scans or personal ID numbers).</p>
+      </article>
+
+      <!-- SIMPLIFIED CHINESE -->
+      <article id="lang-zh" class="lang-section" lang="zh-Hans">
+        <span class="brand-badge">BORDERLEDGER · 居境账本 · iOS (iPhone) v1.0</span>
+        <h1>支持与帮助</h1>
+        <p class="subtitle">面向跨境出行者与多地居住者的纯离线居留天数、签证与税务停留记录工具。</p>
+
+        <div class="callout-ok">
+          <strong>纯离线、零收集、完全免费：</strong>BorderLedger（居境账本）v1.0（<code>com.whachan.borderledger</code>）全部数据仅保存在您的设备本地，无需账号、无云端服务器、零广告、零应用内购买。
+        </div>
+
+        <h2>核心功能概览</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>18 套预设规则 + 2 种自定义模式</h3>
+            <p>覆盖申根 90/180、美国 SPT/绿卡/N-400、加拿大枫叶卡/入籍、澳洲 PR/入籍/WHV 88、新西兰 PRV、英国 ILR、德国欧盟蓝卡、爱尔兰入籍、葡萄牙 GV、中国香港 PR、日本 PR、新加坡 PR、韩国 F-5 及自定义滚动/固定周期规则。</p>
+          </div>
+          <div class="feature-card">
+            <h3>端侧相册 EXIF 草稿回溯</h3>
+            <p>仅在设备本地读取照片拍摄时间与 EXIF GPS 元数据，通过内置公有领域 Natural Earth 国家/地区边界生成可核验的行程草稿。</p>
+          </div>
+          <div class="feature-card">
+            <h3>行前推演与年度热力图</h3>
+            <p>在订票前推演计划行程对天数上限与跨年加权计数的即时影响，并通过色觉友好的 12 月日历热力图总览全年分布。</p>
+          </div>
+          <div class="feature-card">
+            <h3>审计 PDF、CSV 与桌面小组件</h3>
+            <p>本地一键生成紧凑单页审计 PDF 报告、RFC-4180 CSV 行程表与 JSON 备份，并支持将核心规则置顶至主屏幕小组件。</p>
+          </div>
+        </div>
+
+        <h2>标准 RFC-4180 CSV 导入格式</h2>
+        <p>BorderLedger 支持标准 UTF-8 编码 RFC-4180 CSV 文件导入与导出。为防止误覆盖，所有导入记录均会先作为<strong>草稿（draft）</strong>写入，供您复核确认：</p>
+        <pre>country_code,start_date,end_date,status,note,tags
+US,2026-01-10,2026-01-20,confirmed,Business trip,
+AU,2026-02-01,2026-04-30,confirmed,Regional work,specifiedWork</pre>
+        <ul>
+          <li><code>country_code</code>（必填）：两位大写 ISO-3166-1 alpha-2 国家/地区代码（如 <code>US</code>、<code>GB</code>、<code>DE</code>、<code>JP</code>）。</li>
+          <li><code>start_date</code>（必填）：ISO 日期格式 <code>YYYY-MM-DD</code>。</li>
+          <li><code>end_date</code>（选填）：ISO 日期格式 <code>YYYY-MM-DD</code>，不可早于 <code>start_date</code>；进行中的行程可留空。</li>
+          <li><code>status</code>（选填）：<code>confirmed</code>（留空时默认）、<code>draft</code> 或 <code>planned</code>。</li>
+          <li><code>note</code>（选填）：备注文本；若包含逗号、双引号或换行符，请使用双引号包裹（内部双引号转义为 <code>""</code>）。</li>
+          <li><code>tags</code>（选填）：使用分号分隔的标签（例如澳洲 WHV 88 适用 <code>specifiedWork</code>）。</li>
+        </ul>
+
+        <h2>常见问题</h2>
+
+        <details class="faq-item" open>
+          <summary>应用会把我的行程、照片或定位上传至服务器吗？</summary>
+          <div class="faq-body">
+            <p>不会。BorderLedger 没有后端服务器与账号系统。相册 EXIF 扫描与单次<em>定位打卡</em>均在设备本地对照内置公有领域 Natural Earth 边界完成。详情请查阅<a href="./BorderLedger-privacy.html">隐私政策</a>。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>为什么会请求相册或定位权限？</summary>
+          <div class="faq-body">
+            <p>两项权限均为完全可选，应用冷启动时不会弹窗。仅当您主动点击<em>扫描相册</em>时才会请求相册读取权限，仅当主动点击<em>定位打卡</em>时才会请求<em>使用期间</em>单次定位权限。您也可不授权任何权限，直接通过手动录入或 CSV 导入管理行程。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何在更换 iPhone 时备份或迁移记录？</summary>
+          <div class="faq-body">
+            <p>前往<strong>设置 &rarr; 导出 JSON 备份</strong>，将全部行程、规则、证件提醒与偏好保存至“文件”或您的 iCloud Drive；在新设备上使用<strong>恢复 JSON 备份</strong>即可完整还原。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>应用计算结果构成法律、移民或税务建议吗？</summary>
+          <div class="faq-body">
+            <p>不构成。BorderLedger 为独立第三方个人记录工具，与任何政府机构无关。出行与申报前，请务必以各国家/地区官方最新规定为准，必要时咨询执业律师或税务顾问。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>桌面小组件如何同步数据？</summary>
+          <div class="faq-body">
+            <p>每当您在应用内更新行程或切换置顶规则时，应用会将精简摘要写入本机 App Group 容器（<code>group.com.whachan.borderledger</code>）并触发 WidgetKit 刷新，全程无需联网。</p>
+          </div>
+        </details>
+
+        <h2>联系支持</h2>
+        <div class="contact-box">
+          <p>如遇到使用异常、CSV 导入问题、规则建议或隐私咨询，欢迎通过邮件联系我们：</p>
+          <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com?subject=BorderLedger%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=BorderLedger%20Support">ChanWha1990@gmail.com</a></p>
+          <p><strong>开发者：</strong>WHA CHAN &middot; <strong>Bundle ID：</strong><code>com.whachan.borderledger</code></p>
+        </div>
+        <p class="app-meta">反馈问题时，请附上应用版本、iOS 版本、设备型号与简要说明（请勿在邮件中发送护照扫描件或个人证件号码）。</p>
+      </article>
+
+      <div class="footer-links">
+        <span>&copy; 2026 WHA CHAN &middot; BorderLedger</span>
+        <span>
+          <a href="./BorderLedger-privacy.html">Privacy Policy / 隐私政策</a> &middot;
+          <a href="./BorderLedger-terms.html">Terms of Use / 使用条款</a>
+        </span>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = {
+        en: document.getElementById('lang-en'),
+        zh: document.getElementById('lang-zh')
+      };
+      function setLang(lang) {
+        if (!sections[lang]) lang = 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        document.title = lang === 'zh' ? '支持与帮助 — BorderLedger（居境账本）' : 'Support — BorderLedger';
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('active', k === lang);
+        });
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'en') {
+        setLang(qLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+    })();
+  </script>
+</body>
+</html>
