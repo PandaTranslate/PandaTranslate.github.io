@@ -199,8 +199,8 @@
         <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
         <p>BorderLedger runs completely locally on your iPhone with no developer-operated backend or cloud synchronization:</p>
         <ul>
-          <li><strong>Local Data Storage:</strong> Your travel logs, custom and preset rules, home country/region baseline, document expiration reminders, and interface preferences are stored strictly on your device and in the shared on-device App Group container (<code>group.com.whachan.borderledger</code>) solely so the BorderLedger Home Screen Widget can display your pinned rule status.</li>
-          <li><strong>Standard API Usage:</strong> BorderLedger uses <code>UserDefaults</code> strictly for app preferences and widget snapshot metadata (declared under reason <code>CA92.1</code> in <code>PrivacyInfo.xcprivacy</code>, with <code>NSPrivacyTracking = false</code>).</li>
+          <li><strong>Local Data Storage:</strong> Your travel logs, custom and preset rules, home country/region baseline, document expiration reminders, and interface preferences are stored in the on-device SwiftData database. The Home Screen Widget reads only a read-only summary snapshot (<code>widget_snapshot.json</code>) written to the local App Group container (<code>group.com.whachan.borderledger</code>).</li>
+          <li><strong>Privacy Manifest Consistency:</strong> BorderLedger does not call <code>UserDefaults</code> or <code>@AppStorage</code> directly in its app or widget source code. Both the app and widget ship independent <code>PrivacyInfo.xcprivacy</code> manifests declaring <code>NSPrivacyTracking = false</code>, empty collected-data types, and empty accessed-API types.</li>
           <li><strong>Deleting Your Data:</strong> You may delete individual trips, rules, or document reminders inside the app at any time, or uninstall BorderLedger to permanently remove all locally stored records.</li>
         </ul>
 
@@ -251,8 +251,8 @@
         <h2>1. 纯离线架构与本地存储</h2>
         <p>BorderLedger（居境账本）完全在您的 iPhone 本地运行，不设任何开发者后端或云端同步服务：</p>
         <ul>
-          <li><strong>本地数据存储：</strong>您的行程日志、预设与自定义规则、常驻国家/地区基线、证件到期提醒与界面偏好均仅保存在本机，并通过设备本地 App Group 容器（<code>group.com.whachan.borderledger</code>）仅用于向桌面小组件同步已置顶规则的状态摘要。</li>
-          <li><strong>系统标准 API 声明：</strong>应用仅将 <code>UserDefaults</code> 用于本地偏好与小组件快照元数据（已在 <code>PrivacyInfo.xcprivacy</code> 中声明原因代码 <code>CA92.1</code>，且 <code>NSPrivacyTracking = false</code>）。</li>
+          <li><strong>本地数据存储：</strong>您的行程、规则与偏好设置均存储于设备本地 SwiftData 数据库；主屏幕小组件仅读取设备本地 App Group 容器（<code>group.com.whachan.borderledger</code>）内的 <code>widget_snapshot.json</code> 只读快照文件。</li>
+          <li><strong>隐私清单一致性：</strong>主应用与小组件源码均不直接调用 <code>UserDefaults</code> 或 <code>@AppStorage</code>。两者均配备独立的 <code>PrivacyInfo.xcprivacy</code>，声明 <code>NSPrivacyTracking = false</code>，且追踪域、收集数据类型与受限 API 列表均为空。</li>
           <li><strong>清除本地数据：</strong>您可随时在应用内删除单条行程、规则或证件提醒，或直接卸载 BorderLedger 以永久清除全部本地记录。</li>
         </ul>
 
