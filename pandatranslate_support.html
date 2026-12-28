@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Support — Panda Translate v2.1</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --pill-bg: #f1f5f9;
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --note-bg: rgba(2, 132, 199, 0.07);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f8fafc;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --pill-bg: #1b2640;
+        --code-bg: rgba(255, 255, 255, 0.08);
+        --note-bg: rgba(56, 189, 248, 0.10);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+    body {
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .main-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 14px 0 4px;
+      line-height: 1.4;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 6px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+    .callout {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a:hover { text-decoration: underline; }
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 480px) {
+      .main-container { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      body { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-container">
+      <div class="lang-bar" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn active" type="button" role="tab" aria-selected="true" data-set-lang="en">English</button>
+        <button class="lang-btn" type="button" role="tab" aria-selected="false" data-set-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" type="button" role="tab" aria-selected="false" data-set-lang="zh-Hant">繁體中文</button>
+      </div>
+
+      <!-- English -->
+      <article data-lang="en" class="active">
+        <span class="brand-badge">PANDA TRANSLATE v2.1 · SUPPORT</span>
+        <h1>Panda Translate Support &amp; User Guide</h1>
+        <p class="meta">Updated: December 29, 2026 · App: Panda Translate v2.1 (App Store ID: 1458077707) · Developer: WHA CHAN</p>
+        <p><strong>Panda Translate</strong> (熊猫翻译 / 熊貓翻譯) v2.1 is an offline voice and text translation app designed for iPhone and iPad. All translation, speech recognition, and speech playback run directly on your device without ads, account registration, or uploading your voice or translated text to developer servers.</p>
+
+        <h2>1. Offline Translation Language Packs (30 Languages)</h2>
+        <p>Panda Translate supports offline translation across <strong>30 languages</strong> using Apple's native <code>Translation</code> framework, alongside a built-in local Cantonese and Traditional Chinese lexicon engine. Once language packs are downloaded, translation works fully offline without Wi-Fi or cellular data.</p>
+        <ol>
+          <li><strong>Download from the App</strong>: Open Panda Translate, select your source and target languages, or open <strong>Settings → Offline Language Packs</strong>. Tap the download prompt for any language pair that is not yet installed.</li>
+          <li><strong>Download via iOS Settings</strong>: Open <strong>Settings → Apps → Translate → Downloaded Languages</strong> (on earlier iOS 18 builds: <strong>Settings → Translate → Downloaded Languages</strong>), then tap the download icon next to the languages you need over Wi-Fi.</li>
+          <li><strong>Manage Storage</strong>: In the same iOS <strong>Downloaded Languages</strong> screen, swipe left on a language pack or tap Edit to remove packs you no longer use and free device storage.</li>
+        </ol>
+        <div class="callout">Note: Language pack availability depends on your iOS version (iOS 18 or later) and device compatibility. Keep the device connected to Wi-Fi until system downloads finish.</div>
+
+        <h2>2. Face-to-Face 180° Split-Screen Conversation</h2>
+        <p>Designed for in-person bilingual conversations across a table or counter:</p>
+        <ol>
+          <li>Open the <strong>Face-to-Face</strong> (split-screen) mode inside Panda Translate.</li>
+          <li>Place your iPhone between you and the other person. The upper half rotates <strong>180°</strong> so the other person can read text right-side up while the lower half faces you.</li>
+          <li>Select each speaker's language on their respective half of the screen.</li>
+          <li>Tap the microphone button on either side to speak. Transcribed text, translated output, and optional on-device spoken playback appear directly on the corresponding side.</li>
+        </ol>
+
+        <h2>3. Long-Form Speech Continuous Live Captions</h2>
+        <p>Use <strong>Live Captions</strong> mode for meetings, lectures, travel announcements, or extended spoken conversations requiring continuous real-time subtitles and translation:</p>
+        <ul>
+          <li><strong>Start &amp; Stop</strong>: Select the spoken language and target subtitle language, grant Microphone and Speech Recognition permissions when prompted, then tap Start to display streaming real-time captions on device.</li>
+          <li><strong>Usage Quota</strong>: Free users can run a <strong>60-second preview per session</strong> (plus 5 free standard translations per day). <strong>Panda Translate Pro</strong> subscribers and Lifetime owners unlock <strong>unlimited Live Captions duration</strong> and unlimited translations.</li>
+        </ul>
+
+        <h2>4. iOS 26+ Native On-Device Speech Recognition Assets</h2>
+        <p>On <strong>iOS 26 and later</strong>, Panda Translate uses Apple's native on-device speech recognition assets for voice input and Live Captions:</p>
+        <ul>
+          <li>These speech recognition model assets are downloaded and managed entirely by Apple's operating system.</li>
+          <li>If prompted to download a speech asset when starting voice recognition or Live Captions for a new language, stay connected to Wi-Fi and wait for iOS to complete the download.</li>
+          <li>You can also verify available dictation/speech languages in iOS <strong>Settings → General → Keyboard → Dictation Languages</strong>. Once installed, recognition operates locally on your device.</li>
+        </ul>
+
+        <h2>5. iCloud Private Database History Sync FAQ (Pro Feature)</h2>
+        <p>iCloud history sync is a <strong>Panda Translate Pro</strong> feature built on Apple CloudKit (<code>CKSyncEngine</code>). All synced translation history and favorites are stored exclusively in <strong>your personal Apple iCloud private database</strong>. Sync operates in the <strong>foreground or via manual trigger only</strong>, with no background push notifications.</p>
+
+        <h3>Do I need to create a Panda Translate account?</h3>
+        <p>No. You only need to be signed in to your Apple Account on your device with iCloud enabled.</p>
+
+        <h3>Can the developer read or access my synced history?</h3>
+        <p>No. Private database records are isolated to your Apple Account and cannot be accessed, inspected, or exported by the developer.</p>
+
+        <h3>Why did a translation not appear immediately on another device?</h3>
+        <p>To respect privacy and avoid background network activity, Panda Translate uses foreground and manual sync only and does not rely on background push notifications. Open the App on both devices with an active internet connection, or tap manual sync in Settings to refresh.</p>
+
+        <h3>How do I disable sync or delete synced data?</h3>
+        <p>Turn off iCloud Sync inside Panda Translate Settings, or manage and delete stored iCloud data in iOS <strong>Settings → Apple Account → iCloud</strong>. You can also clear local history directly in the App.</p>
+
+        <h2>6. Subscription Management, Cancellation &amp; Restore Purchases</h2>
+        <ul>
+          <li><strong>Manage or Cancel Subscription</strong>: Open iPhone or iPad <strong>Settings → Apple Account → Subscriptions</strong>, select <strong>Panda Translate</strong>, and change your plan or turn off auto-renewal. Cancel at least <strong>24 hours before the end of the current period</strong> to avoid renewal for the next cycle.</li>
+          <li><strong>Restore Purchases</strong>: After reinstalling Panda Translate or moving to a new Apple device signed in with the same Apple Account, open the Pro purchase screen in the App and tap <strong>Restore Purchases</strong> to restore an active subscription or Lifetime purchase at no extra charge.</li>
+          <li><strong>Refund Requests</strong>: All payments are processed by Apple App Store. Submit refund requests directly through <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">https://reportaproblem.apple.com/</a>.</li>
+        </ul>
+
+        <h2>7. Developer Support &amp; Contact</h2>
+        <p>If you encounter an issue or have feedback regarding Panda Translate v2.1, please email us. Including your iOS version, device model, app version (v2.1), selected language pair, and steps to reproduce helps us resolve the issue faster.</p>
+        <ul>
+          <li><strong>Developer</strong>: WHA CHAN (Panda Translate)</li>
+          <li><strong>Email</strong>: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>Website</strong>: <a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
+        </ul>
+
+        <div class="footer-links">
+          Related: <a href="./pandatranslate_privacypolicy.html">Privacy Policy</a> · <a href="./pandatranslate_termsofservice.html">Terms of Service</a> · <a href="./pandatranslate_subscription.html">Subscription Information</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+        </div>
+      </article>
+
+      <!-- Simplified Chinese -->
+      <article data-lang="zh-Hans">
+        <span class="brand-badge">PANDA TRANSLATE v2.1 · 技术支持</span>
+        <h1>Panda Translate 独立支持与使用指南</h1>
+        <p class="meta">更新日期：2026 年 12 月 29 日 · 适用应用：Panda Translate（熊猫翻译）v2.1（App Store ID: 1458077707）· 开发者：WHA CHAN</p>
+        <p><strong>Panda Translate（熊猫翻译）v2.1</strong> 是一款面向 iPhone 与 iPad 的纯离线语音与文本翻译应用。所有核心翻译、语音识别与语音朗读均在您的设备本地完成，无广告、无需注册账号，不向开发者服务器上传任何语音或译文内容。</p>
+
+        <h2>1. 30 语种离线翻译语言包下载与管理</h2>
+        <p>本应用基于 Apple 原生 <code>Translation</code> 框架提供 <strong>30 语种</strong>离线翻译，并内置粤语/繁体本地离线词库引擎。完成系统语言包下载后，无需 Wi-Fi 或蜂窝网络即可离线使用。</p>
+        <ol>
+          <li><strong>应用内下载</strong>：打开 Panda Translate，选择源语言与目标语言，或进入「设置 → 离线语言包管理」，在系统弹出下载提示时点击确认下载。</li>
+          <li><strong>iOS 系统设置下载</strong>：前往 iOS「设置 → App → 翻译 → 已下载的语言」（部分早期 iOS 18 版本路径为「设置 → 翻译 → 已下载的语言」），在 Wi-Fi 环境下点击所需语种旁的下载按钮。</li>
+          <li><strong>空间管理与删除</strong>：在同一 iOS「已下载的语言」页面中，向左轻扫语言包或点击「编辑」即可删除不再使用的语言包以释放存储空间。</li>
+        </ol>
+        <div class="callout">提示：离线语言包的可用语种与下载速度取决于设备系统版本（需 iOS 18 及以上）及网络环境，下载期间建议保持连接 Wi-Fi。</div>
+
+        <h2>2. 面对面 180° 分屏双人对话使用说明</h2>
+        <p>适用于柜台交流、旅行问路、面对面洽谈等双人实时沟通场景：</p>
+        <ol>
+          <li>在应用内切换至「面对面」分屏对话模式。</li>
+          <li>将设备平置于两人之间，屏幕上半区会自动旋转 <strong>180°</strong> 朝向对方，下半区朝向您，双方均可正向阅读文本。</li>
+          <li>分别在上下两侧选择各自使用的语言。</li>
+          <li>轮到说话时点击己方一侧的麦克风按钮，即可在对应区域实时显示转写文本、翻译结果，并可进行本机语音朗读。</li>
+        </ol>
+
+        <h2>3. 长语音连续实时字幕使用说明</h2>
+        <p>「实时字幕」模式适用于会议、课堂、演讲、交通广播等需要连续长语音转写与同步翻译的场景：</p>
+        <ul>
+          <li><strong>开启与停止</strong>：选择发言语种与目标字幕语种，按提示授予「麦克风」与「语音识别」权限后点击开始，应用将在设备端持续输出实时字幕与译文。</li>
+          <li><strong>额度说明</strong>：免费用户每次可体验 <strong>60 秒预览</strong>（另享每日 5 次常规免费翻译额度）；升级至 <strong>Panda Translate Pro</strong> 订阅或永久买断后，可解锁<strong>无限时长实时字幕</strong>与无限次翻译。</li>
+        </ul>
+
+        <h2>4. iOS 26+ 原生端侧语音识别资产下载说明</h2>
+        <p>在 <strong>iOS 26 及以上系统</strong>中，本应用调用 Apple 原生端侧语音识别模型资产以完成语音输入与长语音实时字幕：</p>
+        <ul>
+          <li>相关端侧离线语音资产由 Apple 操作系统统一托管、下载与更新。</li>
+          <li>首次使用某个语种进行语音输入或实时字幕时，如系统提示下载语音识别资产，请保持 Wi-Fi 连接并等待下载完成。</li>
+          <li>您亦可在 iOS「设置 → 通用 → 键盘 → 听写语言」中查看或管理对应语种的听写/语音资产。下载完成后即可在离线状态下本地识别。</li>
+        </ul>
+
+        <h2>5. iCloud 私有数据库历史同步 FAQ（Pro 权益）</h2>
+        <p>iCloud 历史同步为 <strong>Panda Translate Pro</strong> 专属权益，采用 Apple 原生 CloudKit（<code>CKSyncEngine</code>）技术，仅将您的翻译历史与收藏同步至<strong>您本人的个人 Apple iCloud 私有数据库</strong>。同步采用<strong>纯前台/手动同步机制，无后台推送</strong>。</p>
+
+        <h3>需要注册 Panda Translate 账号吗？</h3>
+        <p>不需要。只需在设备系统登录您的 Apple 账户并开启 iCloud 即可使用。</p>
+
+        <h3>开发者能否读取或访问我的同步数据？</h3>
+        <p>不能。所有记录均隔离存储于您个人的 iCloud 私有数据库中，开发者无权查看、读取或导出。</p>
+
+        <h3>为什么另一台设备没有立即显示最新历史？</h3>
+        <p>本应用采用纯前台/手动同步机制，不启用后台推送通知以降低后台网络活动。请在两台设备联网状态下打开应用，或在设置中手动触发同步即可更新。</p>
+
+        <h3>如何关闭同步或删除云端数据？</h3>
+        <p>可在 Panda Translate 设置内关闭 iCloud 同步；如需彻底删除云端记录，请前往 iOS「设置 → Apple 账户 → iCloud」管理或删除数据；本地记录可直接在应用内一键清除。</p>
+
+        <h2>6. 订阅管理、取消订阅与「恢复购买」步骤</h2>
+        <ul>
+          <li><strong>管理或取消订阅</strong>：前往 iPhone / iPad「设置 → Apple 账户 → 订阅」，选择 <strong>Panda Translate</strong>，即可变更方案或关闭自动续费。如需避免下一周期扣款，请至少在<strong>当前周期结束前 24 小时</strong>取消。</li>
+          <li><strong>恢复购买</strong>：重新安装应用或更换使用同一 Apple 账户登录的新设备后，打开应用内 Pro 购买页并点击「恢复购买」，即可免费同步已购订阅或终身买断权益。</li>
+          <li><strong>申请退款</strong>：所有付款均由 Apple App Store 处理，如需申请退款请访问 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">https://reportaproblem.apple.com/</a> 提交申请。</li>
+        </ul>
+
+        <h2>7. 开发者支持与联系邮箱</h2>
+        <p>如您在使用 Panda Translate v2.1 过程中遇到问题或有功能建议，欢迎通过以下邮箱联系我们。来信中附带 iOS 版本、设备型号、应用版本（v2.1）、所选语言对及复现步骤，将有助于更快定位并协助您解决。</p>
+        <ul>
+          <li><strong>开发者</strong>：WHA CHAN（Panda Translate）</li>
+          <li><strong>联系邮箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>官方网站</strong>：<a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
+        </ul>
+
+        <div class="footer-links">
+          相关链接：<a href="./pandatranslate_privacypolicy.html">隐私政策</a> · <a href="./pandatranslate_termsofservice.html">用户协议</a> · <a href="./pandatranslate_subscription.html">订阅说明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article data-lang="zh-Hant">
+        <span class="brand-badge">PANDA TRANSLATE v2.1 · 技術支援</span>
+        <h1>Panda Translate 獨立支援與使用指南</h1>
+        <p class="meta">更新日期：2026 年 12 月 29 日 · 適用應用：Panda Translate（熊貓翻譯）v2.1（App Store ID: 1458077707）· 開發者：WHA CHAN</p>
+        <p><strong>Panda Translate（熊貓翻譯）v2.1</strong> 是一款專為 iPhone 與 iPad 設計的純離線語音與文字翻譯應用。所有核心翻譯、語音辨識與語音朗讀均於您的裝置本機完成，無廣告、無須註冊帳號，不向開發者伺服器上傳任何語音或譯文內容。</p>
+
+        <h2>1. 30 語種離線翻譯語言包下載與管理</h2>
+        <p>本應用採用 Apple 原生 <code>Translation</code> 框架支援 <strong>30 語種</strong>離線翻譯，並內建粵語/繁體本機離線詞庫引擎。下載系統語言包後，無須 Wi-Fi 或行動網路即可離線使用。</p>
+        <ol>
+          <li><strong>應用內下載</strong>：開啟 Panda Translate，選擇來源語言與目標語言，或前往「設定 → 離線語言包管理」，依系統提示點擊確認下載。</li>
+          <li><strong>iOS 系統設定下載</strong>：前往 iOS「設定 → App → 翻譯 → 已下載的語言」（部分較早 iOS 18 版本路徑為「設定 → 翻譯 → 已下載的語言」），在 Wi-Fi 環境下點擊所需語種旁的下載按鈕。</li>
+          <li><strong>空間管理與刪除</strong>：於同一 iOS「已下載的語言」頁面中，向左滑動語言包或點擊「編輯」即可刪除不再使用的語言包以釋放裝置空間。</li>
+        </ol>
+        <div class="callout">提示：離線語言包之可用語種與下載速度取決於裝置系統版本（需 iOS 18 及以上）與網路環境，下載期間建議保持連線至 Wi-Fi。</div>
+
+        <h2>2. 面對面 180° 分屏雙人對話使用說明</h2>
+        <p>適用於櫃檯交流、旅行問路、面對面洽談等雙人即時溝通情境：</p>
+        <ol>
+          <li>於應用內切換至「面對面」分屏對話模式。</li>
+          <li>將裝置平放於兩人之間，螢幕上半區會自動旋轉 <strong>180°</strong> 朝向對方，下半區朝向您，雙方皆可正向閱讀文字。</li>
+          <li>分別於上下兩側選擇各自使用的語言。</li>
+          <li>輪到發言時點擊己方一側的麥克風按鈕，即可在對應區域即時顯示轉寫文字、翻譯結果，並可播放本機語音朗讀。</li>
+        </ol>
+
+        <h2>3. 長語音連續即時字幕使用說明</h2>
+        <p>「即時字幕」模式適用於會議、課堂、演講、交通廣播等需要連續長語音轉寫與同步翻譯的情境：</p>
+        <ul>
+          <li><strong>啟動與停止</strong>：選擇發言語種與目標字幕語種，依提示授予「麥克風」與「語音辨識」權限後點擊開始，應用將於裝置端持續輸出即時字幕與譯文。</li>
+          <li><strong>額度說明</strong>：免費使用者每次可體驗 <strong>60 秒預覽</strong>（另享每日 5 次一般免費翻譯額度）；升級至 <strong>Panda Translate Pro</strong> 訂閱或永久買斷後，即可解鎖<strong>無限時長即時字幕</strong>與無限次翻譯。</li>
+        </ul>
+
+        <h2>4. iOS 26+ 原生裝置端語音辨識資產下載說明</h2>
+        <p>於 <strong>iOS 26 及以上系統</strong>中，本應用呼叫 Apple 原生裝置端語音辨識模型資產以執行語音輸入與長語音即時字幕：</p>
+        <ul>
+          <li>相關裝置端離線語音資產由 Apple 作業系統統一託管、下載與更新。</li>
+          <li>首次使用特定語種進行語音輸入或即時字幕時，如系統提示下載語音辨識資產，請保持 Wi-Fi 連線並等待下載完成。</li>
+          <li>您亦可於 iOS「設定 → 一般 → 鍵盤 → 聽寫語言」中檢視或管理對應語種的聽寫/語音資產。下載完成後即可於離線狀態下本機辨識。</li>
+        </ul>
+
+        <h2>5. iCloud 私人資料庫歷史同步 FAQ（Pro 權益）</h2>
+        <p>iCloud 歷史同步為 <strong>Panda Translate Pro</strong> 專屬權益，採用 Apple 原生 CloudKit（<code>CKSyncEngine</code>）技術，僅將您的翻譯歷史與收藏同步至<strong>您個人的 Apple iCloud 私人資料庫</strong>。同步採用<strong>純前景/手動同步機制，無背景推播</strong>。</p>
+
+        <h3>需要註冊 Panda Translate 帳號嗎？</h3>
+        <p>不需要。只需於裝置系統登入您的 Apple 帳號並開啟 iCloud 即可使用。</p>
+
+        <h3>開發者能否讀取或存取我的同步資料？</h3>
+        <p>不能。所有紀錄均隔離儲存於您個人的 iCloud 私人資料庫內，開發者無權檢視、讀取或匯出。</p>
+
+        <h3>為什麼另一台裝置未立即顯示最新歷史？</h3>
+        <p>本應用採用純前景/手動同步機制，不啟用背景推播通知以減少背景網路活動。請於兩台裝置連網狀態下開啟應用，或於設定內手動觸發同步即可更新。</p>
+
+        <h3>如何關閉同步或刪除雲端資料？</h3>
+        <p>可於 Panda Translate 設定內關閉 iCloud 同步；如需徹底刪除雲端紀錄，請前往 iOS「設定 → Apple 帳號 → iCloud」管理或刪除資料；本機紀錄可直接於應用內一鍵清除。</p>
+
+        <h2>6. 訂閱管理、取消訂閱與「恢復購買」步驟</h2>
+        <ul>
+          <li><strong>管理或取消訂閱</strong>：前往 iPhone / iPad「設定 → Apple 帳號 → 訂閱項目」，選擇 <strong>Panda Translate</strong>，即可變更方案或關閉自動續訂。如需避免下一週期扣款，請至少於<strong>目前週期結束前 24 小時</strong>取消。</li>
+          <li><strong>恢復購買</strong>：重新安裝應用或更換使用同一 Apple 帳號登入的新裝置後，開啟應用內 Pro 購買頁並點擊「恢復購買」，即可免費同步已購訂閱或終身買斷權益。</li>
+          <li><strong>申請退款</strong>：所有付款均由 Apple App Store 處理，如需申請退款請前往 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">https://reportaproblem.apple.com/</a> 提交申請。</li>
+        </ul>
+
+        <h2>7. 開發者支援與聯絡信箱</h2>
+        <p>如您在使用 Panda Translate v2.1 過程中遇到問題或有功能建議，歡迎透過以下信箱與我們聯絡。來信中附帶 iOS 版本、裝置型號、應用版本（v2.1）、所選語言對及重現步驟，將有助於更快定位並協助您解決。</p>
+        <ul>
+          <li><strong>開發者</strong>：WHA CHAN（Panda Translate）</li>
+          <li><strong>聯絡信箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>官方網站</strong>：<a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
+        </ul>
+
+        <div class="footer-links">
+          相關連結：<a href="./pandatranslate_privacypolicy.html">隱私政策</a> · <a href="./pandatranslate_termsofservice.html">使用者協議</a> · <a href="./pandatranslate_subscription.html">訂閱說明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["en", "zh-Hans", "zh-Hant"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0 || s.indexOf("zh-mo") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          var active = btn.getAttribute("data-set-lang") === code;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("lang")) {
+        setLang(normalize(params.get("lang")));
+      }
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

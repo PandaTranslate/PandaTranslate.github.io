@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Privacy Policy — Panda Translate</title>
+  <title>Privacy Policy — Panda Translate v2.1</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -159,177 +159,195 @@
         <button class="lang-btn" type="button" role="tab" aria-selected="false" data-set-lang="zh-Hant">繁體中文</button>
       </div>
 
-      <!-- English (Default for direct reading & review) -->
+      <!-- English -->
       <article data-lang="en" class="active">
-        <span class="brand-badge">PANDA TRANSLATE</span>
+        <span class="brand-badge">PANDA TRANSLATE v2.1</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: December 14, 2026 · App: Panda Translate (App Store ID: 1458077707) · Developer: WHA CHAN</p>
-        <p>Thank you for using Panda Translate (the "App"). Your privacy is fundamental to our design. This Privacy Policy explains how Panda Translate 2.0 handles on-device translation, voice recognition, system permissions, local storage, optional private iCloud sync, and in-app purchases in compliance with Apple App Store Review Guideline 5.1.1, EU GDPR, California CCPA/CPRA, and the Hong Kong Personal Data (Privacy) Ordinance (PDPO).</p>
+        <p class="meta">Updated / Effective Date: December 29, 2026 · App: Panda Translate v2.1 (App Store ID: 1458077707) · Developer: WHA CHAN</p>
+        <p>Thank you for using Panda Translate (the "App"). This Privacy Policy describes how Panda Translate v2.1 handles on-device offline translation, voice recognition, Apple-managed speech assets, local storage, Pro private iCloud history sync, on-demand static cross-promotion configuration loading, and in-app purchases in compliance with Apple App Store Review Guideline 5.1.1, EU GDPR, California CCPA/CPRA, and the Hong Kong Personal Data (Privacy) Ordinance (PDPO).</p>
 
         <h2>1. 100% On-Device Offline Processing</h2>
-        <p>All core translation, speech-to-text, and text-to-speech features run locally on your Apple device:</p>
+        <p>All core translation, speech-to-text, live captioning, and text-to-speech features run locally on your Apple device:</p>
         <ul>
-          <li><strong>Text Translation</strong>: Powered exclusively by Apple's native <code>Translation</code> framework (using iOS system offline language packs) and our built-in on-device Cantonese and Traditional Chinese lexicon engine.</li>
-          <li><strong>Voice Recognition</strong>: Powered by Apple's native <code>Speech</code> framework performing on-device recognition.</li>
+          <li><strong>Text Translation (30 Languages)</strong>: Powered exclusively by Apple's native <code>Translation</code> framework (using iOS system offline language packs) and our built-in local Cantonese and Traditional Chinese lexicon engine (including local OpenCC conversion).</li>
+          <li><strong>Voice Recognition &amp; Live Captions</strong>: Powered locally by Apple's native speech recognition frameworks performing on-device transcription.</li>
           <li><strong>Speech Playback</strong>: Powered locally by Apple's <code>AVSpeechSynthesizer</code>.</li>
         </ul>
         <p><strong>We never upload, transmit, log, or share your voice recordings, source text, or translated results to any developer server, third-party cloud service, or external AI model.</strong></p>
 
-        <h2>2. System Permissions</h2>
+        <h2>2. System Permissions &amp; iOS 26+ On-Device Speech Assets</h2>
         <ul>
-          <li><strong>Microphone (<code>NSMicrophoneUsageDescription</code>)</strong>: Accessed solely when you actively tap the voice translation button to capture speech input.</li>
+          <li><strong>Microphone (<code>NSMicrophoneUsageDescription</code>)</strong>: Accessed solely when you actively tap a voice translation, Face-to-Face, or Live Captions button to capture speech input.</li>
           <li><strong>Speech Recognition (<code>NSSpeechRecognitionUsageDescription</code>)</strong>: Used solely to transcribe your spoken words into text in real time for translation. Panda Translate never records or collects background audio.</li>
+          <li><strong>Apple-Managed Speech Assets (iOS 26+)</strong>: On iOS 26 and later, on-device offline speech recognition model assets are downloaded, updated, and managed exclusively by Apple's operating system.</li>
         </ul>
-        <p>You can grant, review, or revoke these permissions at any time in iOS <strong>Settings → Privacy &amp; Security</strong>.</p>
+        <p>You can grant, review, or revoke Microphone and Speech Recognition permissions at any time in iOS <strong>Settings → Privacy &amp; Security</strong>.</p>
 
-        <h2>3. Local Storage &amp; Optional Private iCloud Sync</h2>
+        <h2>3. Local Storage &amp; Pro Private iCloud History Sync</h2>
         <ul>
-          <li><strong>On-Device Sandbox</strong>: Your translation history, favorites, app preferences, and local daily free usage counter (currently 30 free translations per day) are stored strictly within your device's local sandbox.</li>
-          <li><strong>Optional Private iCloud Sync</strong>: If you enable iCloud Sync, Panda Translate uses Apple's native private CloudKit (<code>CKSyncEngine</code>) to sync your translation history and favorites exclusively to <strong>your own personal Apple iCloud private database</strong>. The developer cannot access, read, inspect, or export your iCloud data. You can disable sync inside the App or manage and delete iCloud data in iOS <strong>Settings → Apple Account → iCloud</strong>.</li>
+          <li><strong>On-Device Sandbox</strong>: Your translation history, favorites, app preferences, and local free quota counters (5 free standard translations per day and 60-second Live Captions preview per session) are stored strictly within your device's local sandbox.</li>
+          <li><strong>Pro Private iCloud Sync</strong>: For Panda Translate Pro users who enable iCloud Sync, the App uses Apple's native private CloudKit (<code>CKSyncEngine</code>) to sync translation history and favorites exclusively to <strong>your own personal Apple iCloud private database</strong>. Sync operates in the foreground or via manual trigger only, without background push notifications. The developer cannot access, read, inspect, or export your iCloud data. You can disable sync inside the App or manage and delete iCloud data in iOS <strong>Settings → Apple Account → iCloud</strong>.</li>
         </ul>
 
-        <h2>4. In-App Purchases &amp; Billing</h2>
+        <h2>4. On-Demand Static Config for "More Apps" in Settings</h2>
+        <p>When you open the <strong>"More Apps"</strong> cross-promotion section inside Settings, the App reads a static, read-only configuration file on demand from:</p>
+        <p><code>https://pandatranslate.github.io/cross_promo_config_v1.json</code></p>
+        <p>This request is triggered solely when you choose to view that section. It <strong>does not contain or upload any user identity, account information, IDFA, location data, voice audio, or translation content</strong>.</p>
+
+        <h2>5. In-App Purchases &amp; Billing</h2>
         <p>All subscriptions and one-time lifetime purchases are processed exclusively by Apple App Store via StoreKit 2. The App only receives anonymous purchase entitlement verification from Apple's system. We do not collect, view, or store any credit card numbers, billing addresses, or bank account information.</p>
 
-        <h2>5. Zero Tracking, Zero Ads &amp; Support Correspondence</h2>
+        <h2>6. Zero Ads, No IDFA, Zero Tracking &amp; Support Emails</h2>
         <ul>
-          <li><strong>No Advertising or Analytics SDKs</strong>: Panda Translate contains zero third-party advertising SDKs, zero third-party analytics SDKs, zero cross-app tracking (App Tracking Transparency / ATT is not required), zero behavioral profiling, and never sells or shares personal data.</li>
+          <li><strong>No Ads or Third-Party Tracking SDKs</strong>: Panda Translate contains zero advertising SDKs, zero IDFA collection, zero third-party analytics or tracking SDKs, and zero cross-app tracking (App Tracking Transparency / ATT is not required). We do not build behavioral profiles and never sell or share personal data.</li>
           <li><strong>Support Emails</strong>: If you email us for customer support, your email address and message content are used solely to respond to your inquiry and are not shared with third parties or used for marketing.</li>
         </ul>
 
-        <h2>6. Data Retention, User Rights &amp; Children's Privacy</h2>
+        <h2>7. Data Retention, User Rights &amp; Children's Privacy</h2>
         <ul>
           <li><strong>No Account Registration</strong>: Panda Translate does not require an account, phone number, email registration, or password.</li>
-          <li><strong>Control &amp; Deletion</strong>: You can clear all translation history inside the App at any time, uninstall the App to permanently remove all local data, or delete synced cloud records in iOS <strong>Settings → Apple Account → iCloud</strong>.</li>
-          <li><strong>Regional Privacy Rights (GDPR / CCPA / CPRA / HK PDPO)</strong>: Because all user content stays on your device or in your private iCloud container under your direct control, you retain full rights of access, correction, portability, and deletion directly on your device. For any privacy requests regarding support correspondence, contact us using the email addresses below.</li>
+          <li><strong>Control &amp; Deletion</strong>: You can clear all translation history inside the App at any time, uninstall the App to permanently remove all local data, or delete synced records in iOS <strong>Settings → Apple Account → iCloud</strong>.</li>
+          <li><strong>Regional Privacy Rights (GDPR / CCPA / CPRA / HK PDPO)</strong>: Because all user content stays on your device or in your personal iCloud private database under your direct control, you retain full rights of access, correction, portability, and deletion directly on your device. For requests regarding support correspondence, contact us using the email addresses below.</li>
           <li><strong>Children's Privacy</strong>: Panda Translate is rated 4+ and does not knowingly collect personal information from children under 13 (or under 16 in jurisdictions such as the EEA/UK where applicable). If you believe a child has sent us personal data via support email, please contact us for prompt deletion.</li>
         </ul>
 
-        <h2>7. Policy Updates &amp; Contact Us</h2>
-        <p>We may update this Privacy Policy to reflect app updates or legal requirements, and will post the revised effective date on this page. If you have any questions or privacy requests, please contact the developer:</p>
+        <h2>8. Policy Updates &amp; Contact Us</h2>
+        <p>We may update this Privacy Policy to reflect app updates or legal requirements, and will post the revised date on this page. If you have any questions or privacy requests, please contact the developer:</p>
         <ul>
           <li><strong>Developer</strong>: WHA CHAN (Panda Translate)</li>
           <li><strong>Email</strong>: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
           <li><strong>Website</strong>: <a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
         </ul>
         <div class="footer-links">
-          Related: <a href="./pandatranslate_termsofservice.html">Terms of Service</a> · <a href="./pandatranslate_subscription.html">Subscription Information</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+          Related: <a href="./pandatranslate_support.html">Support</a> · <a href="./pandatranslate_termsofservice.html">Terms of Service</a> · <a href="./pandatranslate_subscription.html">Subscription Information</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
         </div>
       </article>
 
       <!-- Simplified Chinese -->
       <article data-lang="zh-Hans">
-        <span class="brand-badge">PANDA TRANSLATE · 熊猫翻译</span>
+        <span class="brand-badge">PANDA TRANSLATE v2.1 · 熊猫翻译</span>
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026 年 12 月 14 日 · 适用应用：Panda Translate（熊猫翻译，App Store ID: 1458077707）· 开发者：WHA CHAN</p>
-        <p>感谢您使用 Panda Translate（以下简称“本应用”）。我们高度重视您的隐私与数据安全。本隐私政策如实说明 Panda Translate 2.0 的本地离线处理机制、系统权限用途、本地存储、可选私有 iCloud 同步及应用内购买规则，遵循 Apple App Store 审核指南 5.1.1、欧盟 GDPR、美国加州 CCPA/CPRA 及香港《个人资料（私隐）条例》。</p>
+        <p class="meta">更新/生效日期：2026 年 12 月 29 日 · 适用应用：Panda Translate（熊猫翻译）v2.1（App Store ID: 1458077707）· 开发者：WHA CHAN</p>
+        <p>感谢您使用 Panda Translate（以下简称“本应用”）。本隐私政策如实说明 Panda Translate v2.1 的纯端侧离线处理机制、iOS 26+ 系统托管语音资产、Pro 私有 iCloud 历史同步、设置页“更多作品”按需读取静态配置文件及应用内购买规则，遵循 Apple App Store 审核指南 5.1.1、欧盟 GDPR、美国加州 CCPA/CPRA 及香港《个人资料（私隐）条例》。</p>
 
-        <h2>1. 100% 设备端本地离线处理</h2>
-        <p>本应用的核心翻译、语音转写与朗读功能全部在您的 Apple 设备本地完成：</p>
+        <h2>1. 100% 端侧离线处理</h2>
+        <p>本应用的核心翻译、语音转写、实时字幕与朗读功能全部在您的 Apple 设备本地完成：</p>
         <ul>
-          <li><strong>文本互译</strong>：完全基于 Apple 原生 <code>Translation</code> 框架（调用 iOS 系统离线语言包）及内置粤语/繁体本地离线词库引擎。</li>
-          <li><strong>语音识别</strong>：基于 Apple 原生 <code>Speech</code> 框架执行端侧语音识别。</li>
+          <li><strong>30 语种文本互译</strong>：完全基于 Apple 原生 <code>Translation</code> 框架（调用 iOS 系统离线语言包）及内置粤语/繁体本地离线词库引擎（含本地 OpenCC 简繁转换）。</li>
+          <li><strong>语音识别与实时字幕</strong>：基于 Apple 原生端侧语音识别框架在设备本地完成转写。</li>
           <li><strong>语音朗读</strong>：由 Apple 原生 <code>AVSpeechSynthesizer</code> 在本机合成朗读。</li>
         </ul>
         <p><strong>本应用不会将您的语音、源文本或翻译结果上传至开发者服务器、第三方云端服务器或任何外部 AI 模型。</strong></p>
 
-        <h2>2. 系统权限用途说明</h2>
+        <h2>2. 系统权限与 iOS 26+ 端侧语音资产</h2>
         <ul>
-          <li><strong>麦克风（<code>NSMicrophoneUsageDescription</code>）</strong>：仅在您主动点击录音翻译按钮时采集语音输入。</li>
+          <li><strong>麦克风（<code>NSMicrophoneUsageDescription</code>）</strong>：仅在您主动点击录音翻译、面对面分屏对话或实时字幕按钮时采集语音输入。</li>
           <li><strong>语音识别（<code>NSSpeechRecognitionUsageDescription</code>）</strong>：仅用于将您的语音实时转写为文本以完成翻译；绝不在后台录音或收集背景音频。</li>
+          <li><strong>iOS 26+ 端侧离线语音资产</strong>：在 iOS 26 及以上系统中，端侧离线语音识别模型资产完全由 Apple 操作系统统一管理、下载与更新。</li>
         </ul>
         <p>您可随时在 iOS「设置 → 隐私与安全性」中查看或撤回上述权限。</p>
 
-        <h2>3. 本地历史与可选私有 iCloud 同步</h2>
+        <h2>3. 本地存储与 Pro 私有 iCloud 历史同步</h2>
         <ul>
-          <li><strong>本地设备沙盒</strong>：您的翻译历史、收藏夹、个人偏好设置以及本地每日免费次数记录（当前为每日 30 次免费额度）仅存储在您的设备本地沙盒中。</li>
-          <li><strong>可选私有 iCloud 同步</strong>：若您主动开启 iCloud 同步，本应用仅使用 Apple 原生私有 CloudKit（<code>CKSyncEngine</code>）将您的翻译历史和收藏同步至<strong>您本人的个人 Apple iCloud 私有数据库</strong>。开发者无法访问、读取或导出您的 iCloud 数据；您可随时在应用内关闭同步，或在 iOS「设置 → Apple 账户 → iCloud」中管理或删除同步数据。</li>
+          <li><strong>本地设备沙盒</strong>：您的翻译历史、收藏夹、个人偏好设置以及本地免费额度计数（当前为每日 5 次常规翻译免费额度及每次 60 秒实时字幕预览）仅存储在您的设备本地沙盒中。</li>
+          <li><strong>Pro 私有 iCloud 历史同步</strong>：若 Pro 用户主动开启 iCloud 同步，本应用仅使用 Apple 原生私有 CloudKit（<code>CKSyncEngine</code>）将翻译历史和收藏同步至<strong>您本人的个人 Apple iCloud 私有数据库</strong>。同步仅在前台或用户手动触发时运行，不启用后台推送。开发者无法访问、读取或导出您的 iCloud 数据；您可随时在应用内关闭同步，或在 iOS「设置 → Apple 账户 → iCloud」中管理或删除同步数据。</li>
         </ul>
 
-        <h2>4. 应用内购买与结算</h2>
+        <h2>4. 设置页「更多作品」静态配置按需读取披露</h2>
+        <p>仅当您在设置页主动查看<strong>「更多作品」</strong>交叉推流栏目时，本应用会按需读取以下只读静态配置文件：</p>
+        <p><code>https://pandatranslate.github.io/cross_promo_config_v1.json</code></p>
+        <p>该请求<strong>不包含、亦不上传任何用户身份信息、设备广告标识符（IDFA）、地理位置、语音或翻译数据</strong>。</p>
+
+        <h2>5. 应用内购买与结算</h2>
         <p>所有订阅与永久买断均完全由 Apple App Store（StoreKit 2）直接处理。本应用仅从系统接收匿名的购买与权益状态校验，不会收集、接触或存储任何信用卡号、账单地址或银行账户信息。</p>
 
-        <h2>5. 零追踪、零广告与客服邮件</h2>
+        <h2>6. 无广告、无 IDFA、无第三方追踪 SDK 与客服邮件</h2>
         <ul>
-          <li><strong>无第三方广告与分析 SDK</strong>：本应用不包含任何广告 SDK、第三方统计/分析 SDK 或跨应用追踪（无需请求 ATT 权限），不进行用户行为画像，亦不出售或共享个人数据。</li>
+          <li><strong>零广告与零追踪</strong>：本应用不包含任何广告 SDK、不收集 IDFA、不包含任何第三方统计或追踪 SDK，亦不进行跨应用追踪（无需请求 ATT 权限），不建立用户行为画像，不出售或共享个人数据。</li>
           <li><strong>客服联系邮件</strong>：当您通过电子邮件联系技术支持时，您的发件邮箱及邮件内容仅用于回复您的咨询，绝不用于营销或向第三方披露。</li>
         </ul>
 
-        <h2>6. 数据留存、用户权利与儿童隐私</h2>
+        <h2>7. 数据留存、用户权利与儿童隐私</h2>
         <ul>
           <li><strong>无账号注册体系</strong>：本应用无需注册登录，不收集手机号、密码或个人身份档案。</li>
           <li><strong>自主控制与删除</strong>：您可随时在应用内一键清除全部翻译历史，卸载应用即可彻底删除本地数据；如需删除云端同步数据，可前往 iOS「设置 → Apple 账户 → iCloud」操作。</li>
-          <li><strong>法定数据权利（GDPR / CCPA / CPRA / 香港个人资料（私隐）条例）</strong>：鉴于您的翻译内容均留存于本机或您的个人 iCloud 私有空间，您可在设备上直接行使访问、更正、导出与删除权。如涉及客服邮件记录的查阅或删除请求，可通过下方邮箱联系我们。</li>
+          <li><strong>法定数据权利（GDPR / CCPA / CPRA / 香港个人资料（私隐）条例）</strong>：鉴于您的翻译内容均留存于本机或您的个人 iCloud 私有数据库，您可在设备上直接行使访问、更正、导出与删除权。如涉及客服邮件记录的查阅或删除请求，可通过下方邮箱联系我们。</li>
           <li><strong>儿童隐私声明</strong>：本应用分级为 4+，不会故意收集 13 周岁以下（或在欧盟/英国等适用司法辖区为 16 周岁以下）儿童的个人信息。如您认为儿童曾通过支持邮件向我们发送个人信息，请联系我们及时删除。</li>
         </ul>
 
-        <h2>7. 政策更新与联系我们</h2>
-        <p>我们可能因功能调整或法规要求更新本隐私政策，并在本页面公布最新生效日期。如有任何疑问或隐私请求，请联系开发者：</p>
+        <h2>8. 政策更新与联系我们</h2>
+        <p>我们可能因功能调整或法规要求更新本隐私政策，并在本页面公布最新更新日期。如有任何疑问或隐私请求，请联系开发者：</p>
         <ul>
           <li><strong>开发者</strong>：WHA CHAN（Panda Translate）</li>
           <li><strong>联系邮箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
           <li><strong>官方网站</strong>：<a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
         </ul>
         <div class="footer-links">
-          相关条款：<a href="./pandatranslate_termsofservice.html">用户协议</a> · <a href="./pandatranslate_subscription.html">订阅说明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+          相关链接：<a href="./pandatranslate_support.html">技术支持</a> · <a href="./pandatranslate_termsofservice.html">用户协议</a> · <a href="./pandatranslate_subscription.html">订阅说明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
         </div>
       </article>
 
       <!-- Traditional Chinese -->
       <article data-lang="zh-Hant">
-        <span class="brand-badge">PANDA TRANSLATE · 熊貓翻譯</span>
+        <span class="brand-badge">PANDA TRANSLATE v2.1 · 熊貓翻譯</span>
         <h1>隱私政策</h1>
-        <p class="meta">生效日期：2026 年 12 月 14 日 · 適用應用：Panda Translate（熊貓翻譯，App Store ID: 1458077707）· 開發者：WHA CHAN</p>
-        <p>感謝您使用 Panda Translate（以下簡稱「本應用」）。我們高度重視您的私隱與資料安全。本隱私政策如實說明 Panda Translate 2.0 的本機離線處理機制、系統權限用途、本機儲存、可選私人 iCloud 同步及應用程式內購買規則，遵循 Apple App Store 審核指南 5.1.1、歐盟 GDPR、美國加州 CCPA/CPRA 及香港《個人資料（私隱）條例》。</p>
+        <p class="meta">更新/生效日期：2026 年 12 月 29 日 · 適用應用：Panda Translate（熊貓翻譯）v2.1（App Store ID: 1458077707）· 開發者：WHA CHAN</p>
+        <p>感謝您使用 Panda Translate（以下簡稱「本應用」）。本隱私政策如實說明 Panda Translate v2.1 的純裝置端離線處理機制、iOS 26+ 系統託管語音資產、Pro 私人 iCloud 歷史同步、設定頁「更多作品」按需讀取靜態設定檔及應用程式內購買規則，遵循 Apple App Store 審核指南 5.1.1、歐盟 GDPR、美國加州 CCPA/CPRA 及香港《個人資料（私隱）條例》。</p>
 
-        <h2>1. 100% 裝置端本機離線處理</h2>
-        <p>本應用的核心翻譯、語音轉寫與朗讀功能全數於您的 Apple 裝置本機完成：</p>
+        <h2>1. 100% 裝置端離線處理</h2>
+        <p>本應用的核心翻譯、語音轉寫、即時字幕與朗讀功能全數於您的 Apple 裝置本機完成：</p>
         <ul>
-          <li><strong>文字互譯</strong>：完全採用 Apple 原生 <code>Translation</code> 框架（呼叫 iOS 系統離線語言包）及內建粵語/繁體本機離線詞庫引擎。</li>
-          <li><strong>語音辨識</strong>：採用 Apple 原生 <code>Speech</code> 框架於裝置端進行語音辨識。</li>
+          <li><strong>30 語種文字互譯</strong>：完全採用 Apple 原生 <code>Translation</code> 框架（呼叫 iOS 系統離線語言包）及內建粵語/繁體本機離線詞庫引擎（含本機 OpenCC 簡繁轉換）。</li>
+          <li><strong>語音辨識與即時字幕</strong>：採用 Apple 原生裝置端語音辨識框架於本機完成轉寫。</li>
           <li><strong>語音朗讀</strong>：由 Apple 原生 <code>AVSpeechSynthesizer</code> 於本機合成朗讀。</li>
         </ul>
         <p><strong>本應用不會將您的語音、原始文字或翻譯結果上傳至開發者伺服器、第三方雲端伺服器或任何外部 AI 模型。</strong></p>
 
-        <h2>2. 系統權限用途說明</h2>
+        <h2>2. 系統權限與 iOS 26+ 裝置端語音資產</h2>
         <ul>
-          <li><strong>麥克風（<code>NSMicrophoneUsageDescription</code>）</strong>：僅在您主動點擊錄音翻譯按鈕時擷取語音輸入。</li>
+          <li><strong>麥克風（<code>NSMicrophoneUsageDescription</code>）</strong>：僅在您主動點擊錄音翻譯、面對面分屏對話或即時字幕按鈕時擷取語音輸入。</li>
           <li><strong>語音辨識（<code>NSSpeechRecognitionUsageDescription</code>）</strong>：僅用於將您的語音即時轉寫為文字以完成翻譯；絕不於背景錄音或收集環境音訊。</li>
+          <li><strong>iOS 26+ 裝置端離線語音資產</strong>：於 iOS 26 及以上系統中，裝置端離線語音辨識模型資產完全由 Apple 作業系統統一管理、下載與更新。</li>
         </ul>
         <p>您可隨時於 iOS「設定 → 隱私權與安全性」中檢視或撤銷上述權限。</p>
 
-        <h2>3. 本機歷史與可選私人 iCloud 同步</h2>
+        <h2>3. 本機儲存與 Pro 私人 iCloud 歷史同步</h2>
         <ul>
-          <li><strong>本機裝置沙盒</strong>：您的翻譯歷史、收藏夾、個人偏好設定及本機每日免費次數紀錄（目前為每日 30 次免費額度）僅儲存於您的裝置本機沙盒內。</li>
-          <li><strong>可選私人 iCloud 同步</strong>：若您主動開啟 iCloud 同步，本應用僅透過 Apple 原生私人 CloudKit（<code>CKSyncEngine</code>）將您的翻譯歷史與收藏同步至<strong>您個人的 Apple iCloud 私人資料庫</strong>。開發者無法存取、讀取或匯出您的 iCloud 資料；您可隨時在應用內關閉同步，或於 iOS「設定 → Apple 帳號 → iCloud」管理或刪除同步資料。</li>
+          <li><strong>本機裝置沙盒</strong>：您的翻譯歷史、收藏夾、個人偏好設定及本機免費額度計數（目前為每日 5 次一般翻譯免費額度及每次 60 秒即時字幕預覽）僅儲存於您的裝置本機沙盒內。</li>
+          <li><strong>Pro 私人 iCloud 歷史同步</strong>：若 Pro 使用者主動開啟 iCloud 同步，本應用僅透過 Apple 原生私人 CloudKit（<code>CKSyncEngine</code>）將翻譯歷史與收藏同步至<strong>您個人的 Apple iCloud 私人資料庫</strong>。同步僅於前景或手動觸發時執行，不啟用背景推播。開發者無法存取、讀取或匯出您的 iCloud 資料；您可隨時於應用內關閉同步，或於 iOS「設定 → Apple 帳號 → iCloud」管理或刪除同步資料。</li>
         </ul>
 
-        <h2>4. 應用程式內購買與結算</h2>
+        <h2>4. 設定頁「更多作品」靜態設定按需讀取揭露</h2>
+        <p>僅當您於設定頁主動檢視<strong>「更多作品」</strong>交叉推流欄位時，本應用會按需讀取以下唯讀靜態設定檔：</p>
+        <p><code>https://pandatranslate.github.io/cross_promo_config_v1.json</code></p>
+        <p>此請求<strong>不包含亦不上傳任何使用者身分資訊、裝置廣告識別碼（IDFA）、地理位置、語音或翻譯資料</strong>。</p>
+
+        <h2>5. 應用程式內購買與結算</h2>
         <p>所有訂閱與永久買斷均完全由 Apple App Store（StoreKit 2）處理。本應用僅接收系統回傳之匿名購買與權益狀態驗證，不會收集、檢視或儲存任何信用卡號、帳單地址或銀行帳戶資訊。</p>
 
-        <h2>5. 零追蹤、零廣告與客服電郵</h2>
+        <h2>6. 無廣告、無 IDFA、無第三方追蹤 SDK 與客服電郵</h2>
         <ul>
-          <li><strong>無第三方廣告與分析 SDK</strong>：本應用不包含任何廣告 SDK、第三方分析 SDK 或跨應用追蹤（無須請求 ATT 權限），不建立行為畫像，亦不出售或分享個人資料。</li>
+          <li><strong>零廣告與零追蹤</strong>：本應用不包含任何廣告 SDK、不收集 IDFA、不包含任何第三方分析或追蹤 SDK，亦不進行跨應用追蹤（無須請求 ATT 權限），不建立行為畫像，不出售或分享個人資料。</li>
           <li><strong>客服聯絡電郵</strong>：當您透過電子郵件聯絡技術支援時，您的電子郵件地址與來信內容僅用於回覆您的查詢，不會向第三方揭露或作行銷用途。</li>
         </ul>
 
-        <h2>6. 資料留存、使用者權利與兒童隱私</h2>
+        <h2>7. 資料留存、使用者權利與兒童隱私</h2>
         <ul>
           <li><strong>無帳號註冊機制</strong>：本應用無須註冊登入，不收集電話號碼、密碼或個人身分檔案。</li>
-          <li><strong>自主控制與刪除</strong>：您可隨時在應用內一鍵清除全部翻譯歷史，解除安裝本應用即可徹底清除本機資料；如需刪除雲端同步資料，請前往 iOS「設定 → Apple 帳號 → iCloud」操作。</li>
-          <li><strong>法定資料權利（GDPR / CCPA / CPRA / 香港個人資料（私隱）條例）</strong>：由於您的翻譯內容均保留於本機或個人私人 iCloud 空間，您可直接於裝置上行使查閱、更正、匯出與刪除權。如涉及客服來信紀錄之查詢或刪除請求，請透過下方信箱與我們聯絡。</li>
+          <li><strong>自主控制與刪除</strong>：您可隨時於應用內一鍵清除全部翻譯歷史，解除安裝本應用即可徹底清除本機資料；如需刪除雲端同步資料，請前往 iOS「設定 → Apple 帳號 → iCloud」操作。</li>
+          <li><strong>法定資料權利（GDPR / CCPA / CPRA / 香港個人資料（私隱）條例）</strong>：由於您的翻譯內容均保留於本機或個人私人 iCloud 資料庫，您可直接於裝置上行使查閱、更正、匯出與刪除權。如涉及客服來信紀錄之查詢或刪除請求，請透過下方信箱與我們聯絡。</li>
           <li><strong>兒童隱私聲明</strong>：本應用分級為 4+，不會故意收集 13 週歲以下（或在歐盟/英國等適用司法管轄區為 16 週歲以下）兒童的個人資料。如您認為兒童曾透過支援信箱向我們發送個人資料，請聯絡我們儘速刪除。</li>
         </ul>
 
-        <h2>7. 政策更新與聯絡我們</h2>
-        <p>我們可能隨功能更新或法規變動修訂本隱私政策，並於本頁面公布最新生效日期。如有任何疑問或私隱請求，請聯絡開發者：</p>
+        <h2>8. 政策更新與聯絡我們</h2>
+        <p>我們可能隨功能更新或法規變動修訂本隱私政策，並於本頁面公布最新更新日期。如有任何疑問或私隱請求，請聯絡開發者：</p>
         <ul>
           <li><strong>開發者</strong>：WHA CHAN（Panda Translate）</li>
           <li><strong>聯絡信箱</strong>：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a> · <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
           <li><strong>官方網站</strong>：<a href="https://pandatranslate.github.io/" target="_blank" rel="noopener">https://pandatranslate.github.io/</a></li>
         </ul>
         <div class="footer-links">
-          相關條款：<a href="./pandatranslate_termsofservice.html">使用者協議</a> · <a href="./pandatranslate_subscription.html">訂閱說明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+          相關連結：<a href="./pandatranslate_support.html">技術支援</a> · <a href="./pandatranslate_termsofservice.html">使用者協議</a> · <a href="./pandatranslate_subscription.html">訂閱說明</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
         </div>
       </article>
     </div>
