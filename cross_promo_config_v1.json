@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "updatedAt": "2026-12-25T19:38:43Z",
+  "updatedAt": "2026-12-29T01:10:00Z",
   "providerToken": "119095555",
   "excludedAppIDs": [
     "1332764696",
@@ -9,39 +9,29 @@
   ],
   "overlayPolicy": {
     "enabled": true,
-    "minAppSessions": 2,
-    "delayAfterResultSeconds": 1.2,
-    "globalCooldownDays": 7,
-    "perAppDismissCooldownDays": 30
+    "minAppSessions": 1,
+    "delayAfterResultSeconds": 0.8,
+    "globalCooldownDays": 1,
+    "perAppDismissCooldownDays": 7
   },
   "storefrontRouting": {
     "CN": [
       "6777063645",
-      "6759790914",
-      "1458077707",
-      "6850175430",
-      "6843205181"
+      "6759790914"
     ],
     "TW": [
       "6777063645",
-      "6759790914",
-      "1458077707",
-      "6850175430",
-      "6843205181"
+      "6759790914"
     ],
     "HK": [
       "6777063645",
-      "6759790914",
-      "1458077707",
-      "6850175430",
-      "6843205181"
+      "6759790914"
     ],
     "DEFAULT": [
       "6777063645",
       "6759790914",
       "1458077707",
-      "6850175430",
-      "6843205181"
+      "6850175430"
     ]
   },
   "apps": {
@@ -73,22 +63,22 @@
   },
   "customCopy": {
     "6777063645": {
-      "en": "Learn authentic Cantonese with pronunciation",
-      "zh-Hans": "零基础学地道粤语，发音练习",
-      "zh-Hant": "零基礎學道地粵語，發音練習",
-      "zh-Hant-HK": "學地道廣東話，即時發音練習",
-      "ja": "基礎から学ぶ広東語と発音練習",
-      "ko": "기초부터 배우는 광둥어와 발음 연습",
-      "de": "Kantonesisch lernen mit Aussprache",
-      "fr": "Cantonais et prononciation dès zéro",
-      "es": "Aprende cantonés con pronunciación",
-      "pt-PT": "Aprenda cantonês com pronúncia",
-      "ru": "Кантонский с нуля и произношение",
-      "ar": "تعلّم الكانتونية والنطق الصحيح",
-      "id": "Belajar bahasa Kanton dan pelafalan",
-      "vi": "Học tiếng Quảng Đông và phát âm",
-      "nl": "Leer Kantonees met uitspraak",
-      "fi": "Opi kantoninkiinaa ja ääntämistä"
+      "en": "Learn Cantonese · 28K Offline Dictionary",
+      "zh-Hans": "零基础学地道粤语 · 2.8万离线词典与发音",
+      "zh-Hant": "零基礎學道地粵語 · 2.8萬離線詞典發音",
+      "zh-Hant-HK": "學地道廣東話 · 2.8萬離線詞典與發音",
+      "ja": "広東語学習・2.8万語オフライン辞書と発音",
+      "ko": "광둥어 학습 · 2.8만 오프라인 사전과 발음",
+      "de": "Kantonesisch · 28T Offline-Wörterbuch",
+      "fr": "Cantonais · Dico hors ligne 28K mots",
+      "es": "Cantonés · Diccionario offline 28K",
+      "pt-PT": "Cantonês · Dicionário offline 28K",
+      "ru": "Кантонский · Офлайн-словарь 28 тыс.",
+      "ar": "تعلّم الكانتونية · قاموس أوفلاين 28 ألف",
+      "id": "Belajar Kanton · Kamus Offline 28K",
+      "vi": "Học tiếng Quảng Đông · Từ điển 28K",
+      "nl": "Kantonees · 28K offline woordenboek",
+      "fi": "Kantoninkiina · 28K offline-sanakirja"
     },
     "6759790914": {
       "en": "Track cost per day for smarter spending",
