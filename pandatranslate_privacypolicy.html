@@ -194,8 +194,11 @@
         <p><code>https://pandatranslate.github.io/cross_promo_config_v1.json</code></p>
         <p>This request is triggered solely when you choose to view that section. It <strong>does not contain or upload any user identity, account information, IDFA, location data, voice audio, or translation content</strong>.</p>
 
-        <h2>5. In-App Purchases &amp; Billing</h2>
+        <h2>5. In-App Purchases, Billing &amp; Subscription Lifecycle Notifications</h2>
         <p>All subscriptions and one-time lifetime purchases are processed exclusively by Apple App Store via StoreKit 2. The App only receives anonymous purchase entitlement verification from Apple's system. We do not collect, view, or store any credit card numbers, billing addresses, or bank account information.</p>
+        <ul>
+          <li><strong>App Store Server Notifications V2 (ASSN V2)</strong>: Apple sends anonymous subscription lifecycle events to the developer's Cloudflare Workers + D1 subscription status backend solely for entitlement status statistics and operational alerting. These notifications contain no voice recordings, text, translation content, or personal identity information, and are never used for tracking or advertising.</li>
+        </ul>
 
         <h2>6. Zero Ads, No IDFA, Zero Tracking &amp; Support Emails</h2>
         <ul>
@@ -258,8 +261,11 @@
         <p><code>https://pandatranslate.github.io/cross_promo_config_v1.json</code></p>
         <p>该请求<strong>不包含、亦不上传任何用户身份信息、设备广告标识符（IDFA）、地理位置、语音或翻译数据</strong>。</p>
 
-        <h2>5. 应用内购买与结算</h2>
+        <h2>5. 应用内购买、结算与订阅状态通知</h2>
         <p>所有订阅与永久买断均完全由 Apple App Store（StoreKit 2）直接处理。本应用仅从系统接收匿名的购买与权益状态校验，不会收集、接触或存储任何信用卡号、账单地址或银行账户信息。</p>
+        <ul>
+          <li><strong>App Store Server Notifications V2（ASSN V2）</strong>：Apple 会向开发者的 Cloudflare Workers + D1 订阅状态后端发送匿名订阅生命周期事件，仅用于权益状态统计与运维告警。该类通知不包含任何语音、文本、翻译内容或个人身份信息，也不用于追踪或广告。</li>
+        </ul>
 
         <h2>6. 无广告、无 IDFA、无第三方追踪 SDK 与客服邮件</h2>
         <ul>
@@ -322,8 +328,11 @@
         <p><code>https://pandatranslate.github.io/cross_promo_config_v1.json</code></p>
         <p>此請求<strong>不包含亦不上傳任何使用者身分資訊、裝置廣告識別碼（IDFA）、地理位置、語音或翻譯資料</strong>。</p>
 
-        <h2>5. 應用程式內購買與結算</h2>
+        <h2>5. 應用程式內購買、結算與訂閱狀態通知</h2>
         <p>所有訂閱與永久買斷均完全由 Apple App Store（StoreKit 2）處理。本應用僅接收系統回傳之匿名購買與權益狀態驗證，不會收集、檢視或儲存任何信用卡號、帳單地址或銀行帳戶資訊。</p>
+        <ul>
+          <li><strong>App Store Server Notifications V2（ASSN V2）</strong>：Apple 會向開發者的 Cloudflare Workers + D1 訂閱狀態後端發送匿名訂閱生命週期事件，僅用於權益狀態統計與維運告警。此類通知不包含任何語音、文字、翻譯內容或個人身分資訊，亦不用於追蹤或廣告。</li>
+        </ul>
 
         <h2>6. 無廣告、無 IDFA、無第三方追蹤 SDK 與客服電郵</h2>
         <ul>
