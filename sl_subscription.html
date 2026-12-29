@@ -23,7 +23,7 @@
         --border: #243657;
         --text: #f1f5f9;
         --muted: #94a3b8;
-        --accent: #00f0ff;
+        --accent: #38bdf8;
         --emerald: #10b981;
         --pill-bg: #0d1424;
       }
@@ -39,7 +39,7 @@
       -webkit-text-size-adjust: 100%;
     }
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -89,6 +89,15 @@
     }
     p, li { font-size: 14px; color: var(--text); margin: 6px 0; }
     ul { padding-inline-start: 18px; margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--pill-bg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
     a { color: var(--accent); text-decoration: none; word-break: break-word; }
     [data-lang] { display: none; }
     [data-lang].active { display: block; }
@@ -107,128 +116,173 @@
     <div data-lang="zh-Hans">
       <span class="badge">NETSENTRY · 网哨 PRO</span>
       <h1>订阅说明</h1>
-      <div class="meta">生效日期：2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <h2>1. 会员方案与权益</h2>
+      <div class="meta">生效日期：2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. 免费版规则</h2>
+      <ul>
+        <li><strong>局域网防蹭网扫描</strong>：无限次免费发起扫描，实时识别在线与陌生设备数量。</li>
+        <li><strong>全量设备名单查看</strong>：终身免费解锁 <strong>3 次</strong>（仅在主动打开全量列表时扣减，扫描本身不扣减）。</li>
+        <li><strong>带宽与延迟体检</strong>：终身免费完成 <strong>3 次</strong> 体验（取消、失败或上传降级不扣减；升级至 2.2 的用户从 0/3 重新起算）。</li>
+        <li><strong>信任白名单</strong>：每个 Wi-Fi 网络免费支持 <strong>3 台</strong> 信任设备。</li>
+        <li><strong>路由器高危端口</strong>：免费查看第 1 个检出的开放/高危端口风险说明与修复建议。</li>
+      </ul>
+      <h2>2. 会员方案与 Pro 权益</h2>
       <ul>
         <li><strong>网哨 Pro 年度会员（自动续期订阅）</strong>：符合条件的首次订阅用户可享 <strong>3 天免费试用</strong>，试用结束后按 App Store 结账页显示的地区年度价格自动续订。</li>
         <li><strong>网哨 Pro 永久买断（非消耗型内购）</strong>：一次性付费，永不续费，永久解锁全部 Pro 权益。</li>
-        <li><strong>Pro 核心权益</strong>：防蹭网扫描、无限台信任设备白名单与自定义备注、历次新增/离线设备变动对比、路由器 7 大高危端口逐项风险详解与修复指南、每日无限次带宽体检，以及全量网络巡检档案与 CSV 导出。</li>
+        <li><strong>Pro 核心权益</strong>：每个网络无限台信任设备白名单与自定义备注、历次新增/离线设备变动 Diff 完整时间线、全部 7 个探测端口（<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>）风险详解与修复步骤、无限次带宽体检、完整网络巡检档案与一键 CSV 导出。</li>
       </ul>
-      <h2>2. 扣款与自动续订规则</h2>
+      <h2>3. 扣款与自动续订规则</h2>
       <ul>
-        <li>确认购买后费用将从您的 Apple ID 账户扣除。</li>
+        <li>确认购买后费用将从您的 Apple 账户扣除。</li>
         <li>年度订阅将在当前计费周期结束前 <strong>24 小时内</strong> 自动续订并扣费，除非您提前至少 24 小时关闭自动续订。</li>
         <li>免费试用期间如未使用完即购买其他方案，未使用的试用时长将按 Apple 规则自动失效。</li>
       </ul>
-      <h2>3. 管理订阅、取消与恢复购买</h2>
+      <h2>4. 管理订阅、取消与恢复购买</h2>
       <ul>
         <li>打开 iPhone「设置」→ 点击顶部 Apple 账户 →「订阅」→ 选择 <strong>网哨（NetSentry）</strong> 即可随时管理或取消自动续订。</li>
-        <li>更换设备或重装应用后，可在应用内「系统设置 → 恢复 Pro 版本」一键恢复已购权益，亦可兑换 Apple 官方优惠码。</li>
+        <li>更换设备或重装应用后，可在应用内「设置 → 恢复 Pro 购买」一键恢复已购权益。</li>
         <li>退款由 Apple 统一审核处理，可通过 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 提交申请。</li>
+        <li>标准许可协议（EULA）：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
       </ul>
-      <h2>4. 联系我们</h2>
+      <h2>5. 联系我们</h2>
       <p>如对订阅或账单有任何疑问，请联系：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
     </div>
 
     <div data-lang="zh-Hant">
       <span class="badge">NETSENTRY · 網哨 PRO</span>
       <h1>訂閱說明</h1>
-      <div class="meta">生效日期：2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <h2>1. 會員方案與權益</h2>
+      <div class="meta">生效日期：2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. 免費版規則</h2>
+      <ul>
+        <li><strong>區域網路防蹭網掃描</strong>：無限次免費發起掃描，即時辨識線上與陌生裝置數量。</li>
+        <li><strong>完整裝置名單檢視</strong>：終身免費解鎖 <strong>3 次</strong>（僅於主動開啟完整清單時扣減，掃描本身不扣減）。</li>
+        <li><strong>頻寬與延遲體檢</strong>：終身免費完成 <strong>3 次</strong> 體驗（取消、失敗或上傳降級不扣減；升級至 2.2 的用戶從 0/3 重新起算）。</li>
+        <li><strong>信任白名單</strong>：每個 Wi-Fi 網路免費支援 <strong>3 台</strong> 信任裝置。</li>
+        <li><strong>路由器高危連接埠</strong>：免費檢視第 1 個偵測到的開放/高危連接埠風險說明與修復建議。</li>
+      </ul>
+      <h2>2. 會員方案與 Pro 權益</h2>
       <ul>
         <li><strong>網哨 Pro 年度會員（自動續期訂閱）</strong>：符合條件的首次訂閱用戶可享 <strong>3 天免費試用</strong>，試用結束後按 App Store 結帳頁顯示的地區年度價格自動續訂。</li>
         <li><strong>網哨 Pro 永久買斷（非消耗型內購）</strong>：一次性付費，永不續費，永久解鎖全部 Pro 權益。</li>
-        <li><strong>Pro 核心權益</strong>：防蹭網掃描、無限台信任裝置白名單與自訂備註、歷次新增/離線裝置變動比對、路由器 7 大高危連接埠逐項風險詳解與修復指南、每日無限次頻寬體檢，以及全量網路巡檢檔案與 CSV 匯出。</li>
+        <li><strong>Pro 核心權益</strong>：每個網路無限台信任裝置白名單與自訂備註、歷次新增/離線裝置變動 Diff 完整時間軸、全部 7 個探測連接埠（<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>）風險詳解與修復步驟、無限次頻寬體檢、完整網路巡檢檔案與一鍵 CSV 匯出。</li>
       </ul>
-      <h2>2. 扣款與自動續訂規則</h2>
+      <h2>3. 扣款與自動續訂規則</h2>
       <ul>
-        <li>確認購買後費用將從您的 Apple ID 帳戶扣除。</li>
+        <li>確認購買後費用將從您的 Apple 帳戶扣除。</li>
         <li>年度訂閱將在目前計費週期結束前 <strong>24 小時內</strong> 自動續訂並扣費，除非您提前至少 24 小時關閉自動續訂。</li>
         <li>免費試用期間若未使用完即購買其他方案，未使用的試用時長將依 Apple 規則自動失效。</li>
       </ul>
-      <h2>3. 管理訂閱、取消與恢復購買</h2>
+      <h2>4. 管理訂閱、取消與恢復購買</h2>
       <ul>
         <li>開啟 iPhone「設定」→ 點擊頂部 Apple 帳戶 →「訂閱項目」→ 選擇 <strong>網哨（NetSentry）</strong> 即可隨時管理或取消自動續訂。</li>
-        <li>更換裝置或重裝應用後，可在應用內「系統設定 → 恢復 Pro 版本」一鍵恢復已購權益，亦可兌換 Apple 官方優惠碼。</li>
+        <li>更換裝置或重裝應用後，可在應用內「設定 → 恢復 Pro 購買」一鍵恢復已購權益。</li>
         <li>退款由 Apple 統一審核處理，可透過 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 提交申請。</li>
+        <li>標準授權合約（EULA）：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
       </ul>
-      <h2>4. 聯絡我們</h2>
+      <h2>5. 聯絡我們</h2>
       <p>如對訂閱或帳單有任何疑問，請聯絡：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
     </div>
 
     <div data-lang="en">
       <span class="badge">NETSENTRY PRO</span>
       <h1>Subscription Information</h1>
-      <div class="meta">Effective Date: 2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <h2>1. Plans &amp; Pro Benefits</h2>
+      <div class="meta">Effective Date: 2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. Free Tier Rules</h2>
+      <ul>
+        <li><strong>LAN Intruder Scans</strong>: Unlimited free scans to detect online and unknown devices.</li>
+        <li><strong>Full Device List Unlocks</strong>: <strong>3 lifetime</strong> free unlocks (deducted only when opening the full device list, never on scan itself).</li>
+        <li><strong>Bandwidth &amp; Latency Audits</strong>: <strong>3 lifetime</strong> free completed checks (canceled, failed, or upload-degraded runs do not deduct; users upgrading to 2.2 start fresh at 0/3).</li>
+        <li><strong>Trusted Device Whitelist</strong>: Up to <strong>3 trusted devices</strong> per Wi-Fi network for free.</li>
+        <li><strong>Router Port Preview</strong>: Free risk details and remediation guide for the first detected open/high-risk port.</li>
+      </ul>
+      <h2>2. Plans &amp; Pro Benefits</h2>
       <ul>
         <li><strong>NetSentry Pro Yearly (Auto-Renewable Subscription)</strong>: Eligible first-time subscribers receive a <strong>3-day free trial</strong>, followed by annual billing at the regional price shown on the App Store payment sheet.</li>
         <li><strong>NetSentry Pro Lifetime (One-Time Purchase)</strong>: Pay once, never renews, permanently unlocks all Pro features.</li>
-        <li><strong>Included Pro Features</strong>: Wi-Fi guard scanning, unlimited trusted device whitelist &amp; custom notes, join/depart device diff history, full 7-port router risk breakdown &amp; remediation guides, unlimited daily bandwidth audits, and full per-network archive with CSV export.</li>
+        <li><strong>Included Pro Features</strong>: Unlimited trusted devices &amp; custom notes per network, full join/depart device diff timeline, complete risk breakdowns &amp; remediation steps for all 7 audited router ports (<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>), unlimited bandwidth audits, and full per-network archive with CSV export.</li>
       </ul>
-      <h2>2. Billing &amp; Auto-Renewal</h2>
+      <h2>3. Billing &amp; Auto-Renewal</h2>
       <ul>
         <li>Payment is charged to your Apple Account upon confirmation of purchase.</li>
         <li>Yearly subscriptions automatically renew within <strong>24 hours</strong> prior to the end of the current billing period unless auto-renew is turned off at least 24 hours before the period ends.</li>
         <li>Any unused portion of a free trial period is forfeited when purchasing another subscription where applicable under Apple rules.</li>
       </ul>
-      <h2>3. Managing, Canceling &amp; Restoring</h2>
+      <h2>4. Managing, Canceling &amp; Restoring</h2>
       <ul>
         <li>Manage or cancel anytime in iOS <strong>Settings → Apple Account → Subscriptions → NetSentry</strong>.</li>
-        <li>Use <strong>Settings → Restore Pro</strong> inside NetSentry to restore active purchases on new or reinstalled devices, or redeem an Apple Offer Code.</li>
+        <li>Use <strong>Settings → Restore Pro Purchases</strong> inside NetSentry to restore active purchases on new or reinstalled devices.</li>
         <li>Refund requests are handled directly by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        <li>Standard License Agreement (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
       </ul>
-      <h2>4. Contact</h2>
+      <h2>5. Contact</h2>
       <p>Questions about subscriptions or billing? Email us at <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
     </div>
 
     <div data-lang="ar">
       <span class="badge">NETSENTRY PRO</span>
       <h1>تفاصيل الاشتراك</h1>
-      <div class="meta">تاريخ السريان: 2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <h2>1. الخطط ومزايا Pro</h2>
+      <div class="meta">تاريخ السريان: 2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. قواعد الخطة المجانية</h2>
+      <ul>
+        <li><strong>فحص أجهزة الشبكة المحلية</strong>: فحوصات مجانية غير محدودة لكشف الأجهزة المتصلة والغريبة.</li>
+        <li><strong>فتح القائمة الكاملة للأجهزة</strong>: <strong>3 مرات مجانية مدى الحياة</strong> (يُخصم فقط عند فتح القائمة الكاملة وليس عند الفحص).</li>
+        <li><strong>فحص عرض النطاق والبنق</strong>: <strong>3 فحوصات مكتملة مجانية مدى الحياة</strong> (لا تُخصم الفحوصات الملغاة أو الفاشلة أو غير المكتملة؛ يبدأ مستخدمو الترقية إلى 2.2 من 0/3).</li>
+        <li><strong>قائمة الأجهزة الموثوقة</strong>: حتى <strong>3 أجهزة موثوقة</strong> لكل شبكة Wi-Fi مجاناً.</li>
+        <li><strong>معاينة منفذ الموجه</strong>: عرض مجاني لتفاصيل المخاطر وخطوات الإصلاح لأول منفذ مفتوح/عالي الخطورة.</li>
+      </ul>
+      <h2>2. الخطط ومزايا Pro</h2>
       <ul>
         <li><strong>اشتراك NetSentry Pro السنوي (متجدد تلقائياً)</strong>: يحصل المشتركون الجدد المؤهلون على <strong>تجربة مجانية لمدة 3 أيام</strong>، يليها تجديد سنوي بالسعر الإقليمي المعروض في شاشة الدفع على App Store.</li>
         <li><strong>NetSentry Pro مدى الحياة (شراء لمرة واحدة)</strong>: دفعة واحدة بدون تجديد، تفتح جميع ميزات Pro بشكل دائم.</li>
-        <li><strong>مزايا Pro</strong>: فحص حماية Wi-Fi، قائمة أجهزة موثوقة غير محدودة مع ملاحظات مخصصة، مقارنة الأجهزة المنضمة والمنقطعة، تفاصيل مخاطر 7 منافذ للموجه وخطوات الإصلاح، فحوصات سرعة يومية بلا حدود، وأرشيف كامل لكل شبكة مع تصدير CSV.</li>
+        <li><strong>مزايا Pro</strong>: قائمة أجهزة موثوقة غير محدودة مع ملاحظات مخصصة لكل شبكة، سجل كامل لمقارنة الأجهزة المنضمة والمنقطعة، تفاصيل مخاطر وخطوات إصلاح جميع المنافذ الـ 7 (<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>)، فحوصات عرض نطاق غير محدودة، وأرشيف كامل مع تصدير CSV.</li>
       </ul>
-      <h2>2. الفوترة والتجديد التلقائي</h2>
+      <h2>3. الفوترة والتجديد التلقائي</h2>
       <ul>
         <li>يتم خصم المبلغ من حساب Apple الخاص بك عند تأكيد الشراء.</li>
         <li>يتجدد الاشتراك السنوي تلقائياً خلال <strong>24 ساعة</strong> قبل نهاية الفترة الحالية ما لم يتم إيقاف التجديد التلقائي قبل 24 ساعة على الأقل.</li>
       </ul>
-      <h2>3. إدارة الاشتراك والإلغاء والاستعادة</h2>
+      <h2>4. إدارة الاشتراك والإلغاء والاستعادة</h2>
       <ul>
         <li>يمكنك الإدارة أو الإلغاء في أي وقت عبر <strong>الإعدادات → حساب Apple → الاشتراكات → NetSentry</strong>.</li>
-        <li>استخدم خيار <strong>استعادة Pro</strong> داخل إعدادات التطبيق لاستعادة المشتريات على جهاز جديد أو بعد إعادة التثبيت.</li>
+        <li>استخدم خيار <strong>استعادة مشتريات Pro</strong> داخل إعدادات التطبيق لاستعادة المشتريات على جهاز جديد أو بعد إعادة التثبيت.</li>
         <li>تتم معالجة طلبات الاسترداد مباشرة عبر Apple على <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        <li>اتفاقية الترخيص القياسية (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
       </ul>
-      <h2>4. التواصل</h2>
+      <h2>5. التواصل</h2>
       <p>لأي استفسار حول الاشتراك أو الفوترة، تواصل معنا عبر: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
     </div>
 
     <div data-lang="ms">
       <span class="badge">NETSENTRY PRO</span>
       <h1>Maklumat Langganan</h1>
-      <div class="meta">Tarikh Berkuat Kuasa: 2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <h2>1. Pelan &amp; Kelebihan Pro</h2>
+      <div class="meta">Tarikh Berkuat Kuasa: 2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <h2>1. Peraturan Pelan Percuma</h2>
+      <ul>
+        <li><strong>Imbasan Peranti LAN</strong>: Imbasan percuma tanpa had untuk mengesan peranti aktif dan asing.</li>
+        <li><strong>Buka Senarai Penuh Peranti</strong>: <strong>3 kali percuma sepanjang hayat</strong> (ditolak hanya apabila membuka senarai penuh, bukan semasa imbasan).</li>
+        <li><strong>Audit Lebar Jalur &amp; Kependaman</strong>: <strong>3 ujian lengkap percuma sepanjang hayat</strong> (ujian terbatal, gagal atau terdegradasi muat naik tidak ditolak; pengguna yang menaik taraf ke 2.2 bermula semula pada 0/3).</li>
+        <li><strong>Senarai Putih Dipercayai</strong>: Sehingga <strong>3 peranti dipercayai</strong> bagi setiap rangkaian Wi-Fi secara percuma.</li>
+        <li><strong>Pratonton Port Penghala</strong>: Butiran risiko dan panduan pembaikan percuma untuk port terbuka/berisiko tinggi pertama yang dikesan.</li>
+      </ul>
+      <h2>2. Pelan &amp; Kelebihan Pro</h2>
       <ul>
         <li><strong>NetSentry Pro Tahunan (Langganan Pembaharuan Automatik)</strong>: Pelanggan kali pertama yang layak menikmati <strong>percubaan percuma 3 hari</strong>, diikuti bil tahunan mengikut harga serantau yang dipaparkan di App Store.</li>
         <li><strong>NetSentry Pro Seumur Hidup (Pembelian Sekali Sahaja)</strong>: Bayar sekali, tidak diperbaharui, membuka semua ciri Pro secara kekal.</li>
-        <li><strong>Ciri Pro Termasuk</strong>: Imbasan pengawal Wi-Fi, senarai putih peranti dipercayai tanpa had &amp; nota tersuai, perbandingan peranti masuk/keluar, pecahan risiko penuh 7 port penghala &amp; panduan pembaikan, audit lebar jalur harian tanpa had, dan arkib penuh mengikut rangkaian dengan eksport CSV.</li>
+        <li><strong>Ciri Pro Termasuk</strong>: Peranti dipercayai &amp; nota tersuai tanpa had bagi setiap rangkaian, garis masa perubahan peranti masuk/keluar penuh, pecahan risiko &amp; pembaikan untuk kesemua 7 port penghala (<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>), audit lebar jalur tanpa had, dan arkib penuh dengan eksport CSV.</li>
       </ul>
-      <h2>2. Pengebilan &amp; Pembaharuan Automatik</h2>
+      <h2>3. Pengebilan &amp; Pembaharuan Automatik</h2>
       <ul>
         <li>Bayaran akan dicaj ke Akaun Apple anda selepas pengesahan pembelian.</li>
         <li>Langganan tahunan diperbaharui secara automatik dalam tempoh <strong>24 jam</strong> sebelum tamat tempoh semasa melainkan pembaharuan automatik dimatikan sekurang-kurangnya 24 jam sebelum tamat tempoh.</li>
       </ul>
-      <h2>3. Urus, Batal &amp; Pulihkan Pembelian</h2>
+      <h2>4. Urus, Batal &amp; Pulihkan Pembelian</h2>
       <ul>
         <li>Urus atau batal bila-bila masa melalui iOS <strong>Tetapan → Akaun Apple → Langganan → NetSentry</strong>.</li>
-        <li>Gunakan <strong>Tetapan → Pulihkan Pro</strong> dalam aplikasi untuk menyegerakkan pembelian aktif pada peranti baharu atau selepas pemasangan semula.</li>
+        <li>Gunakan <strong>Tetapan → Pulihkan Pembelian Pro</strong> dalam aplikasi untuk memulihkan pembelian aktif pada peranti baharu atau selepas pemasangan semula.</li>
         <li>Permintaan bayaran balik diuruskan terus oleh Apple melalui <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        <li>Perjanjian Lesen Standard (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
       </ul>
-      <h2>4. Hubungi Kami</h2>
+      <h2>5. Hubungi Kami</h2>
       <p>Ada soalan tentang langganan atau bil? E-mel kami di <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
     </div>
   </div>

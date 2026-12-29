@@ -15,6 +15,7 @@
       --accent: #0284c7;
       --emerald: #059669;
       --pill-bg: #f1f5f9;
+      --callout-bg: #f0f9ff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -23,9 +24,10 @@
         --border: #243657;
         --text: #f1f5f9;
         --muted: #94a3b8;
-        --accent: #00f0ff;
+        --accent: #38bdf8;
         --emerald: #10b981;
         --pill-bg: #0d1424;
+        --callout-bg: #0f1e36;
       }
     }
     * { box-sizing: border-box; }
@@ -39,7 +41,7 @@
       -webkit-text-size-adjust: 100%;
     }
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -87,8 +89,24 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 4px;
     }
+    .callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
     p, li { font-size: 14px; color: var(--text); margin: 6px 0; }
     ul { padding-inline-start: 18px; margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--pill-bg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
     a { color: var(--accent); text-decoration: none; word-break: break-word; }
     [data-lang] { display: none; }
     [data-lang].active { display: block; }
@@ -104,124 +122,221 @@
       <button class="lang-btn" data-set-lang="ms">Bahasa Melayu</button>
     </div>
 
+    <div id="privacy-choices" style="position:relative;top:-8px;"></div>
+
     <div data-lang="zh-Hans">
       <span class="badge">NETSENTRY · 网哨</span>
       <h1>隐私政策</h1>
-      <div class="meta">生效日期：2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <p>感谢您使用 <strong>网哨（NetSentry）</strong>。我们高度重视您的隐私与数据安全，本政策如实说明应用内的数据处理方式。</p>
+      <div class="meta">生效日期：2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <p>感谢您使用 <strong>网哨（NetSentry）</strong>。本政策如实说明应用在设备本地、第三方服务及订阅通知服务端的数据处理方式。</p>
+
       <h2>1. 本地网络与防蹭网扫描</h2>
       <ul>
-        <li>仅当您主动点击「一键防蹭网扫描」或端口安全体检时，应用才会在当前连接的本地局域网（LAN）内探测在线设备与路由器高危端口状态。</li>
-        <li>本应用<strong>不请求也不收集精确或粗略地理位置权限</strong>；所有局域网设备列表、信任白名单与巡检档案仅保存在您的设备本地，绝不上传至任何自有服务器。</li>
+        <li>仅当您主动发起「一键防蹭网扫描」或端口安全体检时，应用才会在当前连接的本地局域网（LAN）内探测在线设备与 7 个常见高危路由器端口（<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>）。</li>
+        <li>应用<strong>不请求也不收集精确或粗略地理位置权限</strong>。所有局域网设备列表、信任白名单、自定义备注、变动 Diff 与巡检档案仅保存在您的设备本地（SwiftData / UserDefaults），绝不上传至自有服务器。</li>
       </ul>
-      <h2>2. 带宽体检与巡检档案</h2>
+
+      <h2>2. 本机 Keychain 持久化说明（卸载后保留边界）</h2>
       <ul>
-        <li>带宽体检时仅直连公开测速节点以测量下载/上传速率、延迟与抖动，并实时展示公网 IP 与 DNS 一致性结果。</li>
-        <li>所有网络档案与带宽记录仅保存在设备本地，我们不建立云端账号或收集个人测速档案。</li>
+        <li>为防止免费试用配额被异常重置并维持离线 Pro 权益状态，应用使用系统 iOS Keychain（<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>）仅在本设备安全存储匿名的配额计数器（<code>bw_lifetime_used</code>、<code>guard_lifetime_used</code>）及 Pro 解锁标志。</li>
+        <li>按 iOS 系统机制，卸载并重新安装应用后，上述 <strong>Keychain 中的匿名计数器与本地权益标志仍可能保留在当前设备</strong>（不上传云端、不同步至 iCloud，也不含任何个人身份信息）。</li>
       </ul>
-      <h2>3. 诊断统计与追踪说明</h2>
+
+      <h2>3. 外部网络请求与第三方服务</h2>
       <ul>
-        <li><strong>无第三方广告与追踪</strong>：应用不含任何第三方广告 SDK，不请求 App Tracking Transparency 授权，也不收集 IDFA（<code>NSPrivacyTracking = false</code>）。</li>
-        <li><strong>分析与崩溃诊断</strong>：仅使用官方核心分析产物 <code>FirebaseAnalyticsCore</code>（不含 IDFA 与 AdIdSupport，<code>NSPrivacyTracking = false</code>）及 Firebase Crashlytics 进行匿名分析与崩溃诊断，用于功能稳定性与体验改进，不关联个人身份。应用会就 Pro 订阅与试用自动续订状态上报匿名购买/订阅状态事件（不含个人身份信息，不关联用户身份，不用于跨应用追踪，仅用于产品聚合分析），与 App Store Connect 隐私标签中的 Purchase History（Analytics、Not Linked、Not Tracking）严格一致。</li>
+        <li><strong>带宽体检与 GeoIP 查询</strong>：测试时会直连公共测速节点，并向 <code>whois.pconline.com.cn</code> 与 <code>1.1.1.1/cdn-cgi/trace</code> 查询当前公网 IP 的归属区域与运营商信息。请求期间您的公网 IP 对相应服务商瞬时可见，我们不将您的 IP 存入任何自有服务器。</li>
+        <li><strong>DNS 一致性校验（DoH）</strong>：会向 <code>dns.alidns.com</code> 与 <code>cloudflare-dns.com</code> 发起固定域名（<code>apple.com</code>）的 HTTPS DNS 查询用于对比劫持风险；您的公网源 IP 对相应 DoH 提供商瞬时可见，查询目标不包含您的浏览记录。</li>
+        <li><strong>更多作品目录</strong>：应用会访问 <code>pandatranslate.github.io/OnlineAppId.txt</code> 获取团队其他已上架应用 ID 列表（静态文本，不上传个人数据）。</li>
+        <li><strong>FirebaseAnalyticsCore（不含 IDFA）与 FirebaseCrashlytics</strong>：用于收集匿名的产品交互事件、崩溃诊断数据与匿名购买/订阅状态事件（含 <code>storefront</code> 国家/地区码）。上述三类数据在隐私清单（<code>NSPrivacyTracking = false</code>）中均为 <strong>不关联身份（Not Linked）</strong>、<strong>不用于追踪（Not Tracking）</strong>。应用不含任何第三方广告 SDK，不请求 ATT 权限，不读取 IDFA。</li>
       </ul>
-      <h2>4. 数据删除与联系我们</h2>
-      <p>您可随时在应用内清空巡检档案与信任白名单，或卸载应用彻底清除所有本地数据。联系邮箱：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+
+      <h2>4. 订阅状态通知服务端（ASSN V2）</h2>
+      <ul>
+        <li>我们部署了基于 <strong>Cloudflare Workers + D1</strong> 的 Apple App Store 服务器通知（ASSN V2）接收端点，仅接收 Apple 主动推送的匿名交易与订阅状态事件（包含 <code>original_transaction_id</code>、<code>transaction_id</code>、<code>storefront</code>、<code>offer_type</code>、<code>auto_renew_status</code> 及起止时间戳），用于订阅健康监控、故障排查与异常告警。</li>
+        <li>该服务端<strong>不是用户账号系统</strong>，不收集姓名、邮箱、电话、局域网设备列表或测速历史。记录仅在运维排障与财务对账所需的合理期限内保留，之后定期清理。</li>
+      </ul>
+
+      <h2 id="privacy-choices-zh-hans">5. 隐私选择、数据控制与联系我们</h2>
+      <div class="callout">
+        <p><strong>您的隐私选择（Privacy Choices）：</strong></p>
+        <ul>
+          <li>应用未请求定位权限或跨应用追踪（ATT）权限，亦不向第三方广告商共享数据。您可在 iOS「设置 → NetSentry」中随时撤销「本地网络」或「照片（仅添加）」权限。</li>
+          <li>您可在应用内清空巡检档案、带宽记录与信任白名单（SwiftData / UserDefaults 本地数据将即刻移除）。如需了解 Keychain 保留边界或请求隐私协助，请通过下方邮箱联系我们。</li>
+          <li>支持与隐私邮箱：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></li>
+        </ul>
+      </div>
     </div>
 
     <div data-lang="zh-Hant">
       <span class="badge">NETSENTRY · 網哨</span>
       <h1>隱私權政策</h1>
-      <div class="meta">生效日期：2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <p>感謝您使用 <strong>網哨（NetSentry）</strong>。我們高度重視您的隱私與資料安全，本政策如實說明應用內的資料處理方式。</p>
+      <div class="meta">生效日期：2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <p>感謝您使用 <strong>網哨（NetSentry）</strong>。本政策如實說明應用在裝置本機、第三方服務及訂閱通知服務端的資料處理方式。</p>
+
       <h2>1. 區域網路與防蹭網掃描</h2>
       <ul>
-        <li>僅當您主動點擊「一鍵防蹭網掃描」或連接埠安全體檢時，應用才會在目前連線的區域網路（LAN）內探測線上裝置與路由器高危連接埠狀態。</li>
-        <li>本應用<strong>不請求亦不收集精確或粗略地理位置權限</strong>；所有區域網路裝置清單、信任白名單與巡檢檔案僅儲存在您的裝置本機，絕不上傳至任何自有伺服器。</li>
+        <li>僅當您主動發起「一鍵防蹭網掃描」或連接埠安全體檢時，應用才會在目前連線的區域網路（LAN）內探測線上裝置與 7 個常見高危路由器連接埠（<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>）。</li>
+        <li>應用<strong>不請求亦不收集精確或粗略地理位置權限</strong>。所有區域網路裝置清單、信任白名單、自訂備註、變動 Diff 與巡檢檔案僅儲存在您的裝置本機（SwiftData / UserDefaults），絕不上傳至自有伺服器。</li>
       </ul>
-      <h2>2. 頻寬體檢與巡檢檔案</h2>
+
+      <h2>2. 本機 Keychain 持久化說明（解除安裝後保留邊界）</h2>
       <ul>
-        <li>頻寬體檢時僅直連公開測速節點以量測下載/上傳速率、延遲與抖動，並即時顯示公網 IP 與 DNS 一致性結果。</li>
-        <li>所有網路檔案與頻寬記錄僅儲存在裝置本機，我們不建立雲端帳號或收集個人測速檔案。</li>
+        <li>為防止免費試用額度被異常重設並維持離線 Pro 權益狀態，應用使用系統 iOS Keychain（<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>）僅在本裝置安全儲存匿名的額度計數器（<code>bw_lifetime_used</code>、<code>guard_lifetime_used</code>）及 Pro 解鎖旗標。</li>
+        <li>依 iOS 系統機制，解除安裝並重新安裝應用後，上述 <strong>Keychain 中的匿名計數器與本機權益旗標仍可能保留於目前裝置</strong>（不上傳雲端、不同步至 iCloud，亦不含任何個人身分資訊）。</li>
       </ul>
-      <h2>3. 診斷統計與追蹤說明</h2>
+
+      <h2>3. 外部網路請求與第三方服務</h2>
       <ul>
-        <li><strong>無第三方廣告與追蹤</strong>：應用不含任何第三方廣告 SDK，不請求 App Tracking Transparency 授權，亦不收集 IDFA（<code>NSPrivacyTracking = false</code>）。</li>
-        <li><strong>分析與當機診斷</strong>：僅使用官方核心分析產物 <code>FirebaseAnalyticsCore</code>（不含 IDFA 與 AdIdSupport，<code>NSPrivacyTracking = false</code>）及 Firebase Crashlytics 進行匿名分析與當機診斷，用於功能穩定性與體驗改進，不關聯個人身份。應用會就 Pro 訂閱與試用自動續訂狀態回報匿名購買/訂閱狀態事件（不含個人身份資訊，不關聯使用者身份，不用於跨應用追蹤，僅用於產品聚合分析），與 App Store Connect 隱私權標籤中的 Purchase History（Analytics、Not Linked、Not Tracking）嚴格一致。</li>
+        <li><strong>頻寬體檢與 GeoIP 查詢</strong>：測試時會直連公共測速節點，並向 <code>whois.pconline.com.cn</code> 與 <code>1.1.1.1/cdn-cgi/trace</code> 查詢目前公網 IP 的歸屬區域與電信業者資訊。請求期間您的公網 IP 對相應服務商瞬時可見，我們不將您的 IP 存入任何自有伺服器。</li>
+        <li><strong>DNS 一致性校驗（DoH）</strong>：會向 <code>dns.alidns.com</code> 與 <code>cloudflare-dns.com</code> 發起固定網域（<code>apple.com</code>）的 HTTPS DNS 查詢用於比對劫持風險；您的公網來源 IP 對相應 DoH 提供商瞬時可見，查詢目標不包含您的瀏覽紀錄。</li>
+        <li><strong>更多作品目錄</strong>：應用會存取 <code>pandatranslate.github.io/OnlineAppId.txt</code> 取得團隊其他已上架應用 ID 清單（靜態文字，不上傳個人資料）。</li>
+        <li><strong>FirebaseAnalyticsCore（不含 IDFA）與 FirebaseCrashlytics</strong>：用於收集匿名的產品互動事件、當機診斷資料與匿名購買/訂閱狀態事件（含 <code>storefront</code> 國家/地區碼）。上述三類資料在隱私清單（<code>NSPrivacyTracking = false</code>）中均為 <strong>不關聯身分（Not Linked）</strong>、<strong>不用於追蹤（Not Tracking）</strong>。應用不含任何第三方廣告 SDK，不請求 ATT 權限，不讀取 IDFA。</li>
       </ul>
-      <h2>4. 資料刪除與聯絡我們</h2>
-      <p>您可隨時在應用內清空巡檢檔案與信任白名單，或解除安裝應用徹底清除所有本機資料。聯絡信箱：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+
+      <h2>4. 訂閱狀態通知服務端（ASSN V2）</h2>
+      <ul>
+        <li>我們部署了基於 <strong>Cloudflare Workers + D1</strong> 的 Apple App Store 伺服器通知（ASSN V2）接收端點，僅接收 Apple 主動推送的匿名交易與訂閱狀態事件（包含 <code>original_transaction_id</code>、<code>transaction_id</code>、<code>storefront</code>、<code>offer_type</code>、<code>auto_renew_status</code> 及起迄時間戳記），用於訂閱健康監控、故障排查與異常告警。</li>
+        <li>該服務端<strong>不是使用者帳號系統</strong>，不收集姓名、電子郵件、電話、區域網路裝置清單或測速歷史。紀錄僅在維運排障與對帳所需的合理期間內保留，之後定期清理。</li>
+      </ul>
+
+      <h2 id="privacy-choices-zh-hant">5. 隱私選擇、資料控制與聯絡我們</h2>
+      <div class="callout">
+        <p><strong>您的隱私選擇（Privacy Choices）：</strong></p>
+        <ul>
+          <li>應用未請求定位權限或跨應用追蹤（ATT）權限，亦不向第三方廣告商共享資料。您可在 iOS「設定 → NetSentry」中隨時撤銷「區域網路」或「照片（僅新增）」權限。</li>
+          <li>您可在應用內清空巡檢檔案、頻寬紀錄與信任白名單（SwiftData / UserDefaults 本機資料將即刻移除）。如需了解 Keychain 保留邊界或請求隱私協助，請透過下方信箱聯絡我們。</li>
+          <li>支援與隱私信箱：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></li>
+        </ul>
+      </div>
     </div>
 
     <div data-lang="en">
       <span class="badge">NETSENTRY</span>
       <h1>Privacy Policy</h1>
-      <div class="meta">Effective Date: 2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <p>Thank you for using <strong>NetSentry</strong>. We respect your privacy and are committed to transparent, local-first data handling.</p>
+      <div class="meta">Effective Date: 2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <p>Thank you for using <strong>NetSentry</strong>. This policy accurately describes how data is handled on your device, by third-party endpoints, and by our subscription notification service.</p>
+
       <h2>1. Local Network &amp; Wi-Fi Guard Scan</h2>
       <ul>
-        <li>LAN device discovery and router port security audits run only when initiated by you on your current local network.</li>
-        <li>NetSentry <strong>does not request or collect location data</strong>. All discovered devices, trusted whitelists, and network archives stay strictly on your device and are never uploaded to any first-party server.</li>
+        <li>LAN device discovery and router port security audits run only when initiated by you on your connected local network across 7 commonly targeted router ports (<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>).</li>
+        <li>NetSentry <strong>does not request or collect location data</strong>. All discovered devices, trusted whitelists, custom notes, join/depart diffs, and inspection archives stay strictly on your device (SwiftData / UserDefaults) and are never uploaded to any first-party server.</li>
       </ul>
-      <h2>2. Bandwidth Audits &amp; Local Archives</h2>
+
+      <h2>2. On-Device Keychain Persistence (Uninstall Retention Boundary)</h2>
       <ul>
-        <li>Bandwidth checks connect directly to public test endpoints to measure download/upload speed, latency, jitter, and DNS integrity.</li>
-        <li>Your audit archives are stored locally on your device only. We do not create user accounts or collect personal profiles.</li>
+        <li>To preserve free-trial quota integrity and offline Pro entitlement status, NetSentry stores anonymous quota counters (<code>bw_lifetime_used</code>, <code>guard_lifetime_used</code>) and the Pro entitlement flag in the iOS Keychain using <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>.</li>
+        <li>Because of standard iOS Keychain behavior, <strong>these anonymous Keychain counters and entitlement flags may persist on the same device even after you uninstall and reinstall the app</strong>. They are never synced to iCloud, never uploaded to any server, and contain no personal identifiers.</li>
       </ul>
-      <h2>3. Diagnostics &amp; Tracking</h2>
+
+      <h2>3. External Network Lookups &amp; Third-Party Services</h2>
       <ul>
-        <li><strong>No Third-Party Ads or Tracking</strong>: NetSentry contains no third-party advertising SDKs, does not request App Tracking Transparency permission, and does not collect the IDFA (<code>NSPrivacyTracking = false</code>).</li>
-        <li><strong>Analytics &amp; Crash Diagnostics</strong>: Uses only the official core artifact <code>FirebaseAnalyticsCore</code> (which excludes IDFA and AdIdSupport, <code>NSPrivacyTracking = false</code>) and Firebase Crashlytics for anonymous analytics and crash diagnostics to improve app stability and experience, without identifying you personally. NetSentry reports anonymous purchase and subscription status events for Pro subscriptions and trial auto-renewal status (containing no personally identifiable information, not linked to user identity, not used for cross-app tracking, and used solely for aggregate product analytics), strictly aligned with the App Store Connect privacy label Purchase History (Analytics, Not Linked, Not Tracking).</li>
+        <li><strong>Bandwidth Audits &amp; GeoIP Lookup</strong>: Tests connect directly to public speed test endpoints and query <code>whois.pconline.com.cn</code> and <code>1.1.1.1/cdn-cgi/trace</code> to display your public IP region and ISP. Your public IP is transiently visible to those providers during the request; we do not store your IP on any first-party server.</li>
+        <li><strong>DNS Integrity Check (DoH)</strong>: Sends HTTPS DNS queries for the hardcoded domain <code>apple.com</code> to <code>dns.alidns.com</code> and <code>cloudflare-dns.com</code> to compare against system resolution for hijack risk. Your source IP is transiently visible to those DoH providers; no browsing history is ever queried.</li>
+        <li><strong>More Apps Catalog</strong>: Fetches <code>pandatranslate.github.io/OnlineAppId.txt</code> (a static text file listing our other published App Store IDs; zero personal data is uploaded).</li>
+        <li><strong>FirebaseAnalyticsCore (IDFA-free) &amp; FirebaseCrashlytics</strong>: Collect anonymous product interaction events, crash diagnostics, and anonymous purchase/subscription status events (including the <code>storefront</code> country code). In our Privacy Manifest (<code>NSPrivacyTracking = false</code>), all three data types are <strong>Not Linked</strong> and <strong>Not Tracking</strong>. NetSentry includes zero third-party ad SDKs, never requests ATT permission, and never reads IDFA.</li>
       </ul>
-      <h2>4. Data Deletion &amp; Contact</h2>
-      <p>You can clear archives and trusted devices inside the app at any time or uninstall the app to remove all local data. Contact: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+
+      <h2>4. Subscription Status Notification Service (ASSN V2)</h2>
+      <ul>
+        <li>We operate an Apple App Store Server Notifications V2 (ASSN V2) receiver on <strong>Cloudflare Workers + D1</strong> to receive anonymous transaction and renewal status events pushed directly by Apple (<code>original_transaction_id</code>, <code>transaction_id</code>, <code>storefront</code>, <code>offer_type</code>, <code>auto_renew_status</code>, and purchase/expiry timestamps) solely for internal subscription health monitoring, troubleshooting, and operational alerts.</li>
+        <li>This service is <strong>not a user account system</strong> and never collects names, email addresses, phone numbers, LAN device lists, or speed test histories. Records are retained only for a reasonable operational and reconciliation period and periodically purged.</li>
+      </ul>
+
+      <h2 id="privacy-choices-en">5. Privacy Choices, Data Controls &amp; Contact</h2>
+      <div class="callout">
+        <p><strong>Privacy Choices:</strong></p>
+        <ul>
+          <li>NetSentry does not request location or App Tracking Transparency (ATT) permissions and does not share data with third-party advertisers. You may revoke Local Network or Photos (Add Only) permissions anytime in iOS <strong>Settings → NetSentry</strong>.</li>
+          <li>You can clear local inspection archives, bandwidth records, and trusted device whitelists inside the app (removing SwiftData / UserDefaults records immediately). Please note the Keychain <code>ThisDeviceOnly</code> retention boundary described in Section 2. For privacy inquiries or assistance, email us below.</li>
+          <li>Support &amp; Privacy Email: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></li>
+        </ul>
+      </div>
     </div>
 
     <div data-lang="ar">
       <span class="badge">NETSENTRY</span>
       <h1>سياسة الخصوصية</h1>
-      <div class="meta">تاريخ السريان: 2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <p>شكراً لاستخدامك <strong>NetSentry</strong>. نحن نحترم خصوصيتك ونلتزم بالشفافية الكاملة والمعالجة المحلية للبيانات.</p>
+      <div class="meta">تاريخ السريان: 2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <p>شكراً لاستخدامك <strong>NetSentry</strong>. توضح هذه السياسة بدقة كيفية معالجة البيانات محلياً على جهازك وعبر الخدمات الخارجية وخادم إشعارات الاشتراك.</p>
+
       <h2>1. الشبكة المحلية وفحص حماية Wi-Fi</h2>
       <ul>
-        <li>يتم فحص أجهزة الشبكة المحلية ومنافذ الموجه فقط عند بدء الفحص يدوياً من قبلك.</li>
-        <li>لا يطلب التطبيق <strong>أي أذونات للموقع الجغرافي ولا يجمع بيانات الموقع</strong>. تبقى جميع قوائم الأجهزة والأجهزة الموثوقة والأرشيف محلياً على جهازك فقط ولا يتم رفعها إلى أي خادم خاص بنا.</li>
+        <li>يتم فحص أجهزة الشبكة المحلية و7 منافذ شائعة عالية الخطورة للموجه (<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>) فقط عند بدء الفحص يدوياً من قبلك.</li>
+        <li>لا يطلب التطبيق <strong>أي أذونات للموقع الجغرافي ولا يجمع بيانات الموقع</strong>. تبقى قوائم الأجهزة والأجهزة الموثوقة والملاحظات وسجل التغيّرات والأرشيف محلياً على جهازك (SwiftData / UserDefaults) ولا يتم رفعها إلى أي خادم خاص بنا.</li>
       </ul>
-      <h2>2. فحص عرض النطاق والأرشيف المحلي</h2>
+
+      <h2>2. التخزين الدائم في Keychain (حدود الاحتفاظ عند الحذف)</h2>
       <ul>
-        <li>تتصل اختبارات السرعة مباشرة بخوادم عامة لقياس التنزيل والرفع وزمن الاستجابة وتناسق DNS.</li>
-        <li>يُحفظ أرشيف الفحوصات محلياً على جهازك فقط دون إنشاء حسابات أو جمع ملفات شخصية.</li>
+        <li>لحماية نزاهة الحصص المجانية والحفاظ على حالة صلاحية Pro دون اتصال، يخزن التطبيق عدادات الحصص المجهولة (<code>bw_lifetime_used</code> و<code>guard_lifetime_used</code>) وحالة فتح Pro في سلسلة مفاتيح iOS (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>).</li>
+        <li>وفق سلوك نظام iOS، <strong>قد تبقى هذه العدادات المجهولة وعلامة الصلاحية محفوظة على نفس الجهاز حتى بعد حذف التطبيق وإعادة تثبيته</strong>. لا تتم مزامنتها مع iCloud ولا رفعها لأي خادم ولا تحتوي على أي بيانات شخصية.</li>
       </ul>
-      <h2>3. التشخيص والتتبع</h2>
+
+      <h2>3. الطلبات الخارجية والخدمات التابعة لجهات خارجية</h2>
       <ul>
-        <li><strong>دون إعلانات أو تتبع من جهات خارجية</strong>: لا يحتوي التطبيق على أي حزم SDK إعلانية من جهات خارجية، ولا يطلب إذن App Tracking Transparency، ولا يجمع معرّف IDFA (<code>NSPrivacyTracking = false</code>).</li>
-        <li><strong>التحليلات وتشخيص الأعطال</strong>: يقتصر الاستخدام على الحزمة الأساسية الرسمية <code>FirebaseAnalyticsCore</code> (التي لا تتضمن IDFA أو AdIdSupport، مع <code>NSPrivacyTracking = false</code>) وFirebase Crashlytics للتحليلات وتشخيص الأعطال بشكل مجهول الهوية لتحسين استقرار التطبيق وتجربة الاستخدام دون ربطها بهويتك الشخصية. يرسل التطبيق أحداثاً مجهولة الهوية لحالة الشراء والاشتراك فيما يخص اشتراكات Pro وحالة التجديد التلقائي للتجربة المجانية (دون معلومات تعريف شخصية، دون ربط بهوية المستخدم، دون استخدام للتتبع عبر التطبيقات، وفقط للتحليل المجمّع للمنتج)، وذلك بما يتوافق تماماً مع ملصق الخصوصية في App Store Connect ضمن Purchase History (Analytics وNot Linked وNot Tracking).</li>
+        <li><strong>فحص عرض النطاق واستعلام GeoIP</strong>: تتصل الاختبارات مباشرة بخوادم سرعة عامة وتستعلم من <code>whois.pconline.com.cn</code> و<code>1.1.1.1/cdn-cgi/trace</code> لعرض المنطقة ومزود الخدمة لعنوان IP العام. يكون عنوان IP مرئياً مؤقتاً لتلك الجهات أثناء الطلب فقط ولا نخزنه على خوادمنا.</li>
+        <li><strong>فحص تناسق DNS عبر HTTPS (DoH)</strong>: يُرسل التطبيق استعلاماً للنطاق الثابت <code>apple.com</code> إلى <code>dns.alidns.com</code> و<code>cloudflare-dns.com</code> لمقارنة مخاطر الاختطاف. لا يتم إرسال أي سجل تصفح.</li>
+        <li><strong>قائمة المزيد من التطبيقات</strong>: يجلب التطبيق الملف النصي الثابت <code>pandatranslate.github.io/OnlineAppId.txt</code> دون رفع أي بيانات شخصية.</li>
+        <li><strong>FirebaseAnalyticsCore (بدون IDFA) وFirebaseCrashlytics</strong>: لجمع أحداث التفاعل المجهولة وتشخيص الأعطال وأحداث حالة الشراء/الاشتراك المجهولة (بما في ذلك رمز الدولة <code>storefront</code>). جميعها مُصنّفة كـ <strong>غير مرتبطة بالهوية</strong> و<strong>بدون تتبع</strong> (<code>NSPrivacyTracking = false</code>). لا توجد إعلانات أو ATT أو IDFA.</li>
       </ul>
-      <h2>4. حذف البيانات والتواصل</h2>
-      <p>يمكنك مسح الأرشيف وقائمة الأجهزة الموثوقة من داخل التطبيق في أي وقت أو حذف التطبيق لإزالة جميع البيانات المحلية. للتواصل: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+
+      <h2>4. خادم إشعارات حالة الاشتراك (ASSN V2)</h2>
+      <ul>
+        <li>نشغّل نقطة استقبال لإشعارات Apple (ASSN V2) على <strong>Cloudflare Workers + D1</strong> لاستلام أحداث حالة المعاملات المجهولة من Apple فقط (<code>original_transaction_id</code>، <code>transaction_id</code>، <code>storefront</code>، <code>offer_type</code>، <code>auto_renew_status</code>، والطوابع الزمنية) لأغراض المراقبة التشغيلية وتشخيص الأعطال والتنبيهات.</li>
+        <li>هذه الخدمة <strong>ليست نظام حسابات مستخدمين</strong> ولا تجمع أسماء أو بريداً إلكترونياً أو قوائم أجهزة LAN أو سجلات سرعة. تُحتفظ السجلات لمدة تشغيلية معقولة فقط ثم تُحذف دورياً.</li>
+      </ul>
+
+      <h2 id="privacy-choices-ar">5. خيارات الخصوصية والتحكم في البيانات والتواصل</h2>
+      <div class="callout">
+        <p><strong>خيارات الخصوصية (Privacy Choices):</strong></p>
+        <ul>
+          <li>لا يطلب التطبيق أذونات الموقع أو التتبع (ATT) ولا يشارك البيانات مع شبكات إعلانية. يمكنك إلغاء أذونات الشبكة المحلية أو الصور (الإضافة فقط) من <strong>الإعدادات → NetSentry</strong>.</li>
+          <li>يمكنك مسح الأرشيف وسجلات السرعة وقائمة الأجهزة الموثوقة من داخل التطبيق فوراً، مع مراعاة بقاء عدادات Keychain المجهولة على نفس الجهاز كما هو موضح في القسم 2.</li>
+          <li>بريد الدعم والخصوصية: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></li>
+        </ul>
+      </div>
     </div>
 
     <div data-lang="ms">
       <span class="badge">NETSENTRY</span>
       <h1>Dasar Privasi</h1>
-      <div class="meta">Tarikh Berkuat Kuasa: 2026-12-23 · Bundle ID: com.whachan.speedline</div>
-      <p>Terima kasih kerana menggunakan <strong>NetSentry</strong>. Kami menghormati privasi anda dan komited terhadap pengendalian data tempatan yang telus.</p>
+      <div class="meta">Tarikh Berkuat Kuasa: 2026-12-30 · Bundle ID: com.whachan.speedline</div>
+      <p>Terima kasih kerana menggunakan <strong>NetSentry</strong>. Dasar ini menerangkan secara tepat cara data dikendalikan pada peranti anda, oleh pihak ketiga, dan oleh perkhidmatan pemberitahuan langganan kami.</p>
+
       <h2>1. Rangkaian Tempatan &amp; Imbasan Pengawal Wi-Fi</h2>
       <ul>
-        <li>Penemuan peranti LAN dan audit port penghala hanya berjalan apabila dimulakan oleh anda pada rangkaian Wi-Fi semasa.</li>
-        <li>NetSentry <strong>tidak meminta atau mengumpul data lokasi</strong>. Semua hasil imbasan, senarai putih peranti dipercayai dan arkib disimpan secara tempatan pada peranti anda sahaja dan tidak pernah dimuat naik ke pelayan kami.</li>
+        <li>Penemuan peranti LAN dan audit keselamatan 7 port penghala biasa (<code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code>) hanya dijalankan apabila dimulakan oleh anda pada rangkaian tempatan semasa.</li>
+        <li>NetSentry <strong>tidak meminta atau mengumpul data lokasi</strong>. Semua peranti yang ditemui, senarai putih dipercayai, nota tersuai, perbandingan perubahan (Diff) dan arkib disimpan secara tempatan pada peranti anda sahaja (SwiftData / UserDefaults) dan tidak pernah dimuat naik ke pelayan kami.</li>
       </ul>
-      <h2>2. Audit Lebar Jalur &amp; Arkib Tempatan</h2>
+
+      <h2>2. Penyimpanan Keychain pada Peranti (Had Pengekalan Nyahpasang)</h2>
       <ul>
-        <li>Ujian lebar jalur bersambung terus ke titik akhir awam untuk mengukur kelajuan muat turun/muat naik, kependaman, jitter dan integriti DNS.</li>
-        <li>Arkib audit anda disimpan secara tempatan pada peranti anda sahaja tanpa akaun pengguna.</li>
+        <li>Untuk menjaga integriti kuota percubaan percuma dan status kelayakan Pro luar talian, NetSentry menyimpan pembilang kuota tanpa nama (<code>bw_lifetime_used</code>, <code>guard_lifetime_used</code>) serta penanda kelayakan Pro dalam iOS Keychain menggunakan <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>.</li>
+        <li>Mengikut tingkah laku standard iOS Keychain, <strong>pembilang dan penanda tanpa nama ini mungkin kekal pada peranti yang sama walaupun selepas aplikasi dinyahpasang dan dipasang semula</strong>. Ia tidak pernah disegerakkan ke iCloud, tidak dimuat naik ke pelayan, dan tidak mengandungi pengecam peribadi.</li>
       </ul>
-      <h2>3. Diagnostik &amp; Penjejakan</h2>
+
+      <h2>3. Permintaan Rangkaian Luaran &amp; Perkhidmatan Pihak Ketiga</h2>
       <ul>
-        <li><strong>Tiada Iklan atau Penjejakan Pihak Ketiga</strong>: NetSentry tidak mengandungi sebarang SDK pengiklanan pihak ketiga, tidak meminta kebenaran App Tracking Transparency, dan tidak mengumpul IDFA (<code>NSPrivacyTracking = false</code>).</li>
-        <li><strong>Analitik &amp; Diagnostik Kerosakan</strong>: Hanya menggunakan artifak teras rasmi <code>FirebaseAnalyticsCore</code> (yang tidak mengandungi IDFA atau AdIdSupport, <code>NSPrivacyTracking = false</code>) dan Firebase Crashlytics bagi analitik tanpa nama serta diagnostik kerosakan untuk meningkatkan kestabilan dan pengalaman aplikasi tanpa mengenal pasti identiti peribadi anda. NetSentry melaporkan acara status pembelian dan langganan tanpa nama bagi langganan Pro dan status pembaharuan automatik percubaan (tiada maklumat pengenalan peribadi, tidak dipautkan kepada identiti pengguna, tidak digunakan untuk penjejakan silang aplikasi, dan hanya untuk analitik agregat produk), selaras dengan label privasi App Store Connect untuk Purchase History (Analytics, Not Linked, Not Tracking).</li>
+        <li><strong>Audit Lebar Jalur &amp; Carian GeoIP</strong>: Ujian bersambung terus ke titik akhir kelajuan awam dan menanyakan <code>whois.pconline.com.cn</code> serta <code>1.1.1.1/cdn-cgi/trace</code> untuk memaparkan rantau IP awam dan ISP. Alamat IP awam anda hanya kelihatan buat sementara waktu kepada penyedia tersebut dan tidak disimpan di pelayan kami.</li>
+        <li><strong>Semakan Integriti DNS (DoH)</strong>: Menghantar pertanyaan DNS HTTPS untuk domain tetap <code>apple.com</code> ke <code>dns.alidns.com</code> dan <code>cloudflare-dns.com</code> bagi mengesan risiko rampasan DNS. Tiada sejarah pelayaran dihantar.</li>
+        <li><strong>Katalog Lagi Aplikasi</strong>: Mengambil fail teks statik <code>pandatranslate.github.io/OnlineAppId.txt</code> tanpa memuat naik sebarang data peribadi.</li>
+        <li><strong>FirebaseAnalyticsCore (tanpa IDFA) &amp; FirebaseCrashlytics</strong>: Mengumpul acara interaksi produk tanpa nama, diagnostik kerosakan dan acara status pembelian/langganan tanpa nama (termasuk kod negara <code>storefront</code>). Kesemuanya diklasifikasikan sebagai <strong>Tidak Dipautkan</strong> dan <strong>Tiada Penjejakan</strong> (<code>NSPrivacyTracking = false</code>). Tiada SDK iklan, tiada ATT, tiada IDFA.</li>
       </ul>
-      <h2>4. Pemadaman Data &amp; Hubungi Kami</h2>
-      <p>Anda boleh memadam arkib dan peranti dipercayai pada bila-bila masa atau menyahpasang aplikasi untuk membuang semua data tempatan. Hubungi: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+
+      <h2>4. Perkhidmatan Pemberitahuan Status Langganan (ASSN V2)</h2>
+      <ul>
+        <li>Kami mengendalikan penerima Apple App Store Server Notifications V2 (ASSN V2) pada <strong>Cloudflare Workers + D1</strong> untuk menerima acara status transaksi tanpa nama daripada Apple sahaja (<code>original_transaction_id</code>, <code>transaction_id</code>, <code>storefront</code>, <code>offer_type</code>, <code>auto_renew_status</code>, serta cap masa mula/tamat) bagi tujuan pemantauan kesihatan langganan, penyelesaian masalah dan makluman operasi.</li>
+        <li>Perkhidmatan ini <strong>bukan sistem akaun pengguna</strong> dan tidak mengumpul nama, e-mel, nombor telefon, senarai peranti LAN atau sejarah ujian kelajuan. Rekod hanya disimpan untuk tempoh operasi yang munasabah dan dipadam secara berkala.</li>
+      </ul>
+
+      <h2 id="privacy-choices-ms">5. Pilihan Privasi, Kawalan Data &amp; Hubungi Kami</h2>
+      <div class="callout">
+        <p><strong>Pilihan Privasi (Privacy Choices):</strong></p>
+        <ul>
+          <li>NetSentry tidak meminta kebenaran lokasi atau penjejakan (ATT) dan tidak berkongsi data dengan pengiklan pihak ketiga. Anda boleh membatalkan kebenaran Rangkaian Tempatan atau Foto (Tambah Sahaja) pada bila-bila masa melalui <strong>Tetapan iOS → NetSentry</strong>.</li>
+          <li>Anda boleh mengosongkan arkib, rekod kelajuan dan senarai putih dipercayai dari dalam aplikasi serta-merta, dengan mengambil maklum had pengekalan Keychain <code>ThisDeviceOnly</code> dalam Bahagian 2.</li>
+          <li>E-mel Sokongan &amp; Privasi: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 

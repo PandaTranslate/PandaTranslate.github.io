@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NetSentry — WiFi &amp; LAN Scanner Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --emerald: #059669;
+      --amber: #b45309;
+      --pill-bg: #f1f5f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --card: #121722;
+        --border: #232d3f;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+        --pill-bg: #182030;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      padding: calc(18px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+      color: var(--emerald);
+    }
+    h3 { font-size: 14.5px; margin: 14px 0 4px; color: var(--text); }
+    p, li { font-size: 14px; color: var(--text); margin: 6px 0; }
+    .subtitle { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+    .meta { color: var(--muted); font-size: 12.5px; }
+    ul { padding-inline-start: 18px; margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--pill-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .feature {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .feature strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .feature span { font-size: 13px; color: var(--muted); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-bar">
+      <button class="lang-btn" data-set-lang="zh-Hans">简体中文</button>
+      <button class="lang-btn" data-set-lang="zh-Hant">繁體中文</button>
+      <button class="lang-btn" data-set-lang="en">English</button>
+      <button class="lang-btn" data-set-lang="ar">العربية</button>
+      <button class="lang-btn" data-set-lang="ms">Bahasa Melayu</button>
+    </div>
+
+    <div data-lang="zh-Hans">
+      <div class="card">
+        <span class="badge">NETSENTRY · 网哨 v2.2</span>
+        <h1>NetSentry：Wi-Fi 防蹭网与局域网安全守卫</h1>
+        <p class="subtitle">免定位权限扫描家庭与办公局域网终端、核查路由器 7 大常见高危端口、追踪跨次设备变动 Diff，并支持公共 CDN 带宽体检。</p>
+        <p class="meta">支持 iOS 17.0+ · Bundle ID: <code>com.whachan.speedline</code> · App Store ID: <code>1615177935</code></p>
+      </div>
+
+      <div class="card">
+        <h2>核心功能</h2>
+        <div class="grid">
+          <div class="feature">
+            <strong>局域网防蹭网扫描</strong>
+            <span>一键发现当前 Wi-Fi 在线终端，标注本机、路由器与新加入的陌生设备，无需申请定位权限。</span>
+          </div>
+          <div class="feature">
+            <strong>白名单与变动 Diff</strong>
+            <span>按 Wi-Fi 网络独立管理信任设备白名单、自定义备注与跨次新增/离线设备变动记录。</span>
+          </div>
+          <div class="feature">
+            <strong>路由器 7 端口审计</strong>
+            <span>仅针对授权网络网关检测 <code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code> 开放状态与修复建议。</span>
+          </div>
+          <div class="feature">
+            <strong>带宽与 DNS 体检</strong>
+            <span>测量下载、上传、延迟、抖动与 DNS 一致性，生成默认隐藏公网 IP 的分享战报。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>常见问题（FAQ）</h2>
+        <h3>为什么无法扫描局域网设备？</h3>
+        <p>请前往 iOS「设置 → NetSentry」开启「本地网络」权限，并确认设备已连接至 Wi-Fi（蜂窝网络下不支持 LAN 扫描）。</p>
+        <h3>免费版与 Pro 的额度规则是什么？</h3>
+        <p>免费版支持无限次 LAN 扫描、终身 3 次全量设备查看、终身 3 次完成版带宽测速体验（取消或失败不扣减）、每网络 3 台信任白名单与首个开放风险端口详查。升级 Pro 可解锁无限白名单与备注、完整 Diff 时间线、全部 7 个端口修复指南、无限次带宽体检与 CSV 档案导出。</p>
+        <h3>如何恢复已购买的 Pro 或取消订阅？</h3>
+        <p>在应用内「设置 → 恢复 Pro 购买」可同步已购权益。年度订阅可随时在 iOS「设置 → Apple 账户 → 订阅 → NetSentry」管理或取消。</p>
+      </div>
+
+      <div class="card">
+        <h2>技术支持与法务文档</h2>
+        <p>如遇使用问题、隐私咨询或无障碍反馈，请发送邮件至：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+        <div class="links">
+          <a href="sl_privacypolicy.html">隐私政策</a>
+          <a href="sl_subscription.html">订阅说明</a>
+          <a href="sl_termsofservice.html">用户协议与无障碍声明</a>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang="zh-Hant">
+      <div class="card">
+        <span class="badge">NETSENTRY · 網哨 v2.2</span>
+        <h1>NetSentry：Wi-Fi 防蹭網與區網安全守衛</h1>
+        <p class="subtitle">免定位權限掃描家庭與辦公區域網路終端、核查路由器 7 大常見高危連接埠、追蹤跨次裝置變動 Diff，並支援公共 CDN 頻寬體檢。</p>
+        <p class="meta">支援 iOS 17.0+ · Bundle ID: <code>com.whachan.speedline</code> · App Store ID: <code>1615177935</code></p>
+      </div>
+
+      <div class="card">
+        <h2>核心功能</h2>
+        <div class="grid">
+          <div class="feature">
+            <strong>區域網路防蹭網掃描</strong>
+            <span>一鍵發現目前 Wi-Fi 線上終端，標註本機、路由器與新加入的陌生裝置，無需申請定位權限。</span>
+          </div>
+          <div class="feature">
+            <strong>白名單與變動 Diff</strong>
+            <span>依 Wi-Fi 網路獨立管理信任裝置白名單、自訂備註與跨次新增/離線裝置變動紀錄。</span>
+          </div>
+          <div class="feature">
+            <strong>路由器 7 連接埠稽核</strong>
+            <span>僅針對授權網路閘道檢測 <code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code> 開放狀態與修復建議。</span>
+          </div>
+          <div class="feature">
+            <strong>頻寬與 DNS 體檢</strong>
+            <span>量測下載、上傳、延遲、抖動與 DNS 一致性，生成預設隱藏公網 IP 的分享海報。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>常見問題（FAQ）</h2>
+        <h3>為什麼無法掃描區域網路裝置？</h3>
+        <p>請前往 iOS「設定 → NetSentry」開啟「區域網路」權限，並確認裝置已連線至 Wi-Fi。</p>
+        <h3>免費版與 Pro 的額度規則是什麼？</h3>
+        <p>免費版支援無限次 LAN 掃描、終身 3 次完整裝置檢視、終身 3 次完成版頻寬測速體驗（取消或失敗不扣減）、每網路 3 台信任白名單與首個開放風險連接埠詳查。升級 Pro 可解鎖無限白名單與備註、完整 Diff 時間軸、全部 7 個連接埠修復指南、無限次頻寬體檢與 CSV 匯出。</p>
+        <h3>如何恢復已購買的 Pro 或取消訂閱？</h3>
+        <p>在應用內「設定 → 恢復 Pro 購買」可同步已購權益。年度訂閱可隨時於 iOS「設定 → Apple 帳戶 → 訂閱項目 → NetSentry」管理或取消。</p>
+      </div>
+
+      <div class="card">
+        <h2>技術支援與法務文件</h2>
+        <p>如遇使用問題、隱私諮詢或無障礙回饋，請寄信至：<a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+        <div class="links">
+          <a href="sl_privacypolicy.html">隱私權政策</a>
+          <a href="sl_subscription.html">訂閱說明</a>
+          <a href="sl_termsofservice.html">使用者條款與無障礙聲明</a>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang="en">
+      <div class="card">
+        <span class="badge">NETSENTRY v2.2</span>
+        <h1>NetSentry: WiFi &amp; LAN Scanner Support</h1>
+        <p class="subtitle">Zero-location-permission LAN device discovery, stranger alerts, per-network trusted whitelists with join/depart diffs, 7-port router risk audits, and public CDN bandwidth checks.</p>
+        <p class="meta">Requires iOS 17.0+ · Bundle ID: <code>com.whachan.speedline</code> · App Store ID: <code>1615177935</code></p>
+      </div>
+
+      <div class="card">
+        <h2>Core Capabilities</h2>
+        <div class="grid">
+          <div class="feature">
+            <strong>Wi-Fi Guard &amp; LAN Scan</strong>
+            <span>Discover online devices on your current Wi-Fi and highlight unknown terminals without requesting location permission.</span>
+          </div>
+          <div class="feature">
+            <strong>Whitelist &amp; Change Diff</strong>
+            <span>Manage trusted devices per network, add custom notes, and track joined/departed device history across scans.</span>
+          </div>
+          <div class="feature">
+            <strong>7-Port Router Audit</strong>
+            <span>Inspect your authorized gateway across <code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code> with risk badges and remediation steps.</span>
+          </div>
+          <div class="feature">
+            <strong>Bandwidth &amp; DNS Check</strong>
+            <span>Measure download, upload, latency, jitter, and DNS consistency with privacy-safe share posters hiding public IP by default.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Frequently Asked Questions</h2>
+        <h3>Why can&apos;t NetSentry discover LAN devices?</h3>
+        <p>Open iOS <strong>Settings → NetSentry</strong>, enable <strong>Local Network</strong> access, and make sure your device is connected to Wi-Fi (cellular connections do not support LAN scanning).</p>
+        <h3>What is included in Free vs. NetSentry Pro?</h3>
+        <p>Free includes unlimited LAN scans, 3 lifetime full device list unlocks, 3 lifetime completed bandwidth audits (canceled or failed runs never deduct), 3 trusted devices per Wi-Fi network, and a free detail preview for the first detected open/high-risk port. Pro unlocks unlimited whitelists and notes, full diff timelines, all 7 port remediation guides, unlimited bandwidth audits, and CSV archive export.</p>
+        <h3>How do I restore purchases or cancel a subscription?</h3>
+        <p>Tap <strong>Settings → Restore Pro Purchases</strong> in the app. Manage or cancel yearly subscriptions anytime under iOS <strong>Settings → Apple Account → Subscriptions → NetSentry</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Support &amp; Legal</h2>
+        <p>For technical support, privacy inquiries, or accessibility feedback, email: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+        <div class="links">
+          <a href="sl_privacypolicy.html">Privacy Policy</a>
+          <a href="sl_subscription.html">Subscription Information</a>
+          <a href="sl_termsofservice.html">Terms of Service &amp; Accessibility</a>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang="ar">
+      <div class="card">
+        <span class="badge">NETSENTRY v2.2</span>
+        <h1>دعم NetSentry: فحص الواي فاي والشبكة المحلية</h1>
+        <p class="subtitle">اكتشف الأجهزة المتصلة والغريبة على شبكة Wi-Fi دون طلب صلاحية الموقع، مع قائمة أجهزة موثوقة وسجل تغيّرات وفحص 7 منافذ للموجه وفحص عرض النطاق.</p>
+        <p class="meta">يتطلب iOS 17.0+ · Bundle ID: <code>com.whachan.speedline</code> · App Store ID: <code>1615177935</code></p>
+      </div>
+
+      <div class="card">
+        <h2>الميزات الرئيسية</h2>
+        <div class="grid">
+          <div class="feature">
+            <strong>حماية Wi-Fi وفحص LAN</strong>
+            <span>اكتشف الأجهزة النشطة والغريبة على شبكتك الحالية دون الحاجة إلى إذن الموقع الجغرافي.</span>
+          </div>
+          <div class="feature">
+            <strong>الأجهزة الموثوقة وسجل التغيّرات</strong>
+            <span>أدر قائمة الموثوقين لكل شبكة بشكل مستقل وأضف ملاحظات مخصصة وتابع الأجهزة المنضمة والمنقطعة.</span>
+          </div>
+          <div class="feature">
+            <strong>فحص 7 منافذ للموجه</strong>
+            <span>افحص بوابة شبكتك المصرح بها عبر المنافذ <code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code> مع خطوات الإصلاح.</span>
+          </div>
+          <div class="feature">
+            <strong>فحص السرعة وDNS</strong>
+            <span>قس التنزيل والرفع والبنق وتناسق DNS مع بطاقات مشاركة تخفي عنوان IP العام تلقائياً.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الأسئلة الشائعة</h2>
+        <h3>لماذا لا يكتشف التطبيق أجهزة الشبكة المحلية؟</h3>
+        <p>افتح <strong>الإعدادات → NetSentry</strong> وفعّل إذن <strong>الشبكة المحلية</strong> وتأكد من الاتصال بشبكة Wi-Fi.</p>
+        <h3>ما الفرق بين الخطة المجانية وPro؟</h3>
+        <p>توفر الخطة المجانية فحوصات LAN غير محدودة، و3 مرات فتح لقائمة الأجهزة الكاملة مدى الحياة، و3 فحوصات سرعة مكتملة مدى الحياة (دون خصم عند الإلغاء أو الفشل)، و3 أجهزة موثوقة لكل شبكة، ومعاينة مجانية لأول منفذ مفتوح. يفتح Pro جميع المزايا دون حدود.</p>
+      </div>
+
+      <div class="card">
+        <h2>الدعم والوثائق القانونية</h2>
+        <p>للدعم الفني أو استفسارات الخصوصية أو إمكانية الوصول: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+        <div class="links">
+          <a href="sl_privacypolicy.html">سياسة الخصوصية</a>
+          <a href="sl_subscription.html">تفاصيل الاشتراك</a>
+          <a href="sl_termsofservice.html">شروط الاستخدام وإمكانية الوصول</a>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang="ms">
+      <div class="card">
+        <span class="badge">NETSENTRY v2.2</span>
+        <h1>Sokongan NetSentry: Pengimbas WiFi &amp; LAN</h1>
+        <p class="subtitle">Pengesanan peranti LAN tanpa kebenaran lokasi, makluman peranti asing, senarai putih mengikut rangkaian dengan perbandingan perubahan, audit 7 port penghala dan ujian lebar jalur CDN awam.</p>
+        <p class="meta">Memerlukan iOS 17.0+ · Bundle ID: <code>com.whachan.speedline</code> · App Store ID: <code>1615177935</code></p>
+      </div>
+
+      <div class="card">
+        <h2>Keupayaan Utama</h2>
+        <div class="grid">
+          <div class="feature">
+            <strong>Pengawal Wi-Fi &amp; Imbasan LAN</strong>
+            <span>Kesan peranti aktif dan asing pada Wi-Fi semasa tanpa meminta kebenaran lokasi.</span>
+          </div>
+          <div class="feature">
+            <strong>Senarai Putih &amp; Diff Perubahan</strong>
+            <span>Urus peranti dipercayai mengikut rangkaian, tambah nota tersuai dan jejaki peranti masuk/keluar merentas imbasan.</span>
+          </div>
+          <div class="feature">
+            <strong>Audit 7 Port Penghala</strong>
+            <span>Periksa get laluan sah anda pada port <code>21 / 22 / 23 / 80 / 445 / 3389 / 8080</code> dengan panduan pembaikan.</span>
+          </div>
+          <div class="feature">
+            <strong>Ujian Lebar Jalur &amp; DNS</strong>
+            <span>Ukur muat turun, muat naik, kependaman, jitter dan ketekalan DNS dengan poster kongsi yang menyembunyikan IP awam secara lalai.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Soalan Lazim</h2>
+        <h3>Mengapa NetSentry tidak menemui peranti LAN?</h3>
+        <p>Buka <strong>Tetapan iOS → NetSentry</strong>, aktifkan akses <strong>Rangkaian Tempatan</strong> dan pastikan anda disambungkan ke Wi-Fi.</p>
+        <h3>Apakah perbezaan antara Percuma dan NetSentry Pro?</h3>
+        <p>Pelan percuma merangkumi imbasan LAN tanpa had, 3 kali buka senarai penuh peranti sepanjang hayat, 3 ujian lebar jalur lengkap sepanjang hayat, 3 peranti dipercayai bagi setiap rangkaian dan pratonton percuma bagi port terbuka pertama. Pro membuka semua ciri tanpa had.</p>
+      </div>
+
+      <div class="card">
+        <h2>Sokongan &amp; Undang-Undang</h2>
+        <p>Untuk sokongan teknikal, pertanyaan privasi atau maklum balas kebolehcapaian, e-mel: <a href="mailto:speedline@foxmail.com">speedline@foxmail.com</a></p>
+        <div class="links">
+          <a href="sl_privacypolicy.html">Dasar Privasi</a>
+          <a href="sl_subscription.html">Maklumat Langganan</a>
+          <a href="sl_termsofservice.html">Terma Penggunaan &amp; Kebolehcapaian</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["zh-Hans", "zh-Hant", "en", "ar", "ms"];
+      function normalize(raw) {
+        if (!raw) return "en";
+        var s = raw.toLowerCase();
+        if (s.indexOf("zh-hant") === 0 || s.indexOf("zh-tw") === 0 || s.indexOf("zh-hk") === 0) return "zh-Hant";
+        if (s.indexOf("zh") === 0) return "zh-Hans";
+        if (s.indexOf("ar") === 0) return "ar";
+        if (s.indexOf("ms") === 0) return "ms";
+        return "en";
+      }
+      function setLang(code) {
+        if (supported.indexOf(code) === -1) code = "en";
+        document.documentElement.lang = code;
+        document.documentElement.dir = (code === "ar") ? "rtl" : "ltr";
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang") === code);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === code);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("lang") ? normalize(params.get("lang")) : normalize(navigator.language);
+      setLang(initial);
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
