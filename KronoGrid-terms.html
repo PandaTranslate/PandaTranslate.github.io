@@ -19,6 +19,7 @@
       --note-bg: rgba(15, 118, 110, 0.06);
       --warn-bg: rgba(217, 119, 6, 0.08);
       --warn-border: #d97706;
+      --surface-alt: rgba(28, 25, 23, 0.03);
       --code-bg: rgba(28, 25, 23, 0.06);
       --shadow: 0 4px 18px rgba(28, 25, 23, 0.06);
     }
@@ -35,6 +36,7 @@
         --note-bg: rgba(45, 212, 191, 0.09);
         --warn-bg: rgba(245, 158, 11, 0.12);
         --warn-border: #f59e0b;
+        --surface-alt: rgba(255, 255, 255, 0.04);
         --code-bg: rgba(255, 255, 255, 0.08);
         --shadow: none;
       }
@@ -147,6 +149,12 @@
       border-bottom: 1px solid var(--border);
       line-height: 1.4;
     }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 16px 0 6px;
+    }
     p { margin: 0 0 10px; }
     ul { margin: 6px 0 12px; padding-inline-start: 20px; }
     li { margin-bottom: 6px; }
@@ -166,6 +174,30 @@
       padding: 12px 14px;
       margin: 14px 0 18px;
       font-size: 14px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.data-table th,
+    table.data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
     }
     a {
       color: var(--accent);
@@ -190,6 +222,8 @@
       .main-container { padding: 18px 15px; border-radius: 14px; }
       h1 { font-size: 20px; }
       body { font-size: 14.5px; }
+      table.data-table { font-size: 12.5px; }
+      table.data-table th, table.data-table td { padding: 7px 8px; }
     }
   </style>
 </head>
@@ -210,36 +244,88 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">KRONOGRID</span>
+        <span class="brand-badge">KRONOGRID - DAILY LOGIC</span>
         <h1>Terms of Use (EULA)</h1>
-        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0 &middot; App: KronoGrid (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.kronogrid</code> &middot; Developer: WHA CHAN</p>
+        <p class="meta">Last Updated: 2026-12-30 &middot; Version: v1.1 &middot; App: KronoGrid - Daily Logic (iOS / iPhone, iOS 17.0+) &middot; Bundle ID: <code>com.whachan.kronogrid</code> &middot; App ID: <code>6852867304</code> &middot; Developer: WHA CHAN</p>
 
-        <p>By downloading, installing, or using KronoGrid (the "App"), you agree to these Terms of Use, which supplement the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard End User License Agreement (Standard EULA)</a>. If you do not agree to these terms, please do not use the App.</p>
+        <p>By downloading, installing, or using KronoGrid - Daily Logic (the "App"), you agree to these Terms of Use, which supplement the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard End User License Agreement (Standard EULA)</a>. If you do not agree to these terms, please do not use the App.</p>
 
         <h2>1. Software License &amp; Permitted Use</h2>
-        <p>Subject to your compliance with these Terms and the Apple Standard EULA, WHA CHAN grants you a limited, non-exclusive, non-transferable, revocable license to download and use KronoGrid on Apple-branded devices that you own or control, strictly for your personal, non-commercial entertainment.</p>
+        <p>Subject to your compliance with these Terms and the Apple Standard EULA, WHA CHAN grants you a limited, non-exclusive, non-transferable, revocable license to download and use KronoGrid - Daily Logic on iPhone devices (iOS 17.0+) that you own or control, strictly for your personal, non-commercial entertainment.</p>
         <p>You may not copy, modify, reverse engineer, decompile, disassemble, rent, lease, sublicense, or redistribute the App or any part of its source code, puzzle generation logic, or visual design, except to the extent expressly permitted by applicable law.</p>
 
         <h2>2. Offline Progress &amp; Local Data</h2>
         <div class="callout-warn">
-          <strong>Local-Only Records:</strong> KronoGrid stores all puzzle progress, streaks, completed days, and settings exclusively on your device via Apple SwiftData. There is no account system or cloud backup operated by us. Uninstalling the App or erasing your device will permanently remove locally saved records unless included in your own Apple device backup.
+          <strong>Local-Only Records:</strong> KronoGrid stores all puzzle progress, streaks, completed days, Star Coin balance, and settings exclusively on your device via Apple SwiftData. There is no account system or developer cloud backup. Uninstalling the App or erasing your device will permanently remove locally saved records unless included in your own Apple device backup. Active subscriptions can be restored through the App Store using "Restore Purchases".
         </div>
 
-        <h2>3. Free v1.0 Release &amp; Future Optional Purchases</h2>
-        <p>KronoGrid version 1.0 is free to use and includes no in-app purchases, no paid subscriptions, and no paywall. If future versions introduce optional in-app purchases or auto-renewable subscriptions, all pricing, billing cycles, renewal rules, and cancellation instructions will be clearly disclosed before purchase and managed exclusively through the Apple App Store (StoreKit), and these Terms will be updated accordingly.</p>
+        <h2>3. In-App Purchases &amp; Auto-Renewable Subscriptions (v1.1)</h2>
+        <p>Starting with v1.1, KronoGrid - Daily Logic offers optional auto-renewable subscriptions and one-time consumable virtual item packs processed exclusively via Apple App Store (StoreKit 2). Actual prices and currency are displayed by the App Store in your region at the time of purchase (US reference prices shown below).</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Category</th>
+                <th>Billing &amp; Reference Price (US)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>kronogrid.pass.yearly</code></td>
+                <td>Auto-Renewable Subscription (<code>KronoGrid Pass</code>, Tier 1)</td>
+                <td>Yearly &middot; $24.99/year &middot; No free trial</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.pass.weekly</code></td>
+                <td>Auto-Renewable Subscription (<code>KronoGrid Pass</code>, Tier 2)</td>
+                <td>Weekly &middot; $2.99/week &middot; <strong>3-day free trial</strong></td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.5</code></td>
+                <td>Consumable Star Coin Pack (non-subscription)</td>
+                <td>One-time purchase &middot; 5 Star Coins &middot; $0.99</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.20</code></td>
+                <td>Consumable Star Coin Pack (non-subscription)</td>
+                <td>One-time purchase &middot; 20 Star Coins &middot; $2.99</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.1 Auto-Renewable Subscriptions (<code>KronoGrid Pass</code>)</h3>
+        <ul>
+          <li><strong>Payment:</strong> Payment will be charged to your Apple Account upon confirmation of purchase (or at the end of an applicable free trial period).</li>
+          <li><strong>Auto-Renewal &amp; Cancellation:</strong> Subscriptions automatically renew unless canceled at least <strong>24 hours</strong> before the end of the current billing period (or free trial period). Your Apple Account will be charged for renewal within 24 hours prior to the end of the current period at the rate shown in the App Store.</li>
+          <li><strong>3-Day Free Trial:</strong> The weekly plan (<code>kronogrid.pass.weekly</code>) includes a <strong>3-day free trial</strong> for eligible Apple Accounts. Unless canceled at least 24 hours before the trial ends, it automatically converts to a paid weekly subscription. Any unused portion of a free trial period is forfeited when you purchase a subscription, where applicable.</li>
+          <li><strong>Managing Subscriptions:</strong> You can manage or cancel your subscription at any time after purchase in your iPhone's <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</li>
+        </ul>
+
+        <h3>3.2 Consumable Star Coin Packs</h3>
+        <ul>
+          <li><strong>Non-Subscription Virtual Item:</strong> <code>kronogrid.coins.5</code> (5 Star Coins) and <code>kronogrid.coins.20</code> (20 Star Coins) are one-time, non-subscription consumable purchases used inside KronoGrid solely to continue a puzzle run after hearts/shields are depleted.</li>
+          <li><strong>No Cash Value &amp; Non-Transferable:</strong> Star Coins carry no real-world monetary value, cannot be redeemed for cash or currency, and cannot be transferred between accounts or devices. Consumed Star Coins are not restorable.</li>
+        </ul>
+
+        <h3>3.3 Refunds</h3>
+        <p>All billing and refund requests are handled directly by Apple. WHA CHAN cannot directly process App Store charges or issue refunds. To request a refund, visit Apple's official portal at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
 
         <h2>4. External Links &amp; Optional Catalog</h2>
         <p>Settings includes a non-incentivized "More Apps" section linking to other apps published by WHA CHAN on the Apple App Store. Visiting or downloading other apps is entirely optional and is not tied to any gameplay rewards or unlocks.</p>
 
         <h2>5. Disclaimers &amp; Limitation of Liability</h2>
-        <p>To the maximum extent permitted by applicable law, KronoGrid is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, uninterrupted operation, or non-infringement.</p>
-        <p>To the fullest extent permitted by law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of locally stored records, streaks, or preferences arising out of or related to your use of or inability to use the App.</p>
+        <p>To the maximum extent permitted by applicable law, KronoGrid - Daily Logic is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, uninterrupted operation, or non-infringement.</p>
+        <p>To the fullest extent permitted by law, WHA CHAN shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of locally stored records, streaks, Star Coins, or preferences arising out of or related to your use of or inability to use the App.</p>
 
         <h2>6. Changes to These Terms &amp; Contact</h2>
-        <p>We may update these Terms of Use from time to time. Continued use of KronoGrid after an updated effective date constitutes acceptance of the revised Terms. For support or inquiries, please contact:</p>
+        <p>We may update these Terms of Use from time to time. Continued use of KronoGrid - Daily Logic after an updated Last Updated date constitutes acceptance of the revised Terms. For support or inquiries, please contact either valid email address below:</p>
         <ul>
           <li><strong>Developer:</strong> WHA CHAN</li>
-          <li><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Contact Email (Primary / App Store):</strong> <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>Support Email (Alternate):</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
         </ul>
       </article>
 
@@ -247,34 +333,86 @@
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
         <span class="brand-badge">KRONOGRID · 格律每日</span>
         <h1>使用条款（最终用户许可协议）</h1>
-        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0 &middot; 应用：KronoGrid / 格律每日（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.kronogrid</code> &middot; 开发者：WHA CHAN</p>
+        <p class="meta">最近更新：2026-12-30 &middot; 版本：v1.1 &middot; 应用：KronoGrid - Daily Logic / 格律每日（iOS / iPhone，iOS 17.0+）&middot; Bundle ID：<code>com.whachan.kronogrid</code> &middot; App ID：<code>6852867304</code> &middot; 开发者：WHA CHAN</p>
 
-        <p>下载、安装或使用 KronoGrid（格律每日，以下简称“本应用”），即表示您同意受本使用条款约束。本条款作为 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（Standard EULA）</a> 的补充条款适用。如您不同意本条款，请勿使用本应用。</p>
+        <p>下载、安装或使用 KronoGrid - Daily Logic（格律每日，以下简称“本应用”），即表示您同意受本使用条款约束。本条款作为 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（Standard EULA）</a> 的补充条款适用。如您不同意本条款，请勿使用本应用。</p>
 
         <h2>1. 软件许可与使用范围</h2>
-        <p>在您遵守本条款及 Apple 标准最终用户许可协议的前提下，WHA CHAN 授予您一项有限的、非独占的、不可转让且可撤销的许可，允许您在您拥有或控制的 Apple 品牌设备上下载并使用本应用，仅用于个人、非商业的逻辑谜题娱乐。</p>
+        <p>在您遵守本条款及 Apple 标准最终用户许可协议的前提下，WHA CHAN 授予您一项有限的、非独占的、不可转让且可撤销的许可，允许您在您拥有或控制的 iPhone 设备（iOS 17.0+）上下载并使用本应用，仅用于个人、非商业的逻辑谜题娱乐。</p>
         <p>除适用法律明确允许的情形外，您不得复制、修改、反向工程、反编译、反汇编、出租、出借、再许可或重新分发本应用或其源代码、谜题生成逻辑与界面设计。</p>
 
         <h2>2. 离线进度与本地数据说明</h2>
         <div class="callout-warn">
-          <strong>本地保存提示：</strong>本应用的全部解题进度、连续打卡记录、归档完成情况与偏好设置均仅通过 Apple SwiftData 保存在您的设备本地。我们不提供账号系统或开发者云端同步；除您自行使用的 Apple 设备系统备份外，卸载本应用或抹除设备将永久删除全部本地记录。
+          <strong>本地保存提示：</strong>本应用的全部解题进度、连续打卡记录、归档完成情况、星币余额与偏好设置均仅通过 Apple SwiftData 保存在您的设备本地。我们不提供账号系统或开发者云端同步；除您自行使用的 Apple 设备系统备份外，卸载本应用或抹除设备将永久删除全部本地记录。有效的订阅权益可通过应用内的“恢复购买”经由 App Store 恢复。
         </div>
 
-        <h2>3. v1.0 免费说明与后续可选内购</h2>
-        <p>KronoGrid（格律每日）v1.0 版本免费使用，不包含任何应用内购买、订阅收费项或付费墙。若后续版本引入可选的应用内购买或自动续费订阅，所有价格、计费周期、自动续费规则及取消方式均将在购买前明确公示，并统一通过 Apple App Store（StoreKit）结算与管理，本条款亦将同步更新。</p>
+        <h2>3. 应用内购买与自动续期订阅（v1.1）</h2>
+        <p>自 v1.1 起，KronoGrid - Daily Logic（格律每日）提供可选的自动续期订阅及一次性消耗型虚拟道具包，全部交易统一通过 Apple App Store（StoreKit 2）结算。具体价格与币种以购买确认时您所在地区 App Store 展示为准（下表为美区参考价格）。</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>商品 ID（Product ID）</th>
+                <th>类别</th>
+                <th>计费周期与美区参考价</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>kronogrid.pass.yearly</code></td>
+                <td>自动续期订阅（<code>KronoGrid Pass</code>，等级 1）</td>
+                <td>按年计费 &middot; $24.99/年 &middot; 无免费试用</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.pass.weekly</code></td>
+                <td>自动续期订阅（<code>KronoGrid Pass</code>，等级 2）</td>
+                <td>按周计费 &middot; $2.99/周 &middot; 含 <strong>3 天免费试用</strong></td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.5</code></td>
+                <td>消耗型星币包（非订阅）</td>
+                <td>一次性购买 &middot; 5 枚星币 &middot; $0.99</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.20</code></td>
+                <td>消耗型星币包（非订阅）</td>
+                <td>一次性购买 &middot; 20 枚星币 &middot; $2.99</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.1 自动续期订阅（<code>KronoGrid Pass</code>）</h3>
+        <ul>
+          <li><strong>扣款说明：</strong>确认购买时（或适用的免费试用期结束时），费用将向您的 Apple 账户扣除。</li>
+          <li><strong>自动续订与取消规则：</strong>除非您在当前计费周期（或免费试用期）结束前至少 <strong>24 小时</strong>关闭自动续订，否则订阅将自动续期。您的 Apple 账户将在当前周期结束前 24 小时内按 App Store 展示的标准价格被收取续订费用。</li>
+          <li><strong>3 天免费试用转正与作废规则：</strong>周度通行证（<code>kronogrid.pass.weekly</code>）为符合 Apple 资格的账户提供 <strong>3 天免费试用</strong>。若未在试用期结束前至少 24 小时取消，试用结束后将自动转为按周计费的付费订阅。在试用期内购买订阅后，任何尚未使用的免费试用期部分将在购买生效时作废。</li>
+          <li><strong>管理与取消路径：</strong>购买后，您可随时前往 iPhone 系统<strong>“设置 &gt; Apple 账户 &gt; 订阅”</strong>管理或取消您的订阅。</li>
+        </ul>
+
+        <h3>3.2 消耗型星币包</h3>
+        <ul>
+          <li><strong>非订阅一次性购买虚拟道具：</strong><code>kronogrid.coins.5</code>（5 枚星币）与 <code>kronogrid.coins.20</code>（20 枚星币）属于非订阅的一次性购买消耗型虚拟道具，仅用于在 KronoGrid 游戏内护心耗尽后续命。</li>
+          <li><strong>无现金价值与不可转让：</strong>星币无任何现实货币或现金价值，不可兑换法定货币，不可在不同账户或设备之间转让。已消耗的星币不可恢复。</li>
+        </ul>
+
+        <h3>3.3 退款处理</h3>
+        <p>全部订单的扣款与退款均由 Apple 统一处理，开发者无法直接操作 App Store 扣费或发放退款。如需申请退款，请前往 Apple 官方退款页面 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> 提交申请。</p>
 
         <h2>4. 外部链接与更多作品</h2>
         <p>设置页中的“更多作品”为非激励式目录，仅用于在您主动点击时打开 WHA CHAN 在 Apple App Store 发布的其他应用页面；访问或下载其他应用完全自愿，不与任何游戏奖励、提示或解锁功能关联。</p>
 
         <h2>5. 免责声明与责任限制</h2>
-        <p>在适用法律允许的最大范围内，KronoGrid（格律每日）按<strong>“现状”</strong>及<strong>“现有”</strong>基础提供，不附带任何明示、默示或法定的保证，包括但不限于适销性、特定用途适用性、持续无中断运行或不侵权的默示保证。</p>
-        <p>在法律允许的最大范围内，WHA CHAN 不对因使用或无法使用本应用而导致的任何间接、附带、特殊、后果性或惩罚性损害，或任何本地记录、连续打卡数据或设置丢失承担责任。</p>
+        <p>在适用法律允许的最大范围内，KronoGrid - Daily Logic（格律每日）按<strong>“现状”</strong>及<strong>“现有”</strong>基础提供，不附带任何明示、默示或法定的保证，包括但不限于适销性、特定用途适用性、持续无中断运行或不侵权的默示保证。</p>
+        <p>在法律允许的最大范围内，WHA CHAN 不对因使用或无法使用本应用而导致的任何间接、附带、特殊、后果性或惩罚性损害，或任何本地记录、连续打卡数据、星币余额或设置丢失承担责任。</p>
 
         <h2>6. 条款变更与联系方式</h2>
-        <p>我们可能不定期更新本使用条款；您在生效日期更新后继续使用本应用，即视为接受修订后的条款。如需支持或咨询，请联系：</p>
+        <p>我们可能不定期更新本使用条款；您在“最近更新”日期更新后继续使用本应用，即视为接受修订后的条款。如需支持或咨询，请通过以下任意有效邮箱联系我们：</p>
         <ul>
           <li><strong>开发者：</strong>WHA CHAN</li>
-          <li><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>联系邮箱（主要 / App Store）：</strong><a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>支持邮箱（备用）：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
         </ul>
       </article>
 

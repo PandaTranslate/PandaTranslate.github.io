@@ -19,6 +19,7 @@
       --note-bg: rgba(15, 118, 110, 0.06);
       --ok-bg: rgba(16, 185, 129, 0.08);
       --ok-border: #10b981;
+      --surface-alt: rgba(28, 25, 23, 0.03);
       --code-bg: rgba(28, 25, 23, 0.06);
       --shadow: 0 4px 18px rgba(28, 25, 23, 0.06);
     }
@@ -35,6 +36,7 @@
         --note-bg: rgba(45, 212, 191, 0.09);
         --ok-bg: rgba(16, 185, 129, 0.12);
         --ok-border: #34d399;
+        --surface-alt: rgba(255, 255, 255, 0.04);
         --code-bg: rgba(255, 255, 255, 0.08);
         --shadow: none;
       }
@@ -167,6 +169,30 @@
       margin: 14px 0 18px;
       font-size: 14px;
     }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.data-table th,
+    table.data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+    }
     a {
       color: var(--accent);
       text-decoration: none;
@@ -190,6 +216,8 @@
       .main-container { padding: 18px 15px; border-radius: 14px; }
       h1 { font-size: 20px; }
       body { font-size: 14.5px; }
+      table.data-table { font-size: 12.5px; }
+      table.data-table th, table.data-table td { padding: 7px 8px; }
     }
   </style>
 </head>
@@ -210,34 +238,33 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">KRONOGRID</span>
+        <span class="brand-badge">KRONOGRID - DAILY LOGIC</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0 &middot; App: KronoGrid (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.kronogrid</code> &middot; Developer: WHA CHAN</p>
+        <p class="meta">Last Updated: 2026-12-30 &middot; Version: v1.1 &middot; App: KronoGrid - Daily Logic (iOS / iPhone, iOS 17.0+) &middot; Bundle ID: <code>com.whachan.kronogrid</code> &middot; App ID: <code>6852867304</code> &middot; Developer: WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>Data Not Collected:</strong> KronoGrid is a fully offline daily logic puzzle app. All puzzles are generated locally on your device, and all game progress, streaks, and preferences are stored strictly on your device using Apple SwiftData. We require no account, operate no cloud servers, collect zero personal data, request zero sensitive permissions, include zero advertising or analytics SDKs, and do not track you across apps or websites.
+          <strong>Local-First &amp; Privacy-Minimal:</strong> KronoGrid - Daily Logic requires no account, contains zero third-party advertising SDKs, zero analytics or crash-tracking SDKs, requests zero sensitive permissions, and does not track you across apps or websites. All puzzles and game progress stay locally on your iPhone via Apple SwiftData. Starting with v1.1, optional App Store purchases and subscriptions use Apple-signed anonymous transaction notifications (ASSN V2) processed on a shared multi-tenant Cloudflare Workers + Cloudflare D1 backend solely for entitlement verification, refund/revocation sync, and financial reconciliation (App Functionality).
         </div>
 
-        <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
-        <p>KronoGrid operates completely offline without developer-operated backend or cloud servers:</p>
+        <h2>1. Offline Gameplay &amp; Local Storage</h2>
+        <p>Core puzzle play in KronoGrid - Daily Logic operates offline on your iPhone:</p>
         <ul>
-          <li><strong>On-Device Puzzle Generation:</strong> All three daily logic puzzles (Crowns, Pulse Path, and Soluna) and practice puzzles are generated deterministically on your device. No internet connection is required to play.</li>
-          <li><strong>Local Data Storage (SwiftData):</strong> Your in-progress board states, completed puzzle records, daily streaks, solve times, and settings (auto-mark, haptics, colorblind patterns, and appearance mode) are stored exclusively on your device via Apple's SwiftData framework. Nothing is uploaded to our servers or synced to a developer cloud.</li>
-          <li><strong>Deleting Your Data:</strong> Because all data resides solely on your device, uninstalling KronoGrid permanently removes all locally stored puzzle records and preferences.</li>
+          <li><strong>On-Device Puzzle Generation:</strong> All three daily logic puzzles (Crowns, Pulse Path, and Soluna) and practice puzzles are generated deterministically on your device. No internet connection is required to play daily or practice puzzles.</li>
+          <li><strong>Local Data Storage (SwiftData):</strong> Your in-progress board states, completed puzzle records, daily streaks, solve times, Star Coin balance, and settings (auto-mark, haptics, colorblind patterns, and appearance mode) are stored exclusively on your device via Apple's SwiftData framework. Gameplay progress is never uploaded to our backend.</li>
+          <li><strong>Deleting Local Data:</strong> Because all puzzle progress and preferences reside solely on your device, uninstalling KronoGrid permanently removes all locally stored records and preferences.</li>
         </ul>
 
-        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
-        <p>In alignment with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <h2>2. Data Minimization &amp; Zero Tracking</h2>
         <ul>
-          <li><strong>No Account Registration:</strong> You do not need to create an account, sign in, or provide an email address, phone number, or name to use KronoGrid.</li>
-          <li><strong>Zero Cloud Uploads:</strong> KronoGrid never uploads puzzle progress, gameplay behavior, identifiers, or device diagnostics to any external server.</li>
-          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> KronoGrid contains zero third-party advertising networks, zero behavioral analytics or crash-reporting SDKs, zero third-party dependencies, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
+          <li><strong>No Account Registration:</strong> You do not need to create an account, sign in, or provide a name, email address, or phone number to use KronoGrid - Daily Logic.</li>
+          <li><strong>No Gameplay Telemetry:</strong> KronoGrid does not upload puzzle progress, board states, gameplay behavior, or device diagnostics to external servers.</li>
+          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> KronoGrid contains zero third-party advertising SDKs, zero behavioral analytics SDKs, zero IDFA/advertising identifiers, and no App Tracking Transparency (ATT) tracking. Data is never sold and never used for advertising or cross-app tracking.</li>
         </ul>
 
         <h2>3. Zero Sensitive System Permissions</h2>
-        <p>KronoGrid v1.0 does not request or access any sensitive iOS system permissions. Specifically, it does <strong>not</strong> request:</p>
+        <p>KronoGrid - Daily Logic v1.1 does not request or access any sensitive iOS system permissions. Specifically, it does <strong>not</strong> request:</p>
         <ul>
-          <li>Location services</li>
+          <li>Location services (precise or approximate)</li>
           <li>Camera or Microphone</li>
           <li>Photo Library (read or write)</li>
           <li>Contacts or Calendars</li>
@@ -249,22 +276,70 @@
         <p>KronoGrid initiates external actions only when you explicitly tap a link or share control:</p>
         <ul>
           <li><strong>Share Results:</strong> Tapping Share invokes the standard iOS share sheet with a text summary of your puzzle result. You control if and where you share it.</li>
-          <li><strong>More Apps &amp; Legal Links:</strong> Opening "More Apps" displays a static local list of other apps from WHA CHAN; tapping an item opens the Apple App Store in your device. Tapping Privacy Policy, Terms of Use, or Support opens the corresponding page in your browser.</li>
-          <li><strong>Support Emails:</strong> Emails are sent only if you explicitly choose to contact us using your email app. Your email address and message are used solely to respond to your support inquiry and are never sold or shared with third parties.</li>
+          <li><strong>More Apps &amp; Legal Links:</strong> Opening "More Apps" displays a static local list of other apps from WHA CHAN; tapping an item opens the Apple App Store on your device. Tapping Privacy Policy, Terms of Use, or Support opens the corresponding page in your browser.</li>
+          <li><strong>Support Emails:</strong> Emails are sent only if you explicitly choose to contact us using your email app. Your email address and message are used solely to respond to your inquiry and are never sold or shared with third parties.</li>
         </ul>
 
-        <h2>5. In-App Purchases &amp; Future Versions</h2>
-        <p>KronoGrid v1.0 contains <strong>no</strong> in-app purchases, <strong>no</strong> paid subscriptions, and <strong>no</strong> paywall. All available gameplay in v1.0 is completely free.</p>
-        <p>If future versions introduce optional in-app purchases or subscriptions, all transactions will be processed exclusively by Apple through the App Store (StoreKit). WHA CHAN will never receive or store your payment card or billing details, and this Privacy Policy will be updated accordingly before such features are released.</p>
+        <h2>5. In-App Purchases, Subscriptions &amp; ASSN V2 Backend</h2>
+        <p>Starting in <strong>v1.1</strong>, KronoGrid - Daily Logic offers optional StoreKit 2 auto-renewable subscriptions and consumable Star Coin packs. Actual pricing and local currency are determined by the Apple App Store in your region at the time of purchase (US reference prices listed below):</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Type</th>
+                <th>Details (US Reference)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>kronogrid.pass.yearly</code></td>
+                <td>Auto-Renewable Subscription (<code>KronoGrid Pass</code>, Tier 1)</td>
+                <td>Yearly Pass &middot; $24.99/year &middot; No free trial</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.pass.weekly</code></td>
+                <td>Auto-Renewable Subscription (<code>KronoGrid Pass</code>, Tier 2)</td>
+                <td>Weekly Pass &middot; $2.99/week &middot; Includes <strong>3-day free trial</strong></td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.5</code></td>
+                <td>Consumable (one-time purchase, non-subscription)</td>
+                <td>5 Star Coins &middot; $0.99</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.20</code></td>
+                <td>Consumable (one-time purchase, non-subscription)</td>
+                <td>20 Star Coins &middot; $2.99</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Payment Processing by Apple:</strong> All payments, renewals, and refunds are processed exclusively by Apple via the App Store (StoreKit 2). WHA CHAN never accesses, receives, or stores your payment card number, billing address, or Apple Account password.</li>
+          <li><strong>ASSN V2 Anonymous Transaction Sync (Cloudflare Workers + Cloudflare D1):</strong> Our backend operates a shared multi-tenant <strong>Cloudflare Workers + Cloudflare D1</strong> service to receive Apple-signed App Store Server Notifications V2 (<strong>ASSN V2</strong>) directly from Apple. We store only anonymous transaction status metadata:
+            <ul>
+              <li><code>originalTransactionId</code></li>
+              <li><code>productId</code></li>
+              <li>Expiration/validity status and revocation/refund status</li>
+              <li>Environment flag (<code>Production</code> / <code>Sandbox</code>)</li>
+              <li>Event timestamps</li>
+            </ul>
+            This service does <strong>not</strong> collect or store your name, email address, phone number, precise location, IDFA/advertising identifiers, payment credentials, or any cross-app tracking data.</li>
+          <li><strong>Purpose of Processing (App Functionality):</strong> Anonymous ASSN V2 transaction records are processed strictly for <strong>App Functionality</strong>: subscription entitlement verification, refund/revocation synchronization, and financial reconciliation.</li>
+          <li><strong>Retention Period:</strong> Because there is no user account system, anonymous transaction records are retained only as long as necessary for entitlement state verification, refund/revocation processing, and compliance/financial reconciliation.</li>
+          <li><strong>No Sale or Tracking:</strong> Transaction metadata is never sold, shared with advertisers, or used to track you across apps or websites.</li>
+        </ul>
 
         <h2>6. Children's Privacy</h2>
-        <p>KronoGrid does not collect personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
+        <p>KronoGrid - Daily Logic does not collect personal contact information or identity data from anyone, including children under 13 (or the applicable minimum age in your jurisdiction). Purchases are managed exclusively through Apple's App Store and any applicable Screen Time / Ask to Buy parental controls configured on the device.</p>
 
-        <h2>7. Policy Updates &amp; Contact</h2>
-        <p>We may update this Privacy Policy to reflect future app updates or legal requirements, and will update the effective date above accordingly. For any privacy questions, please contact:</p>
+        <h2>7. Policy Updates, Deletion Inquiries &amp; Contact</h2>
+        <p>We may update this Privacy Policy to reflect app updates or legal requirements and will revise the Last Updated date above accordingly. Local puzzle data is deleted by uninstalling the app. For privacy questions or inquiries regarding anonymous transaction records (including deletion requests), please contact us using either valid email address below:</p>
         <ul>
           <li><strong>Developer:</strong> WHA CHAN</li>
-          <li><strong>Contact Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Contact Email (Primary / App Store):</strong> <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>Support Email (Alternate):</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
         </ul>
       </article>
 
@@ -272,32 +347,31 @@
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
         <span class="brand-badge">KRONOGRID · 格律每日</span>
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0 &middot; 应用：KronoGrid / 格律每日（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.kronogrid</code> &middot; 开发者：WHA CHAN</p>
+        <p class="meta">最近更新：2026-12-30 &middot; 版本：v1.1 &middot; 应用：KronoGrid - Daily Logic / 格律每日（iOS / iPhone，iOS 17.0+）&middot; Bundle ID：<code>com.whachan.kronogrid</code> &middot; App ID：<code>6852867304</code> &middot; 开发者：WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>不收集用户数据：</strong>KronoGrid（格律每日）是一款纯离线运行的每日逻辑谜题应用。全部谜题均在您的设备本地生成，全部解题进度、连续打卡与偏好设置仅通过 Apple SwiftData 保存在设备本地。本应用无需注册账号、不设开发者云端服务器、不上传任何数据、不请求任何敏感系统权限、不含任何广告或统计追踪 SDK，也不进行跨应用追踪。
+          <strong>本地优先与最小化数据原则：</strong>KronoGrid - Daily Logic（格律每日）无需注册账号，不含任何第三方广告 SDK、统计分析或崩溃追踪 SDK，不请求任何敏感系统权限，也不进行跨应用追踪。全部谜题与进度通过 Apple SwiftData 仅保存在您的 iPhone 本地。自 v1.1 起，可选的 App Store 内购与订阅会通过共享多租户 Cloudflare Workers + Cloudflare D1 接收 Apple 签名的匿名交易通知（ASSN V2），仅用于订阅权益核验、退款/撤销同步与财务对账（属 App Functionality）。
         </div>
 
-        <h2>1. 纯离线运行与本地存储</h2>
-        <p>KronoGrid（格律每日）完全在您的设备本地运行，不设任何开发者后端或云端服务器：</p>
+        <h2>1. 离线解谜与本地存储</h2>
+        <p>KronoGrid - Daily Logic（格律每日）的核心解谜体验在您的 iPhone 本地离线运行：</p>
         <ul>
-          <li><strong>设备端谜题生成：</strong>每日三连（星冕棋盘、一笔脉络、日月平衡）及随机练习题均在设备本地确定性生成，全程无需联网即可游玩。</li>
-          <li><strong>本地数据存储（SwiftData）：</strong>您的当前棋盘状态、已完成记录、连续打卡天数、解题用时以及偏好设置（自动标记 ×、触觉反馈、色盲辅助纹理与外观模式）均仅通过 Apple SwiftData 框架保存在您的设备本地，绝不上传至任何服务器或开发者云端。</li>
-          <li><strong>清除本地数据：</strong>由于所有数据仅存储在您的设备本地，直接卸载本应用即可永久清除全部本地谜题记录与偏好设置。</li>
+          <li><strong>设备端谜题生成：</strong>每日三连（星冕棋盘、一笔脉络、日月平衡）及随机练习题均在设备本地确定性生成，日常游玩无需联网。</li>
+          <li><strong>本地数据存储（SwiftData）：</strong>您的当前棋盘状态、已完成记录、连续打卡天数、解题用时、星币余额以及偏好设置（自动标 ×、触觉反馈、色盲辅助纹理与外观模式）均仅通过 Apple SwiftData 框架保存在您的设备本地，游戏进度不会上传至后端服务器。</li>
+          <li><strong>清除本地数据：</strong>由于所有谜题进度与偏好设置仅存储在您的设备本地，直接卸载本应用即可永久清除全部本地记录与偏好设置。</li>
         </ul>
 
-        <h2>2. 不收集数据与零追踪</h2>
-        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <h2>2. 数据最小化与零追踪</h2>
         <ul>
           <li><strong>零账号注册：</strong>使用 KronoGrid（格律每日）无需注册账号，无需登录，无需提供姓名、邮箱或手机号。</li>
-          <li><strong>零云端上传：</strong>本应用不会向任何外部服务器上传您的解题记录、使用行为、设备标识符或诊断日志。</li>
-          <li><strong>零广告与零追踪：</strong>本应用不包含任何第三方广告 SDK、行为统计 SDK、崩溃上报追踪器或第三方依赖库，不请求 ATT（应用追踪透明度）权限，也不获取或使用 IDFA。</li>
+          <li><strong>零游戏行为上传：</strong>本应用不会向外部服务器上传您的解题进度、棋盘状态、操作行为或设备诊断日志。</li>
+          <li><strong>零广告与零追踪：</strong>本应用不包含任何第三方广告 SDK、行为统计 SDK，不使用 IDFA/广告标识符，不请求 ATT（应用追踪透明度）权限，不出售任何数据，也不将数据用于广告或跨应用追踪。</li>
         </ul>
 
         <h2>3. 零敏感系统权限</h2>
-        <p>KronoGrid（格律每日）v1.0 不请求、不访问任何敏感 iOS 系统权限，包括但不限于：</p>
+        <p>KronoGrid - Daily Logic（格律每日）v1.1 不请求、不访问任何敏感 iOS 系统权限，包括但不限于：</p>
         <ul>
-          <li>定位权限</li>
+          <li>定位权限（精确或大致位置）</li>
           <li>相机与麦克风权限</li>
           <li>相册权限（读写均不请求）</li>
           <li>通讯录与日历权限</li>
@@ -309,22 +383,70 @@
         <p>仅在您明确点击相关入口时，本应用才会触发以下系统或外部操作：</p>
         <ul>
           <li><strong>分享战绩：</strong>点击“分享”将调用 iOS 系统分享面板分享文本战绩，是否发送及发送对象完全由您控制。</li>
-          <li><strong>更多作品与法务链接：</strong>点击“更多作品”仅展示内置的静态同开发者应用列表，无后台联网拉取；仅在您点击具体条目时才跳转到 Apple App Store。点击隐私政策、使用条款或支持页时，将由系统浏览器打开对应网页。</li>
-          <li><strong>支持邮件：</strong>仅在您主动通过邮件应用向我们发信时发生。您的邮箱与邮件内容仅用于回复您的支持请求，绝不向第三方出售或共享。</li>
+          <li><strong>更多作品与法务链接：</strong>点击“更多作品”仅展示内置的静态同开发者应用列表；仅在您点击具体条目时才跳转到 Apple App Store。点击隐私政策、使用条款或支持页时，将由系统浏览器打开对应网页。</li>
+          <li><strong>支持邮件：</strong>仅在您主动通过邮件应用向我们发信时发生。您的邮箱与邮件内容仅用于回复您的咨询，绝不向第三方出售或共享。</li>
         </ul>
 
-        <h2>5. 无内购说明与后续版本变更</h2>
-        <p>KronoGrid（格律每日）v1.0 版本<strong>不包含任何应用内购买、订阅收费项或付费墙</strong>，当前版本提供的全部内容均免费使用。</p>
-        <p>若后续版本引入可选的应用内购买或自动续费订阅功能，相关交易将统一由 Apple App Store（StoreKit）处理，开发者不会接收或保存您的银行卡号或账单信息，本隐私政策亦会在新功能上线时同步更新。</p>
+        <h2>5. 内购、订阅与 ASSN V2 匿名交易同步</h2>
+        <p>自 <strong>v1.1</strong> 起，KronoGrid - Daily Logic（格律每日）提供可选的 StoreKit 2 自动续期订阅与消耗型星币包。具体价格与币种以购买时 App Store 所在地区展示为准（下表为美区参考价格）：</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>商品 ID（Product ID）</th>
+                <th>类型</th>
+                <th>说明（美区参考价）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>kronogrid.pass.yearly</code></td>
+                <td>自动续期订阅（<code>KronoGrid Pass</code>，等级 1）</td>
+                <td>年度通行证 &middot; $24.99/年 &middot; 无免费试用</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.pass.weekly</code></td>
+                <td>自动续期订阅（<code>KronoGrid Pass</code>，等级 2）</td>
+                <td>周度通行证 &middot; $2.99/周 &middot; 含 <strong>3 天免费试用</strong></td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.5</code></td>
+                <td>消耗型道具（一次性购买、非订阅）</td>
+                <td>5 枚星币 &middot; $0.99</td>
+              </tr>
+              <tr>
+                <td><code>kronogrid.coins.20</code></td>
+                <td>消耗型道具（一次性购买、非订阅）</td>
+                <td>20 枚星币 &middot; $2.99</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Apple 结算支付：</strong>全部支付、续期与退款均由 Apple App Store（StoreKit 2）统一处理。开发者不会接触、接收或存储您的银行卡号、账单地址或 Apple 账户密码。</li>
+          <li><strong>ASSN V2 共享多租户 Cloudflare D1 匿名交易同步：</strong>应用后端使用共享多租户的 <strong>Cloudflare Workers + Cloudflare D1</strong> 接收 Apple 签名的 App Store Server Notifications V2（<strong>ASSN V2</strong>）服务器通知，仅存储匿名交易状态信息：
+            <ul>
+              <li><code>originalTransactionId</code>（原始交易标识）</li>
+              <li><code>productId</code>（商品标识）</li>
+              <li>有效期/过期状态及撤销/退款状态</li>
+              <li>环境标记（<code>Production</code> / <code>Sandbox</code>）</li>
+              <li>事件时间戳</li>
+            </ul>
+            上述服务<strong>不收集</strong>姓名、邮箱、电话、精确位置、IDFA/广告标识符、支付凭据或任何跨应用追踪数据。</li>
+          <li><strong>数据用途（App Functionality）：</strong>匿名 ASSN V2 交易记录仅用于应用功能（<code>App Functionality</code>），即订阅权益核验、退款/撤销同步与财务对账。</li>
+          <li><strong>数据保留期限：</strong>本应用无账号体系；上述匿名交易记录仅在订阅权益状态核验、退款/撤销处理及合规财务对账所需期间内留存。</li>
+          <li><strong>禁止出售与广告追踪：</strong>交易状态记录绝不出售、不提供给广告商，也不用于广告定向或跨应用追踪。</li>
+        </ul>
 
         <h2>6. 儿童隐私</h2>
-        <p>KronoGrid（格律每日）不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
+        <p>KronoGrid（格律每日）不收集任何用户的个人联系信息或身份数据，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。所有购买均通过 Apple App Store 结算，并受设备上的“屏幕使用时间 / 购买前询问”等家长控制机制保护。</p>
 
-        <h2>7. 政策更新与联系方式</h2>
-        <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如您对本隐私政策有任何疑问，请联系：</p>
+        <h2>7. 政策更新、删除问询与联系方式</h2>
+        <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部“最近更新”日期。本地谜题记录可通过卸载应用清除。如您对本隐私政策有任何疑问，或需就匿名交易记录提交删除问询，请通过以下任意有效邮箱联系我们：</p>
         <ul>
           <li><strong>开发者：</strong>WHA CHAN</li>
-          <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>联系邮箱（主要 / App Store）：</strong><a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
+          <li><strong>支持邮箱（备用）：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
         </ul>
       </article>
 

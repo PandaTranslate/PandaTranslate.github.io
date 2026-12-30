@@ -135,6 +135,11 @@
       margin: 0 0 6px;
       line-height: 1.3;
     }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
     .subtitle {
       font-size: 15px;
       color: var(--muted);
@@ -225,6 +230,11 @@
       font-size: 14px;
       line-height: 1.65;
     }
+    details.faq-item .faq-body ul {
+      margin: 6px 0 6px;
+      padding-inline-start: 20px;
+    }
+    details.faq-item .faq-body li { margin-bottom: 4px; }
     .contact-box {
       background: var(--note-bg);
       border: 1px solid var(--border);
@@ -234,6 +244,17 @@
     }
     .contact-box p { margin: 0 0 6px; font-size: 14.5px; }
     .contact-box p:last-child { margin-bottom: 0; }
+    .legal-links-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
     .app-meta {
       margin-top: 14px;
       font-size: 12.5px;
@@ -285,12 +306,13 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">KRONOGRID &middot; iOS (iPhone) v1.0</span>
+        <span class="brand-badge">KRONOGRID - DAILY LOGIC &middot; iOS (iPhone) v1.1</span>
         <h1>KronoGrid Support</h1>
-        <p class="subtitle">Three fresh unique-solution logic puzzles every day &mdash; played completely offline on iPhone.</p>
+        <p class="meta">Last Updated: 2026-12-30 &middot; App ID: <code>6852867304</code> &middot; Bundle ID: <code>com.whachan.kronogrid</code> &middot; iOS 17.0+ (iPhone)</p>
+        <p class="subtitle">Three fresh unique-solution logic puzzles every day &mdash; played offline on iPhone.</p>
 
         <div class="callout-ok">
-          <strong>Offline, Free &amp; Private:</strong> KronoGrid v1.0 (<code>com.whachan.kronogrid</code>) requires no account, contains no ads, no trackers, no in-app purchases, and requests no sensitive permissions. All progress is stored locally on your device via Apple SwiftData.
+          <strong>Offline Gameplay &amp; Privacy-Minimal:</strong> KronoGrid - Daily Logic v1.1 (<code>com.whachan.kronogrid</code>) requires no account, contains zero ads, zero trackers, and requests zero sensitive system permissions. Puzzle progress is stored locally via Apple SwiftData. Optional StoreKit 2 subscriptions (<code>KronoGrid Pass</code>) and one-time Star Coin packs are available and processed exclusively by Apple App Store.
         </div>
 
         <h2>Daily Trio &amp; Practice Modes</h2>
@@ -309,7 +331,7 @@
           </div>
           <div class="feature-card">
             <h3>Archive &amp; Practice</h3>
-            <p>Revisit the past 7 UTC daily challenge records in Archive, or launch fresh Practice puzzles anytime for extra warm-ups.</p>
+            <p>Revisit the past 7 UTC daily challenges for free in Archive, or subscribe to <code>KronoGrid Pass</code> to unlock the full 365-day daily archive. Launch Practice puzzles anytime for extra warm-ups.</p>
           </div>
         </div>
 
@@ -318,14 +340,62 @@
         <details class="faq-item" open>
           <summary>Does KronoGrid require an internet connection?</summary>
           <div class="faq-body">
-            <p>No. Daily puzzles and practice boards are generated deterministically on your device. You can play on airplanes, subways, or anywhere offline.</p>
+            <p>No for daily and practice gameplay. All puzzles are generated deterministically on your iPhone, so you can play on airplanes, subways, or anywhere offline. An internet connection is only needed when making a purchase, restoring purchases, or managing subscriptions through the App Store.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What subscriptions and Star Coin packs are available in v1.1?</summary>
+          <div class="faq-body">
+            <p>KronoGrid - Daily Logic v1.1 offers optional StoreKit 2 purchases (actual pricing and currency are shown by the App Store in your region at purchase; US reference prices listed below):</p>
+            <ul>
+              <li><strong>KronoGrid Pass &mdash; Yearly (<code>kronogrid.pass.yearly</code>):</strong> Auto-renewable subscription, $24.99/year (US reference), no free trial, Tier 1.</li>
+              <li><strong>KronoGrid Pass &mdash; Weekly (<code>kronogrid.pass.weekly</code>):</strong> Auto-renewable subscription, $2.99/week (US reference), includes a <strong>3-day free trial</strong>, Tier 2.</li>
+              <li><strong>5 Star Coins (<code>kronogrid.coins.5</code>):</strong> One-time consumable purchase (non-subscription), $0.99 (US reference).</li>
+              <li><strong>20 Star Coins (<code>kronogrid.coins.20</code>):</strong> One-time consumable purchase (non-subscription), $2.99 (US reference).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What are Star Coins used for? Are they a subscription?</summary>
+          <div class="faq-body">
+            <p>No, Star Coins are <strong>not</strong> a subscription. They are one-time consumable virtual items used exclusively inside KronoGrid to continue a puzzle run after hearts/shields are depleted. Star Coins have no cash value and cannot be transferred between devices or accounts.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I unlock the 365-day puzzle archive?</summary>
+          <div class="faq-body">
+            <p>Without a subscription, you can access the past 7 UTC daily challenge days in the Archive tab. Subscribing to either the yearly or weekly <code>KronoGrid Pass</code> unlocks access to the full 365-day historical daily challenge archive.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I restore purchases?</summary>
+          <div class="faq-body">
+            <p>Open the paywall or <strong>Settings</strong> inside KronoGrid and tap <strong>Restore Purchases</strong> while signed into the same Apple Account used for the original purchase. Active <code>KronoGrid Pass</code> subscriptions will be restored automatically. Consumable Star Coin packs are single-use local items and cannot be restored once consumed.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I manage or cancel my subscription?</summary>
+          <div class="faq-body">
+            <p>Subscriptions are managed directly through Apple. On your iPhone, open <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>, select <strong>KronoGrid Pass</strong>, and adjust or cancel your plan. To avoid being charged for the next cycle (or after the 3-day free trial), cancel at least 24 hours before the current period ends.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I request a refund?</summary>
+          <div class="faq-body">
+            <p>All payments and refunds are handled exclusively by Apple App Store; developers cannot issue refunds directly. Submit a refund request at Apple's official portal: <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>Where is my puzzle progress and streak saved?</summary>
           <div class="faq-body">
-            <p>All board states, completed challenges, streaks, and settings are stored strictly on your device using Apple SwiftData. There is no account sign-in and no developer cloud server. Uninstalling the app removes all local records.</p>
+            <p>All board states, completed challenges, streaks, Star Coin balance, and settings are stored strictly on your device using Apple SwiftData. There is no account sign-in or gameplay cloud sync. Uninstalling the app removes all local records.</p>
           </div>
         </details>
 
@@ -337,37 +407,38 @@
         </details>
 
         <details class="faq-item">
-          <summary>Are there any in-app purchases or ads in v1.0?</summary>
+          <summary>Which languages and devices are supported?</summary>
           <div class="faq-body">
-            <p>No. KronoGrid v1.0 is completely free with no advertisements, no tracking SDKs, no in-app purchases, and no subscriptions. If future versions introduce optional purchases, they will be handled exclusively through the Apple App Store.</p>
+            <p>KronoGrid - Daily Logic v1.1 is designed for iPhone running iOS 17.0 or later, in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish.</p>
           </div>
         </details>
 
-        <details class="faq-item">
-          <summary>Which languages and devices are supported?</summary>
-          <div class="faq-body">
-            <p>KronoGrid v1.0 is designed for iPhone running iOS 17.0 or later, in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish.</p>
-          </div>
-        </details>
+        <h2>Privacy &amp; Legal</h2>
+        <div class="legal-links-box">
+          <a href="./KronoGrid-privacy.html">Privacy Policy &rarr;</a>
+          <a href="./KronoGrid-terms.html">Terms of Use (EULA) &rarr;</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA &rarr;</a>
+        </div>
 
         <h2>Contact Support</h2>
         <div class="contact-box">
-          <p>If you encounter a puzzle issue, display bug, or have feedback to share, please email us:</p>
-          <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com?subject=KronoGrid%20Support">speedbaby@foxmail.com</a></p>
-          <p><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=KronoGrid%20Support">ChanWha1990@gmail.com</a> (also valid for support inquiries and App Review correspondence)</p>
-          <p><strong>Developer:</strong> WHA CHAN &middot; <strong>Bundle ID:</strong> <code>com.whachan.kronogrid</code></p>
+          <p>If you encounter a puzzle issue, purchase question, display bug, or have feedback to share, please email either valid address below:</p>
+          <p><strong>Developer Contact (Primary / App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=KronoGrid%20Support">ChanWha1990@gmail.com</a></p>
+          <p><strong>Support Email (Alternate):</strong> <a href="mailto:speedbaby@foxmail.com?subject=KronoGrid%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>Developer:</strong> WHA CHAN &middot; <strong>App ID:</strong> <code>6852867304</code> &middot; <strong>Bundle ID:</strong> <code>com.whachan.kronogrid</code></p>
         </div>
-        <p class="app-meta">When reporting an issue, please include your app version, iOS version, device model, and the puzzle mode or challenge code if relevant.</p>
+        <p class="app-meta">When reporting an issue, please include your app version, iOS version, iPhone model, and the puzzle mode or challenge code if relevant.</p>
       </article>
 
       <!-- SIMPLIFIED CHINESE -->
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
-        <span class="brand-badge">KRONOGRID · 格律每日 · iOS（iPhone） v1.0</span>
+        <span class="brand-badge">KRONOGRID · 格律每日 · iOS（iPhone） v1.1</span>
         <h1>格律每日 支持与帮助</h1>
-        <p class="subtitle">每天三道唯一解逻辑谜题 &mdash; 纯离线运行于 iPhone。</p>
+        <p class="meta">最近更新：2026-12-30 &middot; App ID：<code>6852867304</code> &middot; Bundle ID：<code>com.whachan.kronogrid</code> &middot; iOS 17.0+（iPhone）</p>
+        <p class="subtitle">每天三道唯一解逻辑谜题 &mdash; 离线运行于 iPhone。</p>
 
         <div class="callout-ok">
-          <strong>纯离线、免费且保护隐私：</strong>KronoGrid（格律每日）v1.0（<code>com.whachan.kronogrid</code>）无需注册登录，零广告、零追踪、零内购、零敏感系统权限。全部解题记录与设置仅通过 Apple SwiftData 保存在设备本地。
+          <strong>离线游玩与隐私保护：</strong>KronoGrid - Daily Logic（格律每日）v1.1（<code>com.whachan.kronogrid</code>）无需注册登录，零广告、零追踪、零敏感系统权限。谜题进度与设置仅通过 Apple SwiftData 保存在设备本地；同时提供可选的 <code>KronoGrid Pass</code> 自动续期订阅与一次性消耗型星币包，全部交易由 Apple App Store 安全结算。
         </div>
 
         <h2>每日三连与随机练习</h2>
@@ -386,7 +457,7 @@
           </div>
           <div class="feature-card">
             <h3>归档与随机练习</h3>
-            <p>在“归档”中可回顾近 7 天的 UTC 每日挑战记录；也可随时在“随机练习”中开启新题热身。</p>
+            <p>在“归档”中可免费回顾近 7 天 UTC 每日挑战记录，订阅 <code>KronoGrid Pass</code> 可解锁完整 365 天历史归档；也可随时在“随机练习”中开启新题热身。</p>
           </div>
         </div>
 
@@ -395,14 +466,62 @@
         <details class="faq-item" open>
           <summary>游玩格律每日需要联网吗？</summary>
           <div class="faq-body">
-            <p>不需要。全部每日谜题与练习题均在设备本地确定性生成，飞行模式、地铁或无网络环境下均可正常游玩。</p>
+            <p>日常解谜与练习不需要联网。全部谜题均在 iPhone 本地确定性生成，飞行模式、地铁或无网络环境下均可正常游玩。仅在购买内购/订阅、恢复购买或通过 App Store 管理订阅时需要网络连接。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>v1.1 提供哪些订阅与星币包？</summary>
+          <div class="faq-body">
+            <p>KronoGrid - Daily Logic（格律每日）v1.1 提供以下可选的 StoreKit 2 应用内购买（具体价格以购买时 App Store 所在地区展示为准，以下为美区参考价）：</p>
+            <ul>
+              <li><strong>KronoGrid Pass 年度通行证（<code>kronogrid.pass.yearly</code>）：</strong>自动续期订阅，$24.99/年（美区参考），无免费试用，等级 1。</li>
+              <li><strong>KronoGrid Pass 周度通行证（<code>kronogrid.pass.weekly</code>）：</strong>自动续期订阅，$2.99/周（美区参考），含 <strong>3 天免费试用</strong>，等级 2。</li>
+              <li><strong>5 枚星币（<code>kronogrid.coins.5</code>）：</strong>一次性消耗型购买（非订阅），$0.99（美区参考）。</li>
+              <li><strong>20 枚星币（<code>kronogrid.coins.20</code>）：</strong>一次性消耗型购买（非订阅），$2.99（美区参考）。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>星币有什么用途？是否属于订阅？</summary>
+          <div class="faq-body">
+            <p>星币<strong>不属于</strong>订阅。它们是一次性购买的消耗型虚拟道具，仅用于在 KronoGrid 游戏内护心耗尽后续命。星币无现金价值，不可转让，也不会自动续费。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何解锁 365 天历史归档？</summary>
+          <div class="faq-body">
+            <p>免费用户可在“归档”页回顾近 7 天的 UTC 每日挑战记录；订阅 <code>KronoGrid Pass</code> 年度或周度通行证即可解锁过去 365 天的完整每日挑战归档。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何恢复购买（Restore Purchases）？</summary>
+          <div class="faq-body">
+            <p>请确认您的 iPhone 登录了购买时使用的同一 Apple 账户，随后进入应用内的订阅页或<strong>设置</strong>页点击<strong>“恢复购买”</strong>，系统将自动验证并恢复有效的 <code>KronoGrid Pass</code> 订阅权益。消耗型星币包属于本地一次性消费道具，已消耗后不支持恢复。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何管理或取消订阅？</summary>
+          <div class="faq-body">
+            <p>所有订阅均由 Apple 账户统一管理。请在 iPhone 上前往<strong>“设置 &gt; Apple 账户 &gt; 订阅”</strong>，找到 <strong>KronoGrid Pass</strong> 即可切换周期或取消订阅。为避免下一周期（或 3 天免费试用结束时）产生扣费，请在当前周期结束前至少 24 小时完成取消。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何申请退款？</summary>
+          <div class="faq-body">
+            <p>所有支付与退款均由 Apple App Store 统一处理，开发者无法直接办理扣款或退款。请前往 Apple 官方退款入口提交申请：<a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>。</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>我的解题进度和连续打卡保存在哪里？</summary>
           <div class="faq-body">
-            <p>全部棋盘状态、完成记录、连续打卡与偏好设置均仅通过 Apple SwiftData 保存在您的设备本地，不设账号系统或开发者云端服务器。卸载应用后本地记录将被清除。</p>
+            <p>全部棋盘状态、完成记录、连续打卡、星币余额与偏好设置均仅通过 Apple SwiftData 保存在您的设备本地，不设账号系统或游戏进度云同步。卸载应用后本地记录将被清除。</p>
           </div>
         </details>
 
@@ -414,27 +533,27 @@
         </details>
 
         <details class="faq-item">
-          <summary>v1.0 版本是否有广告或内购？</summary>
+          <summary>支持哪些设备与语言？</summary>
           <div class="faq-body">
-            <p>没有。KronoGrid（格律每日）v1.0 版本免费使用，不包含广告、统计追踪 SDK、应用内购买或付费订阅。若后续版本推出可选内购，将统一通过 Apple App Store 处理。</p>
+            <p>KronoGrid - Daily Logic（格律每日）v1.1 面向运行 iOS 17.0 及更高版本的 iPhone，内置简体中文、繁体中文、英文、日文、韩文与西班牙文界面。</p>
           </div>
         </details>
 
-        <details class="faq-item">
-          <summary>支持哪些设备与语言？</summary>
-          <div class="faq-body">
-            <p>KronoGrid v1.0 面向运行 iOS 17.0 及更高版本的 iPhone，内置简体中文、繁体中文、英文、日文、韩文与西班牙文界面。</p>
-          </div>
-        </details>
+        <h2>隐私与法务条款</h2>
+        <div class="legal-links-box">
+          <a href="./KronoGrid-privacy.html">隐私政策 &rarr;</a>
+          <a href="./KronoGrid-terms.html">使用条款（EULA）&rarr;</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA &rarr;</a>
+        </div>
 
         <h2>联系支持</h2>
         <div class="contact-box">
-          <p>如您遇到题目异常、显示问题或有任何建议，欢迎发邮件联系我们：</p>
-          <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com?subject=KronoGrid%20Support">speedbaby@foxmail.com</a></p>
-          <p><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=KronoGrid%20Support">ChanWha1990@gmail.com</a>（同样有效，可用于支持反馈与审核沟通）</p>
-          <p><strong>开发者：</strong>WHA CHAN &middot; <strong>Bundle ID：</strong><code>com.whachan.kronogrid</code></p>
+          <p>如您遇到题目异常、购买疑问、显示问题或有任何建议，欢迎通过以下任意有效邮箱联系我们：</p>
+          <p><strong>开发者联系邮箱（主要 / App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=KronoGrid%20Support">ChanWha1990@gmail.com</a></p>
+          <p><strong>支持邮箱（备用）：</strong><a href="mailto:speedbaby@foxmail.com?subject=KronoGrid%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>开发者：</strong>WHA CHAN &middot; <strong>App ID：</strong><code>6852867304</code> &middot; <strong>Bundle ID：</strong><code>com.whachan.kronogrid</code></p>
         </div>
-        <p class="app-meta">反馈问题时，如能附上应用版本、iOS 系统版本、设备型号以及对应题型或挑战码，将有助于更快排查。</p>
+        <p class="app-meta">反馈问题时，如能附上应用版本、iOS 系统版本、iPhone 型号以及对应题型或挑战码，将有助于更快排查。</p>
       </article>
 
       <div class="footer-links">
