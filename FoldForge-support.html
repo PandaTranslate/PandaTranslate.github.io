@@ -4,280 +4,96 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Support — FoldForge</title>
+  <title>Support — GlyphForge</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f3f1ea;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --border: rgba(20, 40, 32, 0.11);
-      --text: #15241e;
-      --body: #36453f;
-      --muted: #64746d;
-      --accent: #0f6246;
-      --accent-soft: rgba(15, 98, 70, 0.10);
-      --note-bg: rgba(15, 98, 70, 0.06);
-      --ok-bg: rgba(15, 98, 70, 0.08);
-      --ok-border: #0f6246;
-      --surface-alt: rgba(20, 40, 32, 0.03);
-      --code-bg: rgba(20, 40, 32, 0.06);
-      --shadow: 0 4px 18px rgba(20, 40, 32, 0.06);
+      --border: rgba(15, 23, 42, 0.11);
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.10);
+      --note-bg: rgba(29, 78, 216, 0.06);
+      --ok-bg: rgba(16, 185, 129, 0.09);
+      --ok-border: #059669;
+      --surface-alt: rgba(15, 23, 42, 0.03);
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0c1713;
-        --card: #12241d;
-        --border: rgba(231, 184, 75, 0.16);
-        --text: #f6f2e7;
-        --body: #d3ddd7;
-        --muted: #93a69e;
-        --accent: #e7b84b;
-        --accent-soft: rgba(231, 184, 75, 0.14);
-        --note-bg: rgba(231, 184, 75, 0.08);
-        --ok-bg: rgba(52, 211, 153, 0.10);
-        --ok-border: #34d399;
+        --bg: #0b101a;
+        --card: #111827;
+        --border: rgba(148, 163, 184, 0.18);
+        --text: #f6f7fa;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --accent: #f4b942;
+        --accent-soft: rgba(244, 185, 66, 0.14);
+        --note-bg: rgba(244, 185, 66, 0.08);
+        --ok-bg: rgba(82, 209, 161, 0.10);
+        --ok-border: #52d1a1;
         --surface-alt: rgba(255, 255, 255, 0.04);
         --code-bg: rgba(255, 255, 255, 0.08);
         --shadow: none;
       }
     }
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--body);
-    }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--body); }
     body {
       padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      -webkit-text-size-adjust: 100%;
+      font-size: 15px; line-height: 1.7; -webkit-text-size-adjust: 100%;
     }
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    .main-container {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 24px;
-      box-shadow: var(--shadow);
-    }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .top-nav a {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--note-bg);
-      padding: 5px 12px;
-      border-radius: 999px;
-      text-decoration: none;
-    }
-    .top-nav a.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .lang-switch {
-      display: inline-flex;
-      background: var(--note-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #0c1713;
-    }
-    @media (prefers-color-scheme: light) {
-      .lang-btn.active {
-        color: #ffffff;
-      }
-    }
-    .brand-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-radius: 999px;
-      padding: 3px 10px;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 6px;
-      line-height: 1.3;
-    }
-    .subtitle {
-      font-size: 15px;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-    .callout-ok {
-      background: var(--ok-bg);
-      border-left: 3.5px solid var(--ok-border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 14px 0 20px;
-      font-size: 14px;
-    }
-    h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 26px 0 12px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--border);
-      line-height: 1.4;
-    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .main-container { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 24px; box-shadow: var(--shadow); }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .top-nav a { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--note-bg); padding: 5px 12px; border-radius: 999px; text-decoration: none; }
+    .top-nav a.active { color: var(--accent); background: var(--accent-soft); }
+    .lang-switch { display: inline-flex; background: var(--note-bg); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); color: #0b101a; }
+    @media (prefers-color-scheme: light) { .lang-btn.active { color: #ffffff; } }
+    .brand-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+    h1 { font-size: 24px; font-weight: 700; color: var(--text); margin: 0 0 6px; line-height: 1.3; }
+    .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+    .callout-ok { background: var(--ok-bg); border-left: 3.5px solid var(--ok-border); border-radius: 10px; padding: 12px 14px; margin: 14px 0 20px; font-size: 14px; }
+    h2 { font-size: 17px; font-weight: 700; color: var(--text); margin: 26px 0 12px; padding-bottom: 5px; border-bottom: 1px solid var(--border); line-height: 1.4; }
     p { margin: 0 0 10px; }
     strong { color: var(--text); }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      background: var(--code-bg);
-      padding: 1px 5px;
-      border-radius: 5px;
-      word-break: break-word;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .feature-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 15px;
-    }
-    .feature-card h3 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 6px;
-      line-height: 1.35;
-    }
-    .feature-card p {
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin: 0;
-    }
-    details.faq-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
-    }
-    details.faq-item summary {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .feature-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; }
+    .feature-card h3 { font-size: 14.5px; font-weight: 700; color: var(--text); margin: 0 0 6px; line-height: 1.35; }
+    .feature-card p { font-size: 13.5px; line-height: 1.55; margin: 0; }
+    details.faq-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin-bottom: 10px; }
+    details.faq-item summary { font-size: 14.5px; font-weight: 600; color: var(--text); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: "+";
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
+    details.faq-item summary::after { content: "+"; font-size: 17px; font-weight: 500; color: var(--accent); flex-shrink: 0; }
     details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item .faq-body {
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-    .contact-box {
-      background: var(--note-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-top: 12px;
-    }
+    details.faq-item .faq-body { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.65; }
+    .contact-box { background: var(--note-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
     .contact-box p { margin: 0 0 6px; font-size: 14.5px; }
     .contact-box p:last-child { margin-bottom: 0; }
-    .app-meta {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-word;
-    }
+    .app-meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; word-break: break-word; }
     a:hover { text-decoration: underline; }
     .lang-section { display: none; }
     .lang-section.active { display: block; }
-    .footer-links {
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    @media (max-width: 620px) {
-      .feature-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .main-container { padding: 18px 15px; border-radius: 14px; }
-      h1 { font-size: 21px; }
-      body { font-size: 14.5px; }
-    }
+    .footer-links { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 620px) { .feature-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .main-container { padding: 18px 15px; border-radius: 14px; } h1 { font-size: 21px; } body { font-size: 14.5px; } }
   </style>
 </head>
 <body>
   <div class="container">
     <main class="main-container">
       <div class="top-bar">
-        <nav class="top-nav" aria-label="FoldForge Navigation">
+        <nav class="top-nav" aria-label="GlyphForge Navigation">
           <a href="./FoldForge-privacy.html">Privacy Policy / 隐私政策</a>
           <a href="./FoldForge-terms.html">Terms of Use / 使用条款</a>
           <a href="./FoldForge-support.html" class="active">Support / 支持</a>
@@ -290,27 +106,27 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">FOLDFORGE &middot; iOS (iPhone) v1.0.0</span>
-        <h1>FoldForge Support</h1>
-        <p class="subtitle">One-handed offline poker-hand strategy deckbuilder &mdash; zero ads, zero purchases, zero gambling.</p>
+        <span class="brand-badge">GLYPHFORGE &middot; iOS (iPhone) v1.0.0</span>
+        <h1>GlyphForge Support</h1>
+        <p class="subtitle">Offline single-hand rune card strategy deckbuilder &mdash; 4 elements, ranks 2–14, 9 patterns, zero ads, zero purchases.</p>
 
         <div class="callout-ok">
-          <strong>Offline, Free &amp; Private:</strong> FoldForge v1.0.0 (<code>com.whachan.foldforge</code>) requires no account, contains no ads, no trackers, no in-app purchases, no real-money gambling, and only requests add-only Photos write permission when you choose <strong>Save Image</strong> to export a poster. All progress stays locally on your device.
+          <strong>Offline, Free &amp; Private:</strong> GlyphForge (符文锻造, formerly FoldForge, Bundle ID <code>com.whachan.foldforge</code>) requires no account, contains no ads, no trackers, no in-app purchases, and only requests on-demand add-only Photos write permission when you choose <strong>Save Image</strong> to export a poster. All progress stays locally on your device.
         </div>
 
         <h2>Core Features</h2>
         <div class="feature-grid">
           <div class="feature-card">
             <h3>6 Starter Decks</h3>
-            <p>Choose from Classic, Crimson Ebony, Royal Court, Tactician, Alchemist, and Minimalist &mdash; all freely unlocked from launch.</p>
+            <p>Choose from Classic, Ember &amp; Moon, High-Tier Deck, Tactician, Alchemist, and Minimalist &mdash; all freely unlocked from launch.</p>
           </div>
           <div class="feature-card">
             <h3>36 Synergy Relics</h3>
-            <p>Order Chips, +Mult, &times;Mult, and Economy relics strategically across your slots to multiply poker-hand scores through Ante 8 and Endless Mode (9+).</p>
+            <p>Order Power, +Mult, &times;Mult, and Utility relics strategically across your slots to scale Power &times; Mult scores through Stages 1–8 and Endless Mode (9+).</p>
           </div>
           <div class="feature-card">
             <h3>Forge Shop &amp; Scrolls</h3>
-            <p>Spend virtual run gold between antes to buy relics, reroll offers, and upgrade all 9 poker hand ranks with Forge Scrolls.</p>
+            <p>Spend virtual shards (<code>S</code>) between stages to acquire relics, reroll offers, and upgrade all 9 rune patterns with Forge Scrolls.</p>
           </div>
           <div class="feature-card">
             <h3>Daily Seed Challenge</h3>
@@ -321,23 +137,23 @@
         <h2>Frequently Asked Questions</h2>
 
         <details class="faq-item" open>
-          <summary>Does FoldForge require an internet connection?</summary>
+          <summary>Does GlyphForge require an internet connection?</summary>
           <div class="faq-body">
             <p>No. Standard runs, Daily Seed generation, shop sequences, scoring, and history records all run locally on your device. You can play anywhere offline.</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Is FoldForge a gambling app?</summary>
+          <summary>How do elements, ranks, and virtual shards work?</summary>
           <div class="faq-body">
-            <p>No. FoldForge is a pure single-player strategy card-scoring game. All in-game gold, chips, and multipliers are virtual scoring values only. There is no real-money wagering, cash-out, or prize redemption.</p>
+            <p>Cards use 4 original elements (Moon, Ember, Leaf, Tide) and numeric ranks 2–14. Combine 1–5 cards to form 9 rune patterns scored as Power &times; Mult. Virtual shards (<code>S</code>) earned between stages are purely in-run strategy tokens for shop upgrades with no real-world monetary value.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>Why does saving a run summary poster ask for Photos permission?</summary>
           <div class="faq-body">
-            <p>Only when you tap <strong>Save Image</strong> in the iOS share sheet does FoldForge request <strong>add-only</strong> Photos write permission (<code>NSPhotoLibraryAddUsageDescription</code>) to export your run summary poster. It never reads or accesses your existing photo library.</p>
+            <p>Only when you tap <strong>Save Image</strong> in the iOS share sheet does GlyphForge request <strong>add-only</strong> Photos write permission (<code>NSPhotoLibraryAddUsageDescription</code>) to export your run summary poster. It never reads or accesses your existing photo library.</p>
           </div>
         </details>
 
@@ -349,79 +165,79 @@
         </details>
 
         <details class="faq-item">
-          <summary>How do I enable High-Contrast Suits or Fast Animations?</summary>
+          <summary>How do I enable High-Contrast Element Badges or Fast Animations?</summary>
           <div class="faq-body">
-            <p>Tap <strong>Settings</strong> from the Home screen. You can toggle <strong>High-contrast suits</strong>, <strong>Fast animations</strong>, <strong>Haptics</strong>, and <strong>Sound</strong>.</p>
+            <p>Tap <strong>Settings</strong> from the Home screen. You can toggle <strong>High-Contrast Element Badges</strong> (adds M/F/L/W codes), <strong>Fast Scoring Animations</strong>, <strong>Haptics</strong>, and <strong>Sound Effects</strong>.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>Are there any in-app purchases or ads in v1.0.0?</summary>
           <div class="faq-body">
-            <p>No. FoldForge v1.0.0 is completely free with zero advertisements, zero tracking SDKs, zero in-app purchases, and zero subscriptions.</p>
+            <p>No. GlyphForge v1.0.0 is completely free with zero advertisements, zero tracking SDKs, zero in-app purchases, and zero subscriptions.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>Which languages and devices are supported?</summary>
           <div class="faq-body">
-            <p>FoldForge v1.0.0 is designed for iPhone running iOS 17.0 or later, localized in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish.</p>
+            <p>GlyphForge v1.0.0 is designed for iPhone running iOS 17.0 or later, localized in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish.</p>
           </div>
         </details>
 
         <h2>Contact Support</h2>
         <div class="contact-box">
           <p>If you run into a scoring question, display issue, or have feedback to share, please email us:</p>
-          <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com?subject=FoldForge%20Support">speedbaby@foxmail.com</a></p>
-          <p><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=FoldForge%20Support">ChanWha1990@gmail.com</a> (also valid for support inquiries and App Review correspondence)</p>
+          <p><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com?subject=GlyphForge%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=GlyphForge%20Support">ChanWha1990@gmail.com</a> (also valid for support inquiries and App Review correspondence)</p>
           <p><strong>Developer:</strong> WHA CHAN &middot; <strong>Bundle ID:</strong> <code>com.whachan.foldforge</code></p>
         </div>
-        <p class="app-meta">When reporting an issue, please include your app version, iOS version, device model, deck preset, and Ante number if relevant.</p>
+        <p class="app-meta">When reporting an issue, please include your app version, iOS version, device model, deck preset, and Stage number if relevant.</p>
       </article>
 
       <!-- SIMPLIFIED CHINESE -->
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
-        <span class="brand-badge">FOLDFORGE · 牌局锻造 · iOS（iPhone） v1.0.0</span>
-        <h1>牌局锻造 支持与帮助</h1>
-        <p class="subtitle">纯离线单手扑克牌型策略构筑 &mdash; 零广告、零内购、零真钱赌博。</p>
+        <span class="brand-badge">GLYPHFORGE · 符文锻造 · iOS（iPhone） v1.0.0</span>
+        <h1>符文锻造 支持与帮助</h1>
+        <p class="subtitle">纯离线单手符文卡牌策略构筑 &mdash; 4 种元素、2–14 阶位、9 种符文阵型，零广告、零内购。</p>
 
         <div class="callout-ok">
-          <strong>纯离线、免费且保护隐私：</strong>FoldForge（牌局锻造）v1.0.0（<code>com.whachan.foldforge</code>）无需注册登录，零广告、零追踪、零内购、零真钱赌博；仅在您主动选择<strong>存储图像</strong>导出战绩海报时按需申请仅添加（add-only）相册写入权限。全部对局存档与图鉴进度仅保存在设备本地。
+          <strong>纯离线、免费且保护隐私：</strong>GlyphForge（符文锻造，原 FoldForge，Bundle ID：<code>com.whachan.foldforge</code>）无需注册登录，零广告、零追踪、零内购；仅在您主动选择<strong>存储图像</strong>导出战绩海报时按需申请仅添加（add-only）相册写入权限。全部对局存档与图鉴进度仅保存在设备本地。
         </div>
 
         <h2>核心玩法</h2>
         <div class="feature-grid">
           <div class="feature-card">
             <h3>6 套起始牌组</h3>
-            <p>内置经典、双色、王庭、战术、炼金与极简 6 套风格各异的牌组，首版全部免费开放。</p>
+            <p>内置经典、焰月双色组、高阶铭文组、战术、炼金与极简 6 套风格各异的牌组，首版全部免费开放。</p>
           </div>
           <div class="feature-card">
             <h3>36 枚构筑徽章</h3>
-            <p>自由调整筹码、+倍率、×倍率与经济型徽章的槽位顺序，挑战 Ante 1–8 关卡与无尽升阶模式（9+）。</p>
+            <p>自由调整基础值、+倍率、×倍率与战术型徽章的槽位顺序，通过基础值 × 倍率挑战关卡 1–8 与无尽升阶模式（9+）。</p>
           </div>
           <div class="feature-card">
             <h3>锻造商店与卷轴</h3>
-            <p>过关后使用局内虚拟金币购买徽章、刷新货架，并使用强化卷轴升级全部 9 种扑克牌型等级。</p>
+            <p>过关后使用局内虚拟晶石（<code>S</code>）兑换徽章、刷新货架，并使用强化卷轴升级全部 9 种符文阵型等级。</p>
           </div>
           <div class="feature-card">
             <h3>每日同种子挑战</h3>
-            <p>纯离线复现每日 UTC 统一牌堆与商店序列，也可通过深链 <code>foldforge://daily?date=YYYY-MM-DD</code> 打开历史日期挑战。</p>
+            <p>纯离线复现每日 UTC 统一牌堆与商店序列，也可通过兼容深链 <code>foldforge://daily?date=YYYY-MM-DD</code> 打开历史日期挑战。</p>
           </div>
         </div>
 
         <h2>常见问题</h2>
 
         <details class="faq-item" open>
-          <summary>游玩牌局锻造需要联网吗？</summary>
+          <summary>游玩符文锻造需要联网吗？</summary>
           <div class="faq-body">
             <p>不需要。标准模式、每日同种子生成、商店刷新、分步计分与战绩存档均在设备本地运行，飞行模式或地铁等无网环境均可正常游玩。</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>这是赌博类应用吗？</summary>
+          <summary>元素、阶位与虚拟晶石（S）如何运作？</summary>
           <div class="faq-body">
-            <p>不是。牌局锻造是纯娱乐向单机策略计分游戏，局内金币、筹码与倍率仅为虚拟得分数值，不存在任何真钱下注、现金筹码或奖品兑付。</p>
+            <p>卡牌采用幽月、烈焰、森叶、潮汐 4 种元素与 2–14 数字阶位，选取 1–5 张组成 9 种符文阵型并按「基础值 × 倍率」计分。过关获得的虚拟晶石（<code>S</code>）仅用于局内商店构筑，无任何现实货币价值。</p>
           </div>
         </details>
 
@@ -440,38 +256,38 @@
         </details>
 
         <details class="faq-item">
-          <summary>如何开启高对比花色或快速动画？</summary>
+          <summary>如何开启高对比元素标识或快速动画？</summary>
           <div class="faq-body">
-            <p>在大厅点击<strong>设置</strong>，即可开关<strong>高对比花色</strong>、<strong>快速动画</strong>、<strong>触觉反馈</strong>和<strong>音效</strong>。</p>
+            <p>在大厅点击<strong>设置</strong>，即可开关<strong>高对比元素标识</strong>（显示 M/F/L/W 短码）、<strong>快速计分动画</strong>、<strong>触觉反馈</strong>和<strong>音效</strong>。</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>v1.0.0 版本是否有广告或内购？</summary>
           <div class="faq-body">
-            <p>没有。FoldForge（牌局锻造）v1.0.0 版本完全免费，不含任何广告、统计追踪 SDK、应用内购买或订阅收费项。</p>
+            <p>没有。GlyphForge（符文锻造）v1.0.0 版本完全免费，不含任何广告、统计追踪 SDK、应用内购买或订阅收费项。</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>支持哪些设备与语言？</summary>
           <div class="faq-body">
-            <p>FoldForge v1.0.0 面向运行 iOS 17.0 及更高版本的 iPhone，内置英文、简体中文、繁体中文、日文、韩文与西班牙文 6 种语言。</p>
+            <p>GlyphForge v1.0.0 面向运行 iOS 17.0 及更高版本的 iPhone，内置英文、简体中文、繁体中文、日文、韩文与西班牙文 6 种语言。</p>
           </div>
         </details>
 
         <h2>联系支持</h2>
         <div class="contact-box">
           <p>如您遇到计分疑问、显示异常或有任何建议，欢迎发邮件联系我们：</p>
-          <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com?subject=FoldForge%20Support">speedbaby@foxmail.com</a></p>
-          <p><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=FoldForge%20Support">ChanWha1990@gmail.com</a>（同样有效，可用于支持反馈与审核沟通）</p>
+          <p><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com?subject=GlyphForge%20Support">speedbaby@foxmail.com</a></p>
+          <p><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=GlyphForge%20Support">ChanWha1990@gmail.com</a>（同样有效，可用于支持反馈与审核沟通）</p>
           <p><strong>开发者：</strong>WHA CHAN &middot; <strong>Bundle ID：</strong><code>com.whachan.foldforge</code></p>
         </div>
         <p class="app-meta">反馈问题时，如能附上应用版本、iOS 系统版本、设备型号、所用牌组与关卡数，将有助于更快排查。</p>
       </article>
 
       <div class="footer-links">
-        <span>&copy; 2026 WHA CHAN &middot; FoldForge</span>
+        <span>&copy; 2026 WHA CHAN &middot; GlyphForge</span>
         <span>
           <a href="./FoldForge-privacy.html">Privacy Policy / 隐私政策</a> &middot;
           <a href="./FoldForge-terms.html">Terms of Use / 使用条款</a>
@@ -482,33 +298,19 @@
   <script>
     (function () {
       var btns = document.querySelectorAll('.lang-btn');
-      var sections = {
-        en: document.getElementById('lang-en'),
-        zh: document.getElementById('lang-zh')
-      };
+      var sections = { en: document.getElementById('lang-en'), zh: document.getElementById('lang-zh') };
       function setLang(lang) {
         if (!sections[lang]) lang = 'en';
         document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-        document.title = lang === 'zh' ? '支持与帮助 — FoldForge（牌局锻造）' : 'Support — FoldForge';
-        Object.keys(sections).forEach(function (k) {
-          sections[k].classList.toggle('active', k === lang);
-        });
-        btns.forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-        });
+        document.title = lang === 'zh' ? '支持与帮助 — GlyphForge（符文锻造）' : 'Support — GlyphForge';
+        Object.keys(sections).forEach(function (k) { sections[k].classList.toggle('active', k === lang); });
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
       }
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setLang(btn.getAttribute('data-lang'));
-        });
-      });
+      btns.forEach(function (btn) { btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); }); });
       var params = new URLSearchParams(window.location.search);
       var qLang = params.get('lang');
-      if (qLang === 'zh' || qLang === 'en') {
-        setLang(qLang);
-      } else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
-        setLang('zh');
-      }
+      if (qLang === 'zh' || qLang === 'en') setLang(qLang);
+      else if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) setLang('zh');
     })();
   </script>
 </body>
