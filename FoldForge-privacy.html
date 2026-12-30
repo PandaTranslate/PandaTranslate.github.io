@@ -222,7 +222,7 @@
         <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0.0 &middot; App: FoldForge (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.foldforge</code> &middot; Developer: WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>Data Not Collected:</strong> FoldForge is a fully offline single-player poker-hand strategy deckbuilder. All game logic, Daily Seed generation, run progress, relic discoveries, and preferences remain strictly on your device. We require no account, operate no cloud servers, collect zero personal data, request zero sensitive permissions, include zero advertising or analytics SDKs, and do not track you across apps or websites.
+          <strong>Data Not Collected:</strong> FoldForge is a fully offline single-player poker-hand strategy deckbuilder. All game logic, Daily Seed generation, run progress, relic discoveries, and preferences remain strictly on your device. We require no account, operate no cloud servers, collect zero personal data, request only on-demand <strong>add-only</strong> Photos write permission (<code>NSPhotoLibraryAddUsageDescription</code>) when you tap <strong>Save Image</strong> in the iOS share sheet, include zero advertising or analytics SDKs, and do not track you across apps or websites.
         </div>
 
         <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
@@ -241,12 +241,13 @@
           <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> FoldForge contains zero third-party advertising networks, zero behavioral analytics or crash-reporting SDKs, zero third-party dependencies, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
         </ul>
 
-        <h2>3. Zero Sensitive System Permissions</h2>
-        <p>FoldForge v1.0.0 does not request or access any sensitive iOS system permissions. Specifically, it does <strong>not</strong> request:</p>
+        <h2>3. System Permissions (Add-Only Photos on Demand)</h2>
+        <p>FoldForge v1.0.0 requests <strong>add-only</strong> Photo Library write permission (<code>NSPhotoLibraryAddUsageDescription</code>) solely when you actively tap <strong>Save Image</strong> in the iOS share sheet to save a run summary poster. It never reads or accesses your existing photo library.</p>
+        <p>FoldForge does <strong>not</strong> request:</p>
         <ul>
+          <li>Photo Library read access</li>
           <li>Location services</li>
           <li>Camera or Microphone</li>
-          <li>Photo Library (read or write)</li>
           <li>Contacts or Calendars</li>
           <li>Push or local Notifications</li>
           <li>App Tracking Transparency (ATT)</li>
@@ -260,18 +261,25 @@
         <p>FoldForge triggers external actions only when you explicitly tap a control or link:</p>
         <ul>
           <li><strong>Share Build Poster:</strong> Tapping Share invokes the standard iOS share sheet with your run summary poster. You control if and where it is shared.</li>
-          <li><strong>More Apps:</strong> Opening "More Apps" in Settings displays a static local list of other apps from WHA CHAN. Tapping an entry opens the Apple App Store. Visiting it grants no gameplay rewards.</li>
+          <li><strong>More Apps:</strong> Opening "More Apps" in Settings displays a static local list of other apps from WHA CHAN. Tapping an entry opens the Apple App Store with standard Apple campaign attribution parameters (<code>pt</code>, <code>ct</code>, <code>mt</code>) used strictly for App Store referral analytics without cross-app tracking. Visiting it grants no gameplay rewards.</li>
           <li><strong>Support Emails:</strong> Emails are sent only when you explicitly contact us using your email app. Your email address and message are used solely to reply to your inquiry and are never sold or shared with third parties.</li>
         </ul>
 
-        <h2>6. Children's Privacy</h2>
+        <h2>6. Automated Decision-Making, Retention &amp; Language Notice</h2>
+        <ul>
+          <li><strong>No Automated Decision-Making (Australia Privacy Act 1988, APP 1.7–1.9):</strong> FoldForge does not use personal information for automated decision-making or profiling that affects your rights, interests, or access to features.</li>
+          <li><strong>Local Data Retention &amp; Deletion:</strong> All game progress, run history, discovered relics, and settings are stored strictly on your device using SwiftData and <code>UserDefaults</code>. Uninstalling FoldForge permanently deletes all locally stored data.</li>
+          <li><strong>Language Notice:</strong> This Privacy Policy is provided in English and Simplified Chinese. Users of other languages who have questions or require assistance may contact us using the email addresses below.</li>
+        </ul>
+
+        <h2>7. Children's Privacy</h2>
         <p>FoldForge does not collect personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
 
-        <h2>7. Policy Updates &amp; Contact</h2>
+        <h2>8. Policy Updates &amp; Contact</h2>
         <p>We may update this Privacy Policy to reflect future app updates or legal requirements, and will update the effective date above accordingly. For privacy inquiries, please contact:</p>
         <ul>
           <li><strong>Developer:</strong> WHA CHAN</li>
-          <li><strong>Contact Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Contact Emails:</strong> <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a> &middot; <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
         </ul>
       </article>
 
@@ -282,7 +290,7 @@
         <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0.0 &middot; 应用：FoldForge / 牌局锻造（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.foldforge</code> &middot; 开发者：WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>不收集用户数据：</strong>FoldForge（牌局锻造）是一款纯离线单机扑克牌型策略计分游戏。全部发牌逻辑、每日同种子挑战、对局存档、徽章图鉴与偏好设置均仅保存在您的设备本地。本应用无需注册账号、不设开发者云端服务器、不收集任何个人数据、不请求任何敏感系统权限、不含任何广告或统计追踪 SDK，也不进行跨应用追踪。
+          <strong>不收集用户数据：</strong>FoldForge（牌局锻造）是一款纯离线单机扑克牌型策略计分游戏。全部发牌逻辑、每日同种子挑战、对局存档、徽章图鉴与偏好设置均仅保存在您的设备本地。本应用无需注册账号、不设开发者云端服务器、不收集任何个人数据，仅在您于系统分享面板主动点击 <strong>存储图像 / Save Image</strong> 时按需申请<strong>仅添加（add-only）相册写入权限</strong>（<code>NSPhotoLibraryAddUsageDescription</code>），不读取相册内容，不含任何广告或统计追踪 SDK，也不进行跨应用追踪。
         </div>
 
         <h2>1. 纯离线运行与本地存储</h2>
@@ -301,12 +309,12 @@
           <li><strong>零广告与零追踪：</strong>本应用不包含任何第三方广告 SDK、行为统计 SDK、崩溃上报追踪器或第三方依赖库，不请求 ATT（应用追踪透明度）权限，也不获取或使用 IDFA。</li>
         </ul>
 
-        <h2>3. 零敏感系统权限</h2>
-        <p>FoldForge（牌局锻造）v1.0.0 不请求、不访问任何敏感 iOS 系统权限，包括但不限于：</p>
+        <h2>3. 系统权限说明（仅按需申请相册写入）</h2>
+        <p>FoldForge（牌局锻造）v1.0.0 仅在您于系统分享面板主动点击 <strong>存储图像 / Save Image</strong> 保存战绩海报时，按需申请<strong>仅添加（add-only）相册写入权限</strong>（<code>NSPhotoLibraryAddUsageDescription</code>）。本应用不会读取您的相册内容，也不申请以下权限：</p>
         <ul>
+          <li>相册读取权限</li>
           <li>定位权限</li>
           <li>相机与麦克风权限</li>
-          <li>相册权限（读写均不请求）</li>
           <li>通讯录与日历权限</li>
           <li>推送或本地通知权限</li>
           <li>应用追踪透明度（ATT）权限</li>
@@ -320,18 +328,25 @@
         <p>仅在您明确点击相关入口时，本应用才会触发以下系统或外部操作：</p>
         <ul>
           <li><strong>分享战绩海报：</strong>点击“分享战绩海报”将调用 iOS 系统分享面板，是否发送及发送对象完全由您控制。</li>
-          <li><strong>更多作品：</strong>设置页中的“更多作品”仅展示内置的静态同开发者应用列表，无后台联网拉取；仅在您主动点击条目时才跳转到 Apple App Store，且不附带任何游戏奖励。</li>
+          <li><strong>更多作品：</strong>设置页中的“更多作品”仅展示内置的静态同开发者应用列表，无后台联网拉取；仅在您主动点击条目时才跳转到 Apple App Store，推荐链接包含 Apple 官方活动归因参数（<code>pt</code>/<code>ct</code>/<code>mt</code>），仅用于 App Store 来源统计，不涉及跨应用追踪，且不附带任何游戏奖励。</li>
           <li><strong>支持邮件：</strong>仅在您主动通过邮件应用向我们发信时发生。您的邮箱与邮件内容仅用于回复您的支持请求，绝不向第三方出售或共享。</li>
         </ul>
 
-        <h2>6. 儿童隐私</h2>
+        <h2>6. 无自动化决策、数据留存与语种说明</h2>
+        <ul>
+          <li><strong>无自动化决策（澳大利亚 Privacy Act 1988 APP 1.7–1.9）：</strong>FoldForge（牌局锻造）不使用任何个人信息进行自动化决策或用户画像评估，也不影响您的权益或功能使用。</li>
+          <li><strong>本地数据留存与删除：</strong>本应用全部对局进度、历史战绩、已解锁徽章与偏好设置均仅保存在设备本地（SwiftData 与 <code>UserDefaults</code>），卸载本应用即可彻底删除全部本地数据。</li>
+          <li><strong>语种说明：</strong>本隐私政策提供英文与简体中文版本；其他语种用户如有疑问或需要协助，请通过以下邮箱联系我们。</li>
+        </ul>
+
+        <h2>7. 儿童隐私</h2>
         <p>FoldForge（牌局锻造）不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
 
-        <h2>7. 政策更新与联系方式</h2>
+        <h2>8. 政策更新与联系方式</h2>
         <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如您对本隐私政策有任何疑问，请联系：</p>
         <ul>
           <li><strong>开发者：</strong>WHA CHAN</li>
-          <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>联系邮箱：</strong><a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a> &middot; <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
         </ul>
       </article>
 
