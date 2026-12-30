@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 2,
+  "enabled": true,
+  "updatedAt": "2026-12-30T08:00:00Z",
+  "providerToken": "119095555",
+  "conflictGroups": {
+    "speedtest": [
+      "1332764696",
+      "1615177935",
+      "6846696342"
+    ],
+    "document_print": [
+      "6850140611",
+      "6849807569"
+    ]
+  },
+  "overlayPolicy": {
+    "enabled": true,
+    "minAppSessions": 1,
+    "delayAfterResultSeconds": 1.8,
+    "globalCooldownDays": 1,
+    "perAppDismissCooldownDays": 7,
+    "eligibleAudiences": [
+      "subscribed",
+      "quotaExhausted",
+      "paywallSkipped"
+    ]
+  },
+  "defaultRouting": {
+    "CN": [
+      "6777063645",
+      "6759790914",
+      "1332764696",
+      "6852867304"
+    ],
+    "TW": [
+      "6777063645",
+      "6759790914",
+      "1332764696",
+      "6852867304"
+    ],
+    "HK": [
+      "6777063645",
+      "6759790914",
+      "1332764696",
+      "6852867304"
+    ],
+    "DEFAULT": [
+      "6777063645",
+      "6759790914",
+      "1458077707",
+      "6850175430",
+      "6852867304",
+      "1332764696"
+    ]
+  },
+  "hostOverrides": {
+    "speedbaby": {
+      "overlayPolicy": {
+        "delayAfterResultSeconds": 1.8
+      },
+      "routing": {
+        "CN": [
+          "6777063645",
+          "6759790914",
+          "6852867304"
+        ],
+        "TW": [
+          "6777063645",
+          "6759790914",
+          "6852867304"
+        ],
+        "HK": [
+          "6777063645",
+          "6759790914",
+          "6852867304"
+        ],
+        "DEFAULT": [
+          "6777063645",
+          "6759790914",
+          "1458077707",
+          "6850175430",
+          "6852867304"
+        ]
+      }
+    },
+    "panda": {
+      "overlayPolicy": {
+        "enabled": false
+      }
+    }
+  },
+  "apps": {
+    "1332764696": {
+      "slug": "speedbaby",
+      "bundleID": "com.nike.SpeedBaby",
+      "urlScheme": "speedbaby",
+      "alternateURLSchemes": [
+        "chawhaspeedbaby"
+      ],
+      "defaultName": "SpeedBaby",
+      "platforms": [
+        "ios",
+        "macos"
+      ],
+      "live": true,
+      "minOS": "17.0",
+      "conflictGroups": [
+        "speedtest"
+      ]
+    },
+    "1615177935": {
+      "slug": "netsentry",
+      "bundleID": "com.whachan.speedline",
+      "urlScheme": "netsentry",
+      "alternateURLSchemes": [],
+      "defaultName": "NetSentry",
+      "platforms": [
+        "ios"
+      ],
+      "live": true,
+      "minOS": "17.0",
+      "conflictGroups": [
+        "speedtest"
+      ]
+    },
+    "6777063645": {
+      "slug": "cantoflow",
+      "bundleID": "com.whachan.Cantonese",
+      "urlScheme": "cantonese",
+      "alternateURLSchemes": [
+        "cantoflow"
+      ],
+      "defaultName": "CantoFlow",
+      "platforms": [
+        "ios"
+      ],
+      "live": true,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6759790914": {
+      "slug": "worthy",
+      "bundleID": "com.whachan.Worthy",
+      "urlScheme": "worthy",
+      "alternateURLSchemes": [],
+      "defaultName": "Worthy",
+      "platforms": [
+        "ios"
+      ],
+      "live": true,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "1458077707": {
+      "slug": "panda",
+      "bundleID": "com.chawha.translate",
+      "urlScheme": "pandatranslate",
+      "alternateURLSchemes": [],
+      "defaultName": "Panda Translate",
+      "platforms": [
+        "ios"
+      ],
+      "live": true,
+      "minOS": "18.0",
+      "conflictGroups": []
+    },
+    "6850175430": {
+      "slug": "beamremote",
+      "bundleID": "com.whachan.beamremote",
+      "urlScheme": "beamremote",
+      "alternateURLSchemes": [],
+      "defaultName": "BeamRemote",
+      "platforms": [
+        "ios"
+      ],
+      "live": true,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6852867304": {
+      "slug": "kronogrid",
+      "bundleID": "com.whachan.kronogrid",
+      "urlScheme": "kronogrid",
+      "alternateURLSchemes": [],
+      "defaultName": "KronoGrid",
+      "platforms": [
+        "ios"
+      ],
+      "live": true,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6843205181": {
+      "slug": "reelslim",
+      "bundleID": "com.whachan.trimbyte.app",
+      "urlScheme": "reelslim",
+      "alternateURLSchemes": [],
+      "defaultName": "ReelSlim",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6846696342": {
+      "slug": "netpulse",
+      "bundleID": "io.netpulse.benchmark",
+      "urlScheme": null,
+      "alternateURLSchemes": [],
+      "defaultName": "NetPulse",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": [
+        "speedtest"
+      ]
+    },
+    "6850140611": {
+      "slug": "printdesk",
+      "bundleID": "com.whachan.printdesk",
+      "urlScheme": null,
+      "alternateURLSchemes": [],
+      "defaultName": "PrintDesk",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": [
+        "document_print"
+      ]
+    },
+    "6849807569": {
+      "slug": "trimdoc",
+      "bundleID": "com.whachan.docslim.app",
+      "urlScheme": null,
+      "alternateURLSchemes": [],
+      "defaultName": "TrimDoc",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": [
+        "document_print"
+      ]
+    },
+    "6853043494": {
+      "slug": "foldforge",
+      "bundleID": "com.whachan.foldforge",
+      "urlScheme": "foldforge",
+      "alternateURLSchemes": [],
+      "defaultName": "FoldForge",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6853044060": {
+      "slug": "lifeloop",
+      "bundleID": "com.whachan.lifeloop",
+      "urlScheme": "lifeloop",
+      "alternateURLSchemes": [],
+      "defaultName": "LifeLoop",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6853044410": {
+      "slug": "cuepass",
+      "bundleID": "com.whachan.cuepass",
+      "urlScheme": "cuepass",
+      "alternateURLSchemes": [],
+      "defaultName": "CuePass",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": []
+    },
+    "6853154479": {
+      "slug": "borderledger",
+      "bundleID": "com.whachan.borderledger",
+      "urlScheme": null,
+      "alternateURLSchemes": [],
+      "defaultName": "BorderLedger",
+      "platforms": [
+        "ios"
+      ],
+      "live": false,
+      "minOS": "17.0",
+      "conflictGroups": []
+    }
+  },
+  "customCopy": {
+    "1332764696": {
+      "en": "5G & Wi-Fi speed test and diagnostics",
+      "zh-Hans": "5G 与千兆宽带测速、网络诊断工具",
+      "zh-Hant": "5G 與千兆寬頻測速、網路診斷工具",
+      "zh-Hant-HK": "5G 與千兆寬頻測速、網絡診斷工具",
+      "ja": "5G・Wi-Fi 回線速度テストと診断",
+      "ko": "5G 및 Wi-Fi 속도 측정과 네트워크 진단",
+      "de": "5G- & WLAN-Speedtest und Diagnose",
+      "fr": "Test de débit 5G et Wi-Fi",
+      "es": "Prueba de velocidad 5G y Wi-Fi",
+      "pt-PT": "Teste de velocidade 5G e Wi-Fi",
+      "ru": "Тест скорости 5G и Wi-Fi",
+      "ar": "اختبار سرعة 5G وWi-Fi وتشخيص الشبكة",
+      "id": "Tes kecepatan 5G & Wi-Fi",
+      "vi": "Kiểm tra tốc độ 5G & Wi-Fi",
+      "nl": "5G- en wifi-snelheidstest",
+      "fi": "5G- ja Wi-Fi-nopeustesti"
+    },
+    "1615177935": {
+      "en": "Wi-Fi security check and LAN scanner",
+      "zh-Hans": "Wi-Fi 防蹭网体检与局域网设备扫描",
+      "zh-Hant": "Wi-Fi 防蹭網體檢與區域網路掃描",
+      "zh-Hant-HK": "Wi-Fi 防蹭網體檢與局域網掃描",
+      "ja": "Wi-Fi セキュリティ診断とLANスキャン",
+      "ko": "Wi-Fi 보안 점검 및 LAN 기기 스캔",
+      "de": "WLAN-Sicherheitscheck & LAN-Scanner",
+      "fr": "Audit Wi-Fi et scanner réseau local",
+      "es": "Auditoría Wi-Fi y escáner de red local",
+      "pt-PT": "Verificação Wi-Fi e scanner LAN",
+      "ru": "Проверка Wi-Fi и сканер LAN",
+      "ar": "فحص أمان Wi-Fi وماسح الشبكة المحلية",
+      "id": "Cek keamanan Wi-Fi & pemindai LAN",
+      "vi": "Kiểm tra Wi-Fi và quét mạng LAN",
+      "nl": "Wifi-beveiligingscheck en LAN-scanner",
+      "fi": "Wi-Fi-tietoturva ja LAN-skanneri"
+    },
+    "6777063645": {
+      "en": "Learn Cantonese · 28K Offline Dictionary",
+      "zh-Hans": "零基础学地道粤语 · 2.8万离线词典与发音",
+      "zh-Hant": "零基礎學道地粵語 · 2.8萬離線詞典發音",
+      "zh-Hant-HK": "學地道廣東話 · 2.8萬離線詞典與發音",
+      "ja": "広東語学習・2.8万語オフライン辞書と発音",
+      "ko": "광둥어 학습 · 2.8만 오프라인 사전과 발음",
+      "de": "Kantonesisch · 28T Offline-Wörterbuch",
+      "fr": "Cantonais · Dico hors ligne 28K mots",
+      "es": "Cantonés · Diccionario offline 28K",
+      "pt-PT": "Cantonês · Dicionário offline 28K",
+      "ru": "Кантонский · Офлайн-словарь 28 тыс.",
+      "ar": "تعلّم الكانتونية · قاموس أوفلاين 28 ألف",
+      "id": "Belajar Kanton · Kamus Offline 28K",
+      "vi": "Học tiếng Quảng Đông · Từ điển 28K",
+      "nl": "Kantonees · 28K offline woordenboek",
+      "fi": "Kantoninkiina · 28K offline-sanakirja"
+    },
+    "6759790914": {
+      "en": "Track cost per day for smarter spending",
+      "zh-Hans": "记录资产日均成本，理性消费",
+      "zh-Hant": "記錄資產日均成本，理性消費",
+      "zh-Hant-HK": "記錄物品日均成本，精明消費",
+      "ja": "日割りコストを記録し、賢く消費",
+      "ko": "일일 비용 기록으로 현명한 소비",
+      "de": "Tageskosten erfassen, klüger kaufen",
+      "fr": "Suivez le coût par jour de vos biens",
+      "es": "Mide el coste diario de tus compras",
+      "pt-PT": "Controle o custo diário dos bens",
+      "ru": "Учёт стоимости в день для покупок",
+      "ar": "تتبّع التكلفة اليومية لإنفاق أذكى",
+      "id": "Catat biaya harian, belanja bijak",
+      "vi": "Tính chi phí mỗi ngày để chi tiêu",
+      "nl": "Volg dagkosten voor slimmer kopen",
+      "fi": "Seuraa päiväkustannusta fiksusti"
+    },
+    "1458077707": {
+      "en": "Fast offline voice translation",
+      "zh-Hans": "离线语音翻译，多语种即时互译",
+      "zh-Hant": "離線語音翻譯，多語種即時互譯",
+      "zh-Hant-HK": "離線語音翻譯，多語言即時互譯",
+      "ja": "オフライン音声翻訳、多言語を即翻訳",
+      "ko": "오프라인 음성 번역, 다국어 즉시 통역",
+      "de": "Schnelle Offline-Sprachübersetzung",
+      "fr": "Traduction vocale hors ligne rapide",
+      "es": "Traducción de voz sin conexión",
+      "pt-PT": "Tradução de voz offline rápida",
+      "ru": "Быстрый офлайн-перевод речи",
+      "ar": "ترجمة صوتية فورية دون إنترنت",
+      "id": "Terjemahan suara offline cepat",
+      "vi": "Dịch giọng nói ngoại tuyến nhanh",
+      "nl": "Snelle offline spraakvertaling",
+      "fi": "Nopea offline-puhekäännös"
+    },
+    "6843205181": {
+      "en": "Smart photo & video cleanup to free space",
+      "zh-Hans": "智能清理相册视频，释放存储空间",
+      "zh-Hant": "智慧清理相簿影片，釋放儲存空間",
+      "zh-Hant-HK": "智能清理相簿影片，釋放手機空間",
+      "ja": "写真と動画を賢く整理し空き容量確保",
+      "ko": "사진과 동영상 스마트 정리로 공간 확보",
+      "de": "Fotos & Videos smart bereinigen",
+      "fr": "Nettoyage malin photos et vidéos",
+      "es": "Limpia fotos y vídeos para liberar",
+      "pt-PT": "Limpe fotos e vídeos com rapidez",
+      "ru": "Умная очистка фото и видео",
+      "ar": "تنظيف ذكي للصور والفيديو",
+      "id": "Bersihkan foto & video, hemat ruang",
+      "vi": "Dọn ảnh và video thông minh",
+      "nl": "Slim foto's en video's opschonen",
+      "fi": "Siivoa kuvat ja videot älykkäästi"
+    },
+    "6850175430": {
+      "en": "Smart TV remote & screen casting over Wi-Fi",
+      "zh-Hans": "家庭 Wi-Fi 电视遥控与无线投屏",
+      "zh-Hant": "家庭 Wi-Fi 電視遙控與無線投影",
+      "zh-Hant-HK": "家用 Wi-Fi 電視遙控與無線投屏",
+      "ja": "Wi-FiスマートTVリモコンと画面投影",
+      "ko": "Wi-Fi 스마트 TV 리모컨과 화면 미러링",
+      "de": "Smart-TV-Fernbedienung & Cast per WLAN",
+      "fr": "Télécommande TV et écran miroir Wi-Fi",
+      "es": "Control Smart TV y pantalla por Wi-Fi",
+      "pt-PT": "Comando Smart TV e espelhamento Wi-Fi",
+      "ru": "Пульт Smart TV и трансляция по Wi-Fi",
+      "ar": "تحكّم بالتلفاز وبث الشاشة عبر Wi-Fi",
+      "id": "Remote Smart TV & cast layar Wi-Fi",
+      "vi": "Điều khiển TV & chiếu màn hình Wi-Fi",
+      "nl": "Smart-tv bedienen & casten via wifi",
+      "fi": "Ohjaa äly-TV:tä ja peilaa Wi-Fi:llä"
+    },
+    "6852867304": {
+      "en": "Daily logic puzzle with crisp grid rules",
+      "zh-Hans": "每日逻辑谜题，轻巧耐玩的网格推理",
+      "zh-Hant": "每日邏輯謎題，輕巧耐玩的網格推理",
+      "zh-Hant-HK": "每日邏輯謎題，輕巧耐玩的網格推理",
+      "ja": "毎日楽しめるロジックグリッドパズル",
+      "ko": "매일 즐기는 깔끔한 논리 그리드 퍼즐",
+      "de": "Tägliches Logikrätsel im klaren Raster",
+      "fr": "Casse-tête logique quotidien sur grille",
+      "es": "Puzle lógico diario en cuadrícula",
+      "pt-PT": "Puzzle lógico diário em grelha",
+      "ru": "Ежедневная логическая головоломка",
+      "ar": "لغز منطقي يومي على شبكة واضحة",
+      "id": "Teka-teki logika harian yang seru",
+      "vi": "Câu đố logic mỗi ngày thú vị",
+      "nl": "Dagelijkse logische rasterpuzzel",
+      "fi": "Päivittäinen looginen ruudukkopulma"
+    }
+  }
+}
