@@ -176,7 +176,7 @@
       <section class="hero">
         <h1>隐私政策</h1>
         <div class="meta">
-          <span>适用产品：畅粤 v1.6（iOS / iPadOS）</span>
+          <span>适用产品：畅粤 v1.7（iOS / iPadOS）</span>
           <span>更新与生效日期：2026-12-25</span>
           <span>联系邮箱：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></span>
         </div>
@@ -185,25 +185,25 @@
       <article class="card">
         <h2>1. 适用范围与离线优先架构说明</h2>
         <p>本隐私政策适用于由畅粤开发者提供的“畅粤”（CantoFlow，iOS 与 iPadOS 版）移动应用程序及其桌面/锁屏小组件（Widget）。</p>
-        <p>畅粤 v1.6 的核心功能涵盖离线词级粤拼消歧（LSHK 粤拼 / 耶鲁拼音）、12,242 字单字词典（<code>char_dictionary.json</code>）、28,000 词扩展词典（<code>cantonese_lexicon.tsv</code>）、异体归一化搜索表（<code>dict_search_norm.json</code>）与单音节发音映射表（<code>jyutping_tts_map.json</code>）的本地查词（零词典网络请求）、FSRS-5 间隔重复复习算法、OpenCC 繁简转换、仅依赖系统内置 <code>AVSpeechSynthesizer</code>（<code>zh-HK</code>）的粤语语音朗读以及语音识别翻译。<strong>本应用的核心学习与词典功能完全离线运行，不设用户账号系统或个人学习数据业务数据库，且不包含任何生成式人工智能（生成式 AI / AIGC）服务。仅在订阅状态接收（Apple ASSN v2）、轻量匿名统计（Firebase Analytics）、设置页「更多作品」元数据拉取及可选 iCloud 同步时涉及网络通信（详见第 5 节）。</strong></p>
+        <p>畅粤 v1.7 的词典、字库、粤拼标注、精读正文、预制粤语合成朗读和本地复习均可离线使用。无需注册应用账号。云同步、语音识别、商店查询、版本检查、更多作品和分析服务的联网情况见第 3 至 5 节。</p>
       </article>
 
       <article class="card">
         <h2>2. 无广告、零跨应用追踪与零个人内容收集承诺</h2>
         <p><strong>畅粤不含任何第三方广告 SDK，不出售任何可识别个人身份的数据，且已彻底禁用广告标识符（IDFA）与广告个性化，绝不会请求 iOS 应用跟踪透明度权限（ATT）。</strong></p>
-        <p>您输入的翻译文本与个人词本记录均仅在设备本地处理，不会上传至开发者服务器或分析服务；语音音频不会上传至开发者服务器（语音识别处理方式见第 4 节）。</p>
+        <p>翻译文本和个人学习记录在设备上处理，不会发送给开发者或分析服务。私人云同步与 Apple 语音识别的处理方式见第 3、4 节。</p>
       </article>
 
       <article class="card">
         <h2>3. 本地存储、iCloud 多设备同步与小组件共享</h2>
         <p>您的词典学习进度、FSRS-5 间隔重复记录、连续打卡与勋章记录、收藏夹、翻译与面对面对讲历史、错题统计及语音/外观偏好设置默认保存在您的设备本地（通过 Apple SwiftData 与 UserDefaults 存储）。</p>
-        <p><strong>Apple iCloud 多设备同步（可选）</strong>：开启 iCloud 同步后，您的复习进度、收藏、连续打卡与翻译历史仅通过 Apple 私人 iCloud 容器（CloudKit 与 iCloud 键值存储 KVS）在您本人的 iPhone 与 iPad 间同步。数据仅存放在您自己的私人 iCloud 账户中，开发者无法访问、查看或读取。</p>
+        <p>iCloud 同步可选，默认开启。iCloud 可用时，复习和精读进度、收藏及翻译历史通过私人 CloudKit 容器同步，打卡与部分偏好通过 iCloud KVS 同步。可在「设置 → 数据管理」关闭同步，CloudKit 的变更在重启应用后生效。关闭同步不会删除已有云端数据。</p>
         <p>iOS App Group（<code>group.com.whachan.Cantonese</code>）仅用于在您的设备本地向桌面/锁屏小组件同步每日词句与繁简偏好，绝不上传至任何开发者服务器。</p>
       </article>
 
       <article class="card">
         <h2>4. 系统可选权限逐项说明</h2>
-        <p>以下三项均为可选系统权限，仅在您主动使用对应功能时请求；拒绝授权不影响核心离线词典、粤拼查询与复习功能的使用：</p>
+        <p>以下四项均为可选系统权限，仅在您主动使用对应功能时请求；拒绝授权不影响核心离线词典、粤拼查询与复习功能的使用：</p>
         <ul>
           <li><strong>麦克风权限</strong>：仅在您主动触发低延迟本地语音翻译、面对面对讲或发音跟读评测时调用 <code>AVAudioEngine</code> 采集语音音频，不向开发者服务器传输任何音频。</li>
           <li><strong>语音识别权限</strong>：仅在上述语音场景调用 Apple 系统 <code>SFSpeechRecognizer</code> 将语音转为文字。语音翻译与面对面对讲强制使用设备端离线识别；发音跟读评测优先使用设备端离线识别，当设备尚未安装对应语言的离线语音模型时，可能由 Apple 语音识别服务器处理音频并返回文字结果（请参阅 <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>）。本应用不会将音频或转写文本上传至开发者服务器。</li>
@@ -214,13 +214,12 @@
       </article>
 
       <article class="card">
-        <h2>5. 第三方 SDK、数据采集与极简网络请求说明</h2>
-        <p>本应用的数据采集口径与 App Store 隐私营养标签及应用内 <code>PrivacyInfo.xcprivacy</code> 清单完全一致：</p>
+        <h2>5. 第三方 SDK、数据采集与网络请求说明</h2>
         <ul>
           <li><strong>Google Firebase Analytics（无 IDFA 模式）</strong>：已关闭 IDFA 采集与广告个性化，未设置 User ID 或用户属性；仅采集非关联身份、非跨应用追踪的匿名<strong>产品交互</strong>、<strong>性能诊断</strong>、<strong>其他诊断数据</strong>（FirebaseInstallations）、匿名实例标识（<strong>Device ID / App Instance ID</strong>）与<strong>购买历史</strong>分析事件（与 <code>PrivacyInfo.xcprivacy</code> 及 App Store 隐私标签一致），绝不收集翻译文本、语音音频或个人身份信息。请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>。</li>
-          <li><strong>Apple StoreKit 2 与订阅状态通知（ASSN v2）</strong>：仅在主动购买、兑换优惠码或恢复畅粤 Pro 时发起标准 App Store 请求。为监控订阅与试用状态变化，开发者配置了 Cloudflare Worker 接收端（<code>cantonese-assn-v2-worker</code>）仅接收 Apple 服务器推送的 JWS 签名订阅事件（含匿名 <code>originalTransactionId</code>、产品 ID、地区代码与续订状态，不含姓名、邮箱、学习内容或支付凭据）；客户端 App 不会直接向该服务发送任何请求。所有订阅与永久买断均由 Apple App Store 安全处理，开发者无法获取您的支付凭据。</li>
-          <li><strong>设置页「更多作品」（Developer Apps）</strong>：进入设置页时（按 12 小时缓存间隔刷新），应用请求公开配置（<a href="https://pandatranslate.github.io/cross_promo_config_v2.json" target="_blank" rel="noopener">pandatranslate.github.io/cross_promo_config_v2.json</a>）、备用应用列表（<a href="https://pandatranslate.github.io/OnlineAppId.txt" target="_blank" rel="noopener">pandatranslate.github.io/OnlineAppId.txt</a>）、Apple 官方公开接口（<code>https://itunes.apple.com/lookup</code>，仅传 App ID 与地区语言参数）以及对应的 <code>mzstatic.com</code> 公开应用图标，不上传任何用户个人数据或设备标识。</li>
-          <li><strong>版本更新检查</strong>：低频自动探测或手动点击「检查更新」时，应用仅向 Apple 官方公开接口（<code>https://itunes.apple.com/lookup</code>）传入 App ID（<code>6777063645</code>）与地区参数，用于对比商店最新版本及最低系统要求，不上传任何用户个人数据或设备标识。</li>
+          <li>Apple StoreKit 2 可自动联网读取商品、价格、订阅权益与优惠资格。购买、兑换和恢复也会联系 App Store。Apple 另通过 ASSN v2 向开发者的 Cloudflare Worker 发送签名的订阅状态通知，包含原始交易标识 originalTransactionId、商品、地区及续订状态，不含学习内容或支付凭据。应用不直接调用该接收端。</li>
+          <li>进入设置页时，「更多作品」可按缓存状态自动读取 https://pandatranslate.github.io/cross_promo_config_v2.json ，必要时使用备用列表 https://pandatranslate.github.io/OnlineAppId.txt ，并通过 Apple 的 itunes.apple.com/lookup 查询商品资料和 mzstatic.com 加载图标。查询使用 App ID 与地区语言参数，不发送学习内容。</li>
+          <li>版本检查可低频自动进行，也可手动选择「检查更新」。应用使用 App ID 和地区向 Apple 的 itunes.apple.com/lookup 查询版本及系统要求。</li>
         </ul>
       </article>
 
@@ -231,12 +230,13 @@
           <li><strong>导出学习数据</strong>：您可随时在应用内「设置 → 偏好设置 → 数据管理 → 导出学习数据（JSON）」将词条进度、收藏、翻译历史与打卡记录导出为本地 JSON 备份文件。</li>
           <li><strong>应用内清除本地与 iCloud 数据</strong>：您可随时在应用内「设置 → 偏好设置 → 数据管理」一键清除所有翻译历史，或重置 FSRS-5 复习进度与错题记录（开启 iCloud 同步时将同步清理云端复习进度）；您也可随时在数据管理页关闭 iCloud 同步，或在 iOS「设置 → Apple 账户 → iCloud」中管理或删除本应用的 iCloud 同步数据。</li>
           <li><strong>卸载清除全部本地数据</strong>：直接从设备卸载畅粤，iOS 系统将自动清除全部本地 SwiftData、UserDefaults 及 App Group 存储数据。</li>
+          <li>删除应用可移除本地精读进度。此操作不会删除 iCloud 副本、Firebase Analytics 已接收的事件或 Apple 交易记录。分析数据依 Firebase 项目保留设置处理，交易记录由 Apple 管理。有关分析数据及 ASSN v2 通知的保留或删除请求，请联系 speedbaby@foxmail.com，我们会核实能否定位和删除相关记录。</li>
         </ul>
       </article>
 
       <article class="card">
         <h2>7. 开源归属与联系方式</h2>
-        <p>本应用 v1.6 内置粤语词典（<code>cantonese_lexicon.tsv</code>、<code>char_dictionary.json</code>、<code>dict_search_norm.json</code>、<code>jyutping_tts_map.json</code>）及语言引擎均基于纯 A 级开源许可构建，参考或集成了 <code>rime/rime-cantonese</code>（CC-BY-4.0）、<code>CanCLID/rime-cantonese-upstream</code>（CC-BY-4.0）、<code>lshk-org/jyutping-table</code>（CC-BY-4.0）、<code>Unicode Unihan</code>（Unicode-3.0）、<code>BYVoid/OpenCC</code>（Apache-2.0）、<code>Ostrichbeta/CCCConverter</code>（BSD-3-Clause，致谢 Shin Kataoka &amp; Cream Lee 论文）、<code>theajack/cnchar</code>（MIT）、<code>swift-fsrs</code>（MIT）、<code>CanCLID/ToJyutping</code>（BSD-2-Clause）、<code>CanCLID/jyutping.org</code>（MIT）及 <code>yuetyam/jyutping</code>（CC0-1.0）；其中搜索归一化词表 <code>dict_search_norm.json</code> 同步源自 <code>BYVoid/OpenCC</code>（Apache-2.0）与 <code>rime/rime-cantonese/opencc/HKVariantsFull.txt</code>（CC-BY-4.0）。早期历史参考 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a>（CC-BY-SA-3.0）未包含在 <code>cantonese_lexicon.tsv</code> 与任何 v1.6 新增词典资源中。第三方分析组件包含 <code>firebase-ios-sdk</code>、<code>GoogleAppMeasurement</code>、<code>GoogleUtilities</code>、<code>promises</code>（Apache-2.0）与 <code>nanopb</code>（zlib），完整版权声明见应用内「设置 → 关于畅粤」。</p>
+        <p>本应用 v1.7 内置粤语词典（<code>cantonese_lexicon.tsv</code>、<code>char_dictionary.json</code>、<code>dict_search_norm.json</code>、<code>jyutping_tts_map.json</code>）及语言引擎均基于纯 A 级开源许可构建，参考或集成了 <code>rime/rime-cantonese</code>（CC-BY-4.0）、<code>CanCLID/rime-cantonese-upstream</code>（CC-BY-4.0）、<code>lshk-org/jyutping-table</code>（CC-BY-4.0）、<code>Unicode Unihan</code>（Unicode-3.0）、<code>BYVoid/OpenCC</code>（Apache-2.0）、<code>Ostrichbeta/CCCConverter</code>（BSD-3-Clause，致谢 Shin Kataoka &amp; Cream Lee 论文）、<code>theajack/cnchar</code>（MIT）、<code>swift-fsrs</code>（MIT）、<code>CanCLID/ToJyutping</code>（BSD-2-Clause）、<code>CanCLID/jyutping.org</code>（MIT）及 <code>yuetyam/jyutping</code>（CC0-1.0）；其中搜索归一化词表 <code>dict_search_norm.json</code> 同步源自 <code>BYVoid/OpenCC</code>（Apache-2.0）与 <code>rime/rime-cantonese/opencc/HKVariantsFull.txt</code>（CC-BY-4.0）。早期历史参考 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a>（CC-BY-SA-3.0）未包含在 <code>cantonese_lexicon.tsv</code> 与任何 v1.7 新增词典资源中。第三方分析组件包含 <code>firebase-ios-sdk</code>、<code>GoogleAppMeasurement</code>、<code>GoogleUtilities</code>、<code>promises</code>（Apache-2.0）与 <code>nanopb</code>（zlib），完整版权声明见应用内「设置 → 关于畅粤」。</p>
         <p>若本隐私政策发生更新，我们将在新版本与本页面同步更新生效日期（当前更新与生效日期：2026-12-25）。如有任何隐私咨询或权利请求，请联系：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a>。</p>
       </article>
     </div>
@@ -246,7 +246,7 @@
       <section class="hero">
         <h1>隱私權政策</h1>
         <div class="meta">
-          <span>適用產品：暢粵 v1.6（iOS / iPadOS）</span>
+          <span>適用產品：暢粵 v1.7（iOS / iPadOS）</span>
           <span>更新與生效日期：2026-12-25</span>
           <span>聯絡信箱：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></span>
         </div>
@@ -255,25 +255,25 @@
       <article class="card">
         <h2>1. 適用範圍與離線優先架構說明</h2>
         <p>本隱私權政策適用於由暢粵開發者提供的「暢粵」（CantoFlow，iOS 與 iPadOS 版）流動應用程式及相關桌面／鎖定畫面小工具（Widget）。</p>
-        <p>暢粵 v1.6 的核心功能涵蓋離線詞級粵拼消歧（LSHK 粵拼／耶魯拼音）、12,242 字單字詞典（<code>char_dictionary.json</code>）、28,000 詞擴展詞典（<code>cantonese_lexicon.tsv</code>）、異體歸一化搜尋表（<code>dict_search_norm.json</code>）與單音節發音映射表（<code>jyutping_tts_map.json</code>）的本地查詞（零詞典網絡請求）、FSRS-5 間隔重複複習演算法、OpenCC 繁簡轉換、僅依賴系統內置 <code>AVSpeechSynthesizer</code>（<code>zh-HK</code>）的粵語語音朗讀及語音識別翻譯。<strong>本應用的核心學習與詞典功能完全離線運行，不設用戶帳戶系統或個人學習數據業務資料庫，且不包含任何生成式人工智能（生成式 AI / AIGC）服務。僅在訂閱狀態接收（Apple ASSN v2）、輕量匿名統計（Firebase Analytics）、設定頁「更多作品」中繼資料讀取及可選 iCloud 同步時涉及網絡通信（詳見第 5 條）。</strong></p>
+        <p>暢粵 v1.7 的詞典、字庫、粵拼標註、精讀正文、預製粵語合成朗讀及本機複習均可離線使用。無需註冊應用程式帳戶。雲端同步、語音識別、商店查詢、版本檢查、更多作品及分析服務的連線情況見第 3 至 5 節。</p>
       </article>
 
       <article class="card">
         <h2>2. 無廣告、零跨應用追蹤與零個人內容收集承諾</h2>
         <p><strong>暢粵不含任何第三方廣告 SDK，不出售任何可識別個人身份的數據，且已徹底停用廣告識別碼（IDFA）與廣告個性化，絕不會請求 iOS 應用程式追蹤透明度權限（ATT）。</strong></p>
-        <p>您輸入的翻譯文本與個人詞本記錄均僅在設備本地處理，不會上傳至開發者伺服器或分析服務；語音音訊不會上傳至開發者伺服器（語音識別處理方式見第 4 條）。</p>
+        <p>翻譯文字及個人學習記錄在裝置上處理，不會傳送給開發者或分析服務。私人雲端同步及 Apple 語音識別的處理方式見第 3、4 節。</p>
       </article>
 
       <article class="card">
         <h2>3. 本地存儲、iCloud 多設備同步與小工具共享</h2>
         <p>您的詞典學習進度、FSRS-5 間隔重複記錄、連續打卡與勳章記錄、收藏夾、翻譯與面對面對講歷史、錯題統計及語音／外觀偏好設置預設保存在您的設備本地（透過 Apple SwiftData 與 UserDefaults 存儲）。</p>
-        <p><strong>Apple iCloud 多設備同步（可選）</strong>：開啟 iCloud 同步後，您的複習進度、收藏、連續打卡與翻譯歷史僅透過 Apple 私人 iCloud 容器（CloudKit 與 iCloud 鍵值存儲 KVS）在您本人的 iPhone 與 iPad 間同步。數據僅存放於您自己的私人 iCloud 帳戶中，開發者無法存取、查看或讀取。</p>
+        <p>iCloud 同步可選，預設開啟。iCloud 可用時，複習與精讀進度、收藏及翻譯歷史透過私人 CloudKit 容器同步，打卡與部分偏好透過 iCloud KVS 同步。可在「設定 → 數據管理」關閉同步，CloudKit 的變更在重新啟動應用程式後生效。關閉同步不會刪除已有雲端資料。</p>
         <p>iOS App Group（<code>group.com.whachan.Cantonese</code>）僅用於在您的設備本地向桌面／鎖定畫面小工具同步每日詞句與繁簡偏好，絕不上傳至任何開發者伺服器。</p>
       </article>
 
       <article class="card">
         <h2>4. 系統可選權限逐項說明</h2>
-        <p>以下三項均為可選系統權限，僅在您主動使用對應功能時請求；拒絕授權不影響核心離線詞典、粵拼查詢與複習功能的使用：</p>
+        <p>以下四項均為可選系統權限，僅在您主動使用對應功能時請求；拒絕授權不影響核心離線詞典、粵拼查詢與複習功能的使用：</p>
         <ul>
           <li><strong>麥克風權限</strong>：僅在您主動觸發低延遲本地語音翻譯、面對面對講或發音跟讀評測時調用 <code>AVAudioEngine</code> 採集語音音訊，不向開發者伺服器傳輸任何音訊。</li>
           <li><strong>語音識別權限</strong>：僅在上述語音場景調用 Apple 系統 <code>SFSpeechRecognizer</code> 將語音轉為文字。語音翻譯與面對面對講強制使用設備端離線識別；發音跟讀評測優先使用設備端離線識別，當設備尚未安裝對應語言的離線語音模型時，可能由 Apple 語音識別伺服器處理音訊並返回文字結果（請參閱 <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple 隱私權政策</a>）。本應用不會將音訊或轉寫文本上傳至開發者伺服器。</li>
@@ -284,13 +284,12 @@
       </article>
 
       <article class="card">
-        <h2>5. 第三方 SDK、數據採集與極簡網絡請求說明</h2>
-        <p>本應用的數據採集口徑與 App Store 隱私營養標籤及應用內 <code>PrivacyInfo.xcprivacy</code> 清單完全一致：</p>
+        <h2>5. 第三方 SDK、數據採集與網絡請求說明</h2>
         <ul>
           <li><strong>Google Firebase Analytics（無 IDFA 模式）</strong>：已關閉 IDFA 採集與廣告個性化，未設定 User ID 或用戶屬性；僅採集非關聯身份、非跨應用追蹤的匿名<strong>產品互動</strong>、<strong>效能診斷</strong>、<strong>其他診斷數據</strong>（FirebaseInstallations）、匿名實例識別碼（<strong>Device ID / App Instance ID</strong>）與<strong>購買記錄</strong>分析事件（與 <code>PrivacyInfo.xcprivacy</code> 及 App Store 隱私標籤一致），絕不收集翻譯文本、語音音訊或個人身份資訊。請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>。</li>
-          <li><strong>Apple StoreKit 2 與訂閱狀態通知（ASSN v2）</strong>：僅在主動購買、兌換優惠碼或恢復暢粵 Pro 時發起標準 App Store 請求。為監控訂閱與試用狀態變化，開發者配置了 Cloudflare Worker 接收端（<code>cantonese-assn-v2-worker</code>）僅接收 Apple 伺服器推送的 JWS 簽名訂閱事件（含匿名 <code>originalTransactionId</code>、產品 ID、地區代碼與續訂狀態，不含姓名、電郵、學習內容或支付憑據）；用戶端 App 不會直接向該服務發送任何請求。所有訂閱與永久買斷均由 Apple App Store 安全處理，開發者無法取得您的支付憑據。</li>
-          <li><strong>設定頁「更多作品」（Developer Apps）</strong>：進入設定頁時（按 12 小時快取間隔重新整理），應用請求公開設定（<a href="https://pandatranslate.github.io/cross_promo_config_v2.json" target="_blank" rel="noopener">pandatranslate.github.io/cross_promo_config_v2.json</a>）、備用應用清單（<a href="https://pandatranslate.github.io/OnlineAppId.txt" target="_blank" rel="noopener">pandatranslate.github.io/OnlineAppId.txt</a>）、Apple 官方公開介面（<code>https://itunes.apple.com/lookup</code>，僅傳 App ID 與地區語言參數）及對應的 <code>mzstatic.com</code> 公開應用圖示，不上傳任何用戶個人數據或設備識別碼。</li>
-          <li><strong>版本更新檢查</strong>：低頻自動探測或手動點按「檢查更新」時，應用僅向 Apple 官方公開介面（<code>https://itunes.apple.com/lookup</code>）傳入 App ID（<code>6777063645</code>）與地區參數，用於比對商店最新版本及最低系統要求，不上傳任何用戶個人數據或設備識別碼。</li>
+          <li>Apple StoreKit 2 可自動連線讀取商品、價格、訂閱權益與優惠資格。購買、兌換和恢復也會連接 App Store。Apple 另透過 ASSN v2 向開發者的 Cloudflare Worker 傳送已簽署的訂閱狀態通知，包含原始交易識別碼 originalTransactionId、商品、地區及續訂狀態，不含學習內容或付款憑證。應用程式不直接呼叫該接收端。</li>
+          <li>進入設定頁時，「更多作品」可按快取狀態自動讀取 https://pandatranslate.github.io/cross_promo_config_v2.json ，必要時使用備用清單 https://pandatranslate.github.io/OnlineAppId.txt ，並透過 Apple 的 itunes.apple.com/lookup 查詢商品資料和 mzstatic.com 載入圖示。查詢使用 App ID 與地區語言參數，不傳送學習內容。</li>
+          <li>版本檢查可低頻自動進行，也可手動選擇「檢查更新」。應用程式使用 App ID 和地區向 Apple 的 itunes.apple.com/lookup 查詢版本及系統要求。</li>
         </ul>
       </article>
 
@@ -301,12 +300,13 @@
           <li><strong>匯出學習數據</strong>：您可隨時在應用內「設定 → 偏好設置 → 數據管理 → 匯出學習數據（JSON）」將詞條進度、收藏、翻譯歷史與打卡記錄匯出為本地 JSON 備份檔案。</li>
           <li><strong>應用內清除本地與 iCloud 數據</strong>：您可隨時在應用內「設定 → 偏好設置 → 數據管理」一鍵清除所有翻譯歷史，或重置 FSRS-5 複習進度與錯題記錄（開啟 iCloud 同步時將同步清理雲端複習進度）；您亦可隨時於數據管理頁關閉 iCloud 同步，或在 iOS「設定 → Apple 帳戶 → iCloud」中管理或刪除本應用的 iCloud 同步數據。</li>
           <li><strong>卸載清除全部本地數據</strong>：直接從設備卸載暢粵，iOS 系統將自動清除全部本地 SwiftData、UserDefaults 及 App Group 存儲數據。</li>
+          <li>刪除應用程式可移除本機精讀進度。此操作不會刪除 iCloud 副本、Firebase Analytics 已接收的事件或 Apple 交易記錄。分析資料依 Firebase 專案保留設定處理，交易記錄由 Apple 管理。有關分析資料及 ASSN v2 通知的保留或刪除請求，請聯絡 speedbaby@foxmail.com，我們會核實能否定位和刪除相關記錄。</li>
         </ul>
       </article>
 
       <article class="card">
         <h2>7. 開源歸屬與聯絡方式</h2>
-        <p>本應用 v1.6 內置粵語詞典（<code>cantonese_lexicon.tsv</code>、<code>char_dictionary.json</code>、<code>dict_search_norm.json</code>、<code>jyutping_tts_map.json</code>）及語言引擎均基於純 A 級開源授權構建，參考或整合了 <code>rime/rime-cantonese</code>（CC-BY-4.0）、<code>CanCLID/rime-cantonese-upstream</code>（CC-BY-4.0）、<code>lshk-org/jyutping-table</code>（CC-BY-4.0）、<code>Unicode Unihan</code>（Unicode-3.0）、<code>BYVoid/OpenCC</code>（Apache-2.0）、<code>Ostrichbeta/CCCConverter</code>（BSD-3-Clause，致謝 Shin Kataoka &amp; Cream Lee 論文）、<code>theajack/cnchar</code>（MIT）、<code>swift-fsrs</code>（MIT）、<code>CanCLID/ToJyutping</code>（BSD-2-Clause）、<code>CanCLID/jyutping.org</code>（MIT）及 <code>yuetyam/jyutping</code>（CC0-1.0）；其中搜尋歸一化詞表 <code>dict_search_norm.json</code> 同步源自 <code>BYVoid/OpenCC</code>（Apache-2.0）與 <code>rime/rime-cantonese/opencc/HKVariantsFull.txt</code>（CC-BY-4.0）。早期歷史參考 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a>（CC-BY-SA-3.0）未包含於 <code>cantonese_lexicon.tsv</code> 與任何 v1.6 新增詞典資源中。第三方分析組件包含 <code>firebase-ios-sdk</code>、<code>GoogleAppMeasurement</code>、<code>GoogleUtilities</code>、<code>promises</code>（Apache-2.0）與 <code>nanopb</code>（zlib），完整版權聲明見應用內「設定 → 關於暢粵」。</p>
+        <p>本應用 v1.7 內置粵語詞典（<code>cantonese_lexicon.tsv</code>、<code>char_dictionary.json</code>、<code>dict_search_norm.json</code>、<code>jyutping_tts_map.json</code>）及語言引擎均基於純 A 級開源授權構建，參考或整合了 <code>rime/rime-cantonese</code>（CC-BY-4.0）、<code>CanCLID/rime-cantonese-upstream</code>（CC-BY-4.0）、<code>lshk-org/jyutping-table</code>（CC-BY-4.0）、<code>Unicode Unihan</code>（Unicode-3.0）、<code>BYVoid/OpenCC</code>（Apache-2.0）、<code>Ostrichbeta/CCCConverter</code>（BSD-3-Clause，致謝 Shin Kataoka &amp; Cream Lee 論文）、<code>theajack/cnchar</code>（MIT）、<code>swift-fsrs</code>（MIT）、<code>CanCLID/ToJyutping</code>（BSD-2-Clause）、<code>CanCLID/jyutping.org</code>（MIT）及 <code>yuetyam/jyutping</code>（CC0-1.0）；其中搜尋歸一化詞表 <code>dict_search_norm.json</code> 同步源自 <code>BYVoid/OpenCC</code>（Apache-2.0）與 <code>rime/rime-cantonese/opencc/HKVariantsFull.txt</code>（CC-BY-4.0）。早期歷史參考 <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a>（CC-BY-SA-3.0）未包含於 <code>cantonese_lexicon.tsv</code> 與任何 v1.7 新增詞典資源中。第三方分析組件包含 <code>firebase-ios-sdk</code>、<code>GoogleAppMeasurement</code>、<code>GoogleUtilities</code>、<code>promises</code>（Apache-2.0）與 <code>nanopb</code>（zlib），完整版權聲明見應用內「設定 → 關於暢粵」。</p>
         <p>若本隱私權政策有所更新，我們將於新版本及本頁面同步更新生效日期（當前更新與生效日期：2026-12-25）。如有任何隱私疑問或權利請求，請來信至：<a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a>。</p>
       </article>
     </div>
@@ -316,7 +316,7 @@
       <section class="hero">
         <h1>Privacy Policy</h1>
         <div class="meta">
-          <span>Product: CantoFlow v1.6 (iOS / iPadOS)</span>
+          <span>Product: CantoFlow v1.7 (iOS / iPadOS)</span>
           <span>Updated &amp; Effective Date: 2026-12-25</span>
           <span>Contact: <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></span>
         </div>
@@ -325,25 +325,25 @@
       <article class="card">
         <h2>1. Scope &amp; Offline-First Architecture</h2>
         <p>This Privacy Policy explains how CantoFlow for iOS and iPadOS and its companion Home/Lock Screen Widget handle information on your device.</p>
-        <p>CantoFlow v1.6 features offline word-level Jyutping disambiguation (LSHK Jyutping / Yale), on-device dictionary lookup (zero dictionary network requests) across a 12,242-character dictionary (<code>char_dictionary.json</code>), a 28,000-word extended lexicon (<code>cantonese_lexicon.tsv</code>), a search normalization table (<code>dict_search_norm.json</code>), and a single-syllable TTS map (<code>jyutping_tts_map.json</code>), FSRS-5 spaced repetition, OpenCC Traditional/Simplified Chinese conversion, built-in iOS <code>AVSpeechSynthesizer</code> (<code>zh-HK</code>)-only Cantonese speech synthesis, and speech recognition translation. <strong>Core learning and dictionary features run entirely offline, with no user account system, no developer database storing personal study records, and no generative AI (AIGC) services. Network activity is limited to anonymous analytics (Firebase Analytics), Apple subscription status webhooks (ASSN v2), public &ldquo;More Apps&rdquo; catalog metadata, and optional private iCloud sync (see Section 5).</strong></p>
+        <p>CantoFlow v1.7 works offline for dictionary and character lookup, Jyutping annotation, reading passages, pre-generated synthetic Cantonese narration and local review. No app account is required. Sections 3–5 explain connectivity for sync, speech recognition, store queries, update checks, More Apps and analytics.</p>
       </article>
 
       <article class="card">
         <h2>2. Zero Ads, Zero Cross-App Tracking &amp; Zero Personal Content Collection</h2>
         <p><strong>CantoFlow contains zero third-party advertising SDKs, never sells personally identifiable data, and permanently disables advertising identifiers (IDFA) and ad personalization, so it never requests App Tracking Transparency (ATT) permission.</strong></p>
-        <p>All translation source text and personal study records are processed strictly on-device and are never uploaded to developer servers or analytics services. Voice audio is never uploaded to developer servers (see Section 4 for Apple speech recognition details).</p>
+        <p>Translation text and study records are processed locally and are not sent to the developer or analytics services. Sections 3 and 4 cover private sync and Apple speech recognition.</p>
       </article>
 
       <article class="card">
         <h2>3. Local Storage, iCloud Sync &amp; Widget Sharing</h2>
         <p>Your dictionary progress, FSRS-5 spaced repetition records, streak check-ins and milestone badges, favorites, translation and face-to-face dialogue history, mistake logs, and speech/appearance preferences are stored locally on your device (via Apple SwiftData and UserDefaults).</p>
-        <p><strong>Apple iCloud Multi-Device Sync (Optional)</strong>: When iCloud sync is enabled, your review progress, favorites, check-in streaks, and translation history sync exclusively to your private Apple iCloud container (CloudKit and iCloud Key-Value Store) across your own iPhone and iPad devices. Your data resides solely in your personal iCloud account and is completely inaccessible to the developer.</p>
+        <p>iCloud sync is optional and on by default. When iCloud is available, your private CloudKit container syncs review and reading progress, favorites and translation history. iCloud KVS syncs check-ins and some preferences. Turn sync off in Settings under Data Management. CloudKit changes take effect on relaunch. Turning off sync does not erase existing cloud data.</p>
         <p>The iOS App Group (<code>group.com.whachan.Cantonese</code>) is used exclusively on-device to sync daily phrases and Traditional/Simplified script preferences with your Home/Lock Screen Widget and is never uploaded to developer servers.</p>
       </article>
 
       <article class="card">
         <h2>4. Optional System Permissions</h2>
-        <p>The following three permissions are optional and requested only when you actively invoke the corresponding feature. Declining them does not affect core offline dictionary, Jyutping lookup, or spaced review features:</p>
+        <p>The following four permissions are optional and requested only when you actively invoke the corresponding feature. Declining them does not affect core offline dictionary, Jyutping lookup, or spaced review features:</p>
         <ul>
           <li><strong>Microphone</strong>: Used only when you actively start low-latency local voice translation, face-to-face dialogue, or pronunciation evaluation via <code>AVAudioEngine</code>. No audio is transmitted to developer servers.</li>
           <li><strong>Speech Recognition</strong>: Used only for the voice features above via Apple&rsquo;s <code>SFSpeechRecognizer</code>. Voice translation and face-to-face dialogue enforce on-device offline recognition. Pronunciation evaluation prioritizes on-device recognition; when the device does not have the required offline speech model installed, audio may be processed by Apple&rsquo;s speech recognition servers under <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple&rsquo;s Privacy Policy</a>. Neither audio nor transcripts are ever sent to developer servers.</li>
@@ -354,13 +354,12 @@
       </article>
 
       <article class="card">
-        <h2>5. Third-Party SDKs, Data Collection &amp; Minimal Network Requests</h2>
-        <p>Our data practices strictly match our App Store Privacy Nutrition Labels and in-app <code>PrivacyInfo.xcprivacy</code> manifest:</p>
+        <h2>5. Third-Party SDKs, Data Collection &amp; Network Requests</h2>
         <ul>
           <li><strong>Google Firebase Analytics (No-IDFA)</strong>: IDFA collection and ad personalization are disabled, and no User ID or custom user properties are set. It collects only anonymous, non-linked, non-tracking <strong>Product Interaction</strong>, <strong>Performance Data</strong>, <strong>Other Diagnostic Data</strong> (FirebaseInstallations), anonymous instance identifiers (<strong>Device ID / App Instance ID</strong>), and <strong>Purchase History</strong> analytics events (matching <code>PrivacyInfo.xcprivacy</code> and our App Store Privacy labels). Translation text, voice audio, and personally identifiable information are never collected. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
-          <li><strong>Apple StoreKit 2 &amp; Subscription Webhooks (ASSN v2)</strong>: Standard App Store requests occur only when purchasing, redeeming offer codes, or restoring CantoFlow Pro. To monitor subscription and trial state changes, a Cloudflare Worker endpoint (<code>cantonese-assn-v2-worker</code>) receives only Apple-signed JWS App Store Server Notifications V2 (containing anonymous <code>originalTransactionId</code>, product ID, storefront, and renewal status&mdash;no name, email, study content, or payment credentials). The iOS app never sends requests to this endpoint. All purchases are processed securely by Apple App Store; the developer has no access to your payment details.</li>
-          <li><strong>&ldquo;More Apps&rdquo; Showcase (Developer Apps)</strong>: When opening Settings (throttled by a 12-hour cache), the app fetches the public configuration (<a href="https://pandatranslate.github.io/cross_promo_config_v2.json" target="_blank" rel="noopener">pandatranslate.github.io/cross_promo_config_v2.json</a>), a fallback app ID list (<a href="https://pandatranslate.github.io/OnlineAppId.txt" target="_blank" rel="noopener">pandatranslate.github.io/OnlineAppId.txt</a>), Apple&rsquo;s public iTunes Lookup endpoint (<code>https://itunes.apple.com/lookup</code> with only app IDs and storefront locale), and corresponding public app icons from <code>mzstatic.com</code>. No personal data or device identifiers are uploaded.</li>
-          <li><strong>App Update Check</strong>: During low-frequency background checks or when you manually tap &ldquo;Check for Updates,&rdquo; the app queries Apple&rsquo;s public iTunes Lookup endpoint (<code>https://itunes.apple.com/lookup</code>) with only the App ID (<code>6777063645</code>) and region code to check the latest App Store version and minimum iOS requirement. No personal data or device identifiers are uploaded.</li>
+          <li>Apple StoreKit 2 may automatically query products, prices, entitlements and offer eligibility. Purchases, redemption and restoration also contact the App Store. Separately, Apple sends signed subscription notifications (ASSN v2) to the developer’s Cloudflare Worker with originalTransactionId, product, storefront and renewal status, excluding study content and payment credentials. The app does not contact this endpoint directly.</li>
+          <li>Opening Settings may automatically refresh More Apps from https://pandatranslate.github.io/cross_promo_config_v2.json depending on cache freshness, with https://pandatranslate.github.io/OnlineAppId.txt as a fallback. Apple’s itunes.apple.com/lookup supplies metadata using app IDs and locale parameters, and mzstatic.com supplies icons. No study content is sent.</li>
+          <li>Occasional automatic version checks and the optional Check for Updates action query Apple’s itunes.apple.com/lookup with the app ID and region for version and system requirements.</li>
         </ul>
       </article>
 
@@ -371,12 +370,13 @@
           <li><strong>Export Study Data</strong>: Export your word progress, favorites, translation history, and check-in streaks as a local JSON backup file anytime under Settings &rarr; Preferences &rarr; Data Management &rarr; Export Study Data (JSON).</li>
           <li><strong>In-App Local &amp; iCloud Deletion</strong>: Clear all translation history or reset FSRS-5 review progress and mistake records anytime under Settings &rarr; Preferences &rarr; Data Management (when iCloud sync is enabled, resetting review progress also clears synced cloud review progress). You may also disable iCloud sync in Data Management or manage/delete iCloud storage under iOS Settings &rarr; Apple Account &rarr; iCloud.</li>
           <li><strong>Complete Local Removal</strong>: Uninstalling CantoFlow from your device permanently deletes all local SwiftData, UserDefaults, and App Group data.</li>
+          <li>Deleting the app removes local reading progress. It does not erase iCloud copies, events already received by Firebase Analytics or Apple transaction records. Analytics retention follows the Firebase project settings. Apple manages transaction records. For retention or deletion requests concerning analytics or ASSN v2 notifications, contact speedbaby@foxmail.com so we can check whether records can be located and removed.</li>
         </ul>
       </article>
 
       <article class="card">
         <h2>7. Open-Source Attribution &amp; Contact</h2>
-        <p>CantoFlow v1.6 dictionary assets (<code>cantonese_lexicon.tsv</code>, <code>char_dictionary.json</code>, <code>dict_search_norm.json</code>, <code>jyutping_tts_map.json</code>) and language components are built on pure Class-A open-source licenses, incorporating or referencing <code>rime/rime-cantonese</code> (CC-BY-4.0), <code>CanCLID/rime-cantonese-upstream</code> (CC-BY-4.0), <code>lshk-org/jyutping-table</code> (CC-BY-4.0), <code>Unicode Unihan</code> (Unicode-3.0), <code>BYVoid/OpenCC</code> (Apache-2.0), <code>Ostrichbeta/CCCConverter</code> (BSD-3-Clause, acknowledging Shin Kataoka &amp; Cream Lee), <code>theajack/cnchar</code> (MIT), <code>swift-fsrs</code> (MIT), <code>CanCLID/ToJyutping</code> (BSD-2-Clause), <code>CanCLID/jyutping.org</code> (MIT), and <code>yuetyam/jyutping</code> (CC0-1.0). The search normalization table <code>dict_search_norm.json</code> combines both <code>BYVoid/OpenCC</code> (Apache-2.0) and <code>rime/rime-cantonese/opencc/HKVariantsFull.txt</code> (CC-BY-4.0). Legacy historical reference <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a> (CC-BY-SA-3.0) is not included in <code>cantonese_lexicon.tsv</code> or any new v1.6 dictionary assets. Third-party analytics components include <code>firebase-ios-sdk</code>, <code>GoogleAppMeasurement</code>, <code>GoogleUtilities</code>, <code>promises</code> (Apache-2.0), and <code>nanopb</code> (zlib); full copyright notices are available in Settings &rarr; About CantoFlow.</p>
+        <p>CantoFlow v1.7 dictionary assets (<code>cantonese_lexicon.tsv</code>, <code>char_dictionary.json</code>, <code>dict_search_norm.json</code>, <code>jyutping_tts_map.json</code>) and language components are built on pure Class-A open-source licenses, incorporating or referencing <code>rime/rime-cantonese</code> (CC-BY-4.0), <code>CanCLID/rime-cantonese-upstream</code> (CC-BY-4.0), <code>lshk-org/jyutping-table</code> (CC-BY-4.0), <code>Unicode Unihan</code> (Unicode-3.0), <code>BYVoid/OpenCC</code> (Apache-2.0), <code>Ostrichbeta/CCCConverter</code> (BSD-3-Clause, acknowledging Shin Kataoka &amp; Cream Lee), <code>theajack/cnchar</code> (MIT), <code>swift-fsrs</code> (MIT), <code>CanCLID/ToJyutping</code> (BSD-2-Clause), <code>CanCLID/jyutping.org</code> (MIT), and <code>yuetyam/jyutping</code> (CC0-1.0). The search normalization table <code>dict_search_norm.json</code> combines both <code>BYVoid/OpenCC</code> (Apache-2.0) and <code>rime/rime-cantonese/opencc/HKVariantsFull.txt</code> (CC-BY-4.0). Legacy historical reference <a href="https://cantonese.org/" target="_blank" rel="noopener">CC-CANTO</a> (CC-BY-SA-3.0) is not included in <code>cantonese_lexicon.tsv</code> or any new v1.7 dictionary assets. Third-party analytics components include <code>firebase-ios-sdk</code>, <code>GoogleAppMeasurement</code>, <code>GoogleUtilities</code>, <code>promises</code> (Apache-2.0), and <code>nanopb</code> (zlib); full copyright notices are available in Settings &rarr; About CantoFlow.</p>
         <p>Updates to this policy update the effective date shown above (2026-12-25). For privacy inquiries or rights requests, contact <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a>.</p>
       </article>
     </div>
