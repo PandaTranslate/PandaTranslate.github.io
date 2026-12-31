@@ -19,6 +19,26 @@
             "/": "/beamremote/*"
           }
         ]
+      },
+      {
+        "appID": "4B2MLPKMS8.com.whachan.foldforge",
+        "appIDs": [
+          "4B2MLPKMS8.com.whachan.foldforge"
+        ],
+        "paths": [
+          "/glyphforge/daily*"
+        ],
+        "components": [
+          {
+            "/": "/glyphforge/daily",
+            "?": {
+              "date": "????-??-??"
+            }
+          },
+          {
+            "/": "/glyphforge/daily*"
+          }
+        ]
       }
     ]
   }
