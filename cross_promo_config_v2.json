@@ -1,777 +1,823 @@
 {
-  "schemaVersion": 2,
-  "enabled": true,
-  "updatedAt": "2026-12-30T08:00:00Z",
-  "providerToken": "119095555",
-  "conflictGroups": {
-    "speedtest": [
+  "apps" : {
+    "1332764696" : {
+      "alternateURLSchemes" : [
+        "chawhaspeedbaby"
+      ],
+      "bundleID" : "com.nike.SpeedBaby",
+      "conflictGroups" : [
+        "speedtest"
+      ],
+      "defaultName" : "SpeedBaby",
+      "live" : true,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios",
+        "macos"
+      ],
+      "slug" : "speedbaby",
+      "urlScheme" : "speedbaby"
+    },
+    "1458077707" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.chawha.translate",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "Panda Translate",
+      "live" : true,
+      "minOS" : "18.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "panda",
+      "urlScheme" : "pandatranslate"
+    },
+    "1615177935" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.speedline",
+      "conflictGroups" : [
+        "speedtest"
+      ],
+      "defaultName" : "NetSentry",
+      "live" : true,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "netsentry",
+      "urlScheme" : "netsentry"
+    },
+    "6759790914" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.Worthy",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "Worthy",
+      "live" : true,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "worthy",
+      "urlScheme" : "worthy"
+    },
+    "6777063645" : {
+      "alternateURLSchemes" : [
+        "cantoflow"
+      ],
+      "bundleID" : "com.whachan.Cantonese",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "CantoFlow",
+      "live" : true,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "cantoflow",
+      "urlScheme" : "cantonese"
+    },
+    "6843205181" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.trimbyte.app",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "ReelSlim",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "reelslim",
+      "urlScheme" : "reelslim"
+    },
+    "6846696342" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "io.netpulse.benchmark",
+      "conflictGroups" : [
+        "speedtest"
+      ],
+      "defaultName" : "NetPulse",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "netpulse",
+      "urlScheme" : null
+    },
+    "6849807569" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.docslim.app",
+      "conflictGroups" : [
+        "document_print"
+      ],
+      "defaultName" : "TrimDoc",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "trimdoc",
+      "urlScheme" : null
+    },
+    "6850140611" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.printdesk",
+      "conflictGroups" : [
+        "document_print"
+      ],
+      "defaultName" : "PrintDesk",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "printdesk",
+      "urlScheme" : null
+    },
+    "6850175430" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.beamremote",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "BeamRemote",
+      "live" : true,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "beamremote",
+      "urlScheme" : "beamremote"
+    },
+    "6852867304" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.kronogrid",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "KronoGrid",
+      "live" : true,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "kronogrid",
+      "urlScheme" : "kronogrid"
+    },
+    "6853043494" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.foldforge",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "FoldForge",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "foldforge",
+      "urlScheme" : "foldforge"
+    },
+    "6853044060" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.lifeloop",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "LifeLoop",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "lifeloop",
+      "urlScheme" : "lifeloop"
+    },
+    "6853044410" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.cuepass",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "CuePass",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "cuepass",
+      "urlScheme" : "cuepass"
+    },
+    "6853154479" : {
+      "alternateURLSchemes" : [
+
+      ],
+      "bundleID" : "com.whachan.borderledger",
+      "conflictGroups" : [
+
+      ],
+      "defaultName" : "BorderLedger",
+      "live" : false,
+      "minOS" : "17.0",
+      "platforms" : [
+        "ios"
+      ],
+      "slug" : "borderledger",
+      "urlScheme" : null
+    }
+  },
+  "conflictGroups" : {
+    "document_print" : [
+      "6850140611",
+      "6849807569"
+    ],
+    "speedtest" : [
       "1332764696",
       "1615177935",
       "6846696342"
-    ],
-    "document_print": [
-      "6850140611",
-      "6849807569"
     ]
   },
-  "overlayPolicy": {
-    "enabled": true,
-    "minAppSessions": 1,
-    "delayAfterResultSeconds": 1.8,
-    "globalCooldownDays": 1,
-    "perAppDismissCooldownDays": 7,
-    "eligibleAudiences": [
-      "subscribed",
-      "quotaExhausted",
-      "paywallSkipped"
-    ]
+  "customCopy" : {
+    "1332764696" : {
+      "ar" : "اختبار سرعة 5G وWi-Fi وتشخيص الشبكة",
+      "de" : "5G- & WLAN-Speedtest und Diagnose",
+      "en" : "5G & Wi-Fi speed test and diagnostics",
+      "es" : "Prueba de velocidad 5G y Wi-Fi",
+      "fi" : "5G- ja Wi-Fi-nopeustesti",
+      "fr" : "Test de débit 5G et Wi-Fi",
+      "id" : "Tes kecepatan 5G & Wi-Fi",
+      "ja" : "5G・Wi-Fi 回線速度テストと診断",
+      "ko" : "5G 및 Wi-Fi 속도 측정과 네트워크 진단",
+      "nl" : "5G- en wifi-snelheidstest",
+      "pt-PT" : "Teste de velocidade 5G e Wi-Fi",
+      "ru" : "Тест скорости 5G и Wi-Fi",
+      "vi" : "Kiểm tra tốc độ 5G & Wi-Fi",
+      "zh-Hans" : "5G 与千兆宽带测速、网络诊断工具",
+      "zh-Hant" : "5G 與千兆寬頻測速、網路診斷工具",
+      "zh-Hant-HK" : "5G 與千兆寬頻測速、網絡診斷工具"
+    },
+    "1458077707" : {
+      "ar" : "ترجمة صوتية فورية دون إنترنت",
+      "de" : "Schnelle Offline-Sprachübersetzung",
+      "en" : "Fast offline voice translation",
+      "es" : "Traducción de voz sin conexión",
+      "fi" : "Nopea offline-puhekäännös",
+      "fr" : "Traduction vocale hors ligne rapide",
+      "id" : "Terjemahan suara offline cepat",
+      "ja" : "オフライン音声翻訳、多言語を即翻訳",
+      "ko" : "오프라인 음성 번역, 다국어 즉시 통역",
+      "nl" : "Snelle offline spraakvertaling",
+      "pt-PT" : "Tradução de voz offline rápida",
+      "ru" : "Быстрый офлайн-перевод речи",
+      "vi" : "Dịch giọng nói ngoại tuyến nhanh",
+      "zh-Hans" : "离线语音翻译，多语种即时互译",
+      "zh-Hant" : "離線語音翻譯，多語種即時互譯",
+      "zh-Hant-HK" : "離線語音翻譯，多語言即時互譯"
+    },
+    "1615177935" : {
+      "ar" : "فحص أمان Wi-Fi وماسح الشبكة المحلية",
+      "de" : "WLAN-Sicherheitscheck & LAN-Scanner",
+      "en" : "Wi-Fi security check and LAN scanner",
+      "es" : "Auditoría Wi-Fi y escáner de red local",
+      "fi" : "Wi-Fi-tietoturva ja LAN-skanneri",
+      "fr" : "Audit Wi-Fi et scanner réseau local",
+      "id" : "Cek keamanan Wi-Fi & pemindai LAN",
+      "ja" : "Wi-Fi セキュリティ診断とLANスキャン",
+      "ko" : "Wi-Fi 보안 점검 및 LAN 기기 스캔",
+      "nl" : "Wifi-beveiligingscheck en LAN-scanner",
+      "pt-PT" : "Verificação Wi-Fi e scanner LAN",
+      "ru" : "Проверка Wi-Fi и сканер LAN",
+      "vi" : "Kiểm tra Wi-Fi và quét mạng LAN",
+      "zh-Hans" : "Wi-Fi 防蹭网体检与局域网设备扫描",
+      "zh-Hant" : "Wi-Fi 防蹭網體檢與區域網路掃描",
+      "zh-Hant-HK" : "Wi-Fi 防蹭網體檢與局域網掃描"
+    },
+    "6759790914" : {
+      "ar" : "تتبّع التكلفة اليومية لإنفاق أذكى",
+      "de" : "Tageskosten erfassen, klüger kaufen",
+      "en" : "Track cost per day for smarter spending",
+      "es" : "Mide el coste diario de tus compras",
+      "fi" : "Seuraa päiväkustannusta fiksusti",
+      "fr" : "Suivez le coût par jour de vos biens",
+      "id" : "Catat biaya harian, belanja bijak",
+      "ja" : "日割りコストを記録し、賢く消費",
+      "ko" : "일일 비용 기록으로 현명한 소비",
+      "nl" : "Volg dagkosten voor slimmer kopen",
+      "pt-PT" : "Controle o custo diário dos bens",
+      "ru" : "Учёт стоимости в день для покупок",
+      "vi" : "Tính chi phí mỗi ngày để chi tiêu",
+      "zh-Hans" : "记录资产日均成本，理性消费",
+      "zh-Hant" : "記錄資產日均成本，理性消費",
+      "zh-Hant-HK" : "記錄物品日均成本，精明消費"
+    },
+    "6777063645" : {
+      "ar" : "تعلّم الكانتونية · قاموس أوفلاين 28 ألف",
+      "de" : "Kantonesisch · 28T Offline-Wörterbuch",
+      "en" : "Learn Cantonese · 28K Offline Dictionary",
+      "es" : "Cantonés · Diccionario offline 28K",
+      "fi" : "Kantoninkiina · 28K offline-sanakirja",
+      "fr" : "Cantonais · Dico hors ligne 28K mots",
+      "id" : "Belajar Kanton · Kamus Offline 28K",
+      "ja" : "広東語学習・2.8万語オフライン辞書と発音",
+      "ko" : "광둥어 학습 · 2.8만 오프라인 사전과 발음",
+      "nl" : "Kantonees · 28K offline woordenboek",
+      "pt-PT" : "Cantonês · Dicionário offline 28K",
+      "ru" : "Кантонский · Офлайн-словарь 28 тыс.",
+      "vi" : "Học tiếng Quảng Đông · Từ điển 28K",
+      "zh-Hans" : "零基础学地道粤语 · 2.8万离线词典与发音",
+      "zh-Hant" : "零基礎學道地粵語 · 2.8萬離線詞典發音",
+      "zh-Hant-HK" : "學地道廣東話 · 2.8萬離線詞典與發音"
+    },
+    "6843205181" : {
+      "ar" : "تنظيف ذكي للصور والفيديو",
+      "de" : "Fotos & Videos smart bereinigen",
+      "en" : "Smart photo & video cleanup to free space",
+      "es" : "Limpia fotos y vídeos para liberar",
+      "fi" : "Siivoa kuvat ja videot älykkäästi",
+      "fr" : "Nettoyage malin photos et vidéos",
+      "id" : "Bersihkan foto & video, hemat ruang",
+      "ja" : "写真と動画を賢く整理し空き容量確保",
+      "ko" : "사진과 동영상 스마트 정리로 공간 확보",
+      "nl" : "Slim foto's en video's opschonen",
+      "pt-PT" : "Limpe fotos e vídeos com rapidez",
+      "ru" : "Умная очистка фото и видео",
+      "vi" : "Dọn ảnh và video thông minh",
+      "zh-Hans" : "智能清理相册视频，释放存储空间",
+      "zh-Hant" : "智慧清理相簿影片，釋放儲存空間",
+      "zh-Hant-HK" : "智能清理相簿影片，釋放手機空間"
+    },
+    "6850175430" : {
+      "ar" : "تحكّم بالتلفاز وبث الشاشة عبر Wi-Fi",
+      "de" : "Smart-TV-Fernbedienung & Cast per WLAN",
+      "en" : "Smart TV remote & screen casting over Wi-Fi",
+      "es" : "Control Smart TV y pantalla por Wi-Fi",
+      "fi" : "Ohjaa äly-TV:tä ja peilaa Wi-Fi:llä",
+      "fr" : "Télécommande TV et écran miroir Wi-Fi",
+      "id" : "Remote Smart TV & cast layar Wi-Fi",
+      "ja" : "Wi-FiスマートTVリモコンと画面投影",
+      "ko" : "Wi-Fi 스마트 TV 리모컨과 화면 미러링",
+      "nl" : "Smart-tv bedienen & casten via wifi",
+      "pt-PT" : "Comando Smart TV e espelhamento Wi-Fi",
+      "ru" : "Пульт Smart TV и трансляция по Wi-Fi",
+      "vi" : "Điều khiển TV & chiếu màn hình Wi-Fi",
+      "zh-Hans" : "家庭 Wi-Fi 电视遥控与无线投屏",
+      "zh-Hant" : "家庭 Wi-Fi 電視遙控與無線投影",
+      "zh-Hant-HK" : "家用 Wi-Fi 電視遙控與無線投屏"
+    },
+    "6852867304" : {
+      "ar" : "لغز منطقي يومي على شبكة واضحة",
+      "de" : "Tägliches Logikrätsel im klaren Raster",
+      "en" : "Daily logic puzzle with crisp grid rules",
+      "es" : "Puzle lógico diario en cuadrícula",
+      "fi" : "Päivittäinen looginen ruudukkopulma",
+      "fr" : "Casse-tête logique quotidien sur grille",
+      "id" : "Teka-teki logika harian yang seru",
+      "ja" : "毎日楽しめるロジックグリッドパズル",
+      "ko" : "매일 즐기는 깔끔한 논리 그리드 퍼즐",
+      "nl" : "Dagelijkse logische rasterpuzzel",
+      "pt-PT" : "Puzzle lógico diário em grelha",
+      "ru" : "Ежедневная логическая головоломка",
+      "vi" : "Câu đố logic mỗi ngày thú vị",
+      "zh-Hans" : "每日逻辑谜题，轻巧耐玩的网格推理",
+      "zh-Hant" : "每日邏輯謎題，輕巧耐玩的網格推理",
+      "zh-Hant-HK" : "每日邏輯謎題，輕巧耐玩的網格推理"
+    }
   },
-  "defaultRouting": {
-    "CN": [
+  "defaultRouting" : {
+    "CN" : [
       "6777063645",
       "6759790914",
       "1332764696",
       "6852867304"
     ],
-    "TW": [
-      "6777063645",
-      "6759790914",
-      "1332764696",
-      "6852867304"
-    ],
-    "HK": [
-      "6777063645",
-      "6759790914",
-      "1332764696",
-      "6852867304"
-    ],
-    "DEFAULT": [
+    "DEFAULT" : [
       "6777063645",
       "6759790914",
       "1458077707",
       "6850175430",
       "6852867304",
       "1332764696"
+    ],
+    "HK" : [
+      "6777063645",
+      "6759790914",
+      "1332764696",
+      "6852867304"
+    ],
+    "TW" : [
+      "6777063645",
+      "6759790914",
+      "1332764696",
+      "6852867304"
     ]
   },
-  "hostOverrides": {
-    "speedbaby": {
-      "overlayPolicy": {
-        "delayAfterResultSeconds": 1.8
+  "enabled" : true,
+  "hostOverrides" : {
+    "panda" : {
+      "overlayPolicy" : {
+        "enabled" : false
+      }
+    },
+    "speedbaby" : {
+      "overlayPolicy" : {
+        "delayAfterResultSeconds" : 1.8
       },
-      "routing": {
-        "CN": [
+      "routing" : {
+        "CN" : [
           "6777063645",
           "6759790914",
           "6852867304"
         ],
-        "TW": [
-          "6777063645",
-          "6759790914",
-          "6852867304"
-        ],
-        "HK": [
-          "6777063645",
-          "6759790914",
-          "6852867304"
-        ],
-        "DEFAULT": [
+        "DEFAULT" : [
           "6777063645",
           "6759790914",
           "1458077707",
           "6850175430",
           "6852867304"
+        ],
+        "HK" : [
+          "6777063645",
+          "6759790914",
+          "6852867304"
+        ],
+        "TW" : [
+          "6777063645",
+          "6759790914",
+          "6852867304"
         ]
       }
-    },
-    "panda": {
-      "overlayPolicy": {
-        "enabled": false
-      }
     }
   },
-  "apps": {
-    "1332764696": {
-      "slug": "speedbaby",
-      "bundleID": "com.nike.SpeedBaby",
-      "urlScheme": "speedbaby",
-      "alternateURLSchemes": [
-        "chawhaspeedbaby"
-      ],
-      "defaultName": "SpeedBaby",
-      "platforms": [
-        "ios",
-        "macos"
-      ],
-      "live": true,
-      "minOS": "17.0",
-      "conflictGroups": [
-        "speedtest"
-      ]
-    },
-    "1615177935": {
-      "slug": "netsentry",
-      "bundleID": "com.whachan.speedline",
-      "urlScheme": "netsentry",
-      "alternateURLSchemes": [],
-      "defaultName": "NetSentry",
-      "platforms": [
-        "ios"
-      ],
-      "live": true,
-      "minOS": "17.0",
-      "conflictGroups": [
-        "speedtest"
-      ]
-    },
-    "6777063645": {
-      "slug": "cantoflow",
-      "bundleID": "com.whachan.Cantonese",
-      "urlScheme": "cantonese",
-      "alternateURLSchemes": [
-        "cantoflow"
-      ],
-      "defaultName": "CantoFlow",
-      "platforms": [
-        "ios"
-      ],
-      "live": true,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6759790914": {
-      "slug": "worthy",
-      "bundleID": "com.whachan.Worthy",
-      "urlScheme": "worthy",
-      "alternateURLSchemes": [],
-      "defaultName": "Worthy",
-      "platforms": [
-        "ios"
-      ],
-      "live": true,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "1458077707": {
-      "slug": "panda",
-      "bundleID": "com.chawha.translate",
-      "urlScheme": "pandatranslate",
-      "alternateURLSchemes": [],
-      "defaultName": "Panda Translate",
-      "platforms": [
-        "ios"
-      ],
-      "live": true,
-      "minOS": "18.0",
-      "conflictGroups": []
-    },
-    "6850175430": {
-      "slug": "beamremote",
-      "bundleID": "com.whachan.beamremote",
-      "urlScheme": "beamremote",
-      "alternateURLSchemes": [],
-      "defaultName": "BeamRemote",
-      "platforms": [
-        "ios"
-      ],
-      "live": true,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6852867304": {
-      "slug": "kronogrid",
-      "bundleID": "com.whachan.kronogrid",
-      "urlScheme": "kronogrid",
-      "alternateURLSchemes": [],
-      "defaultName": "KronoGrid",
-      "platforms": [
-        "ios"
-      ],
-      "live": true,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6843205181": {
-      "slug": "reelslim",
-      "bundleID": "com.whachan.trimbyte.app",
-      "urlScheme": "reelslim",
-      "alternateURLSchemes": [],
-      "defaultName": "ReelSlim",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6846696342": {
-      "slug": "netpulse",
-      "bundleID": "io.netpulse.benchmark",
-      "urlScheme": null,
-      "alternateURLSchemes": [],
-      "defaultName": "NetPulse",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": [
-        "speedtest"
-      ]
-    },
-    "6850140611": {
-      "slug": "printdesk",
-      "bundleID": "com.whachan.printdesk",
-      "urlScheme": null,
-      "alternateURLSchemes": [],
-      "defaultName": "PrintDesk",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": [
-        "document_print"
-      ]
-    },
-    "6849807569": {
-      "slug": "trimdoc",
-      "bundleID": "com.whachan.docslim.app",
-      "urlScheme": null,
-      "alternateURLSchemes": [],
-      "defaultName": "TrimDoc",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": [
-        "document_print"
-      ]
-    },
-    "6853043494": {
-      "slug": "foldforge",
-      "bundleID": "com.whachan.foldforge",
-      "urlScheme": "foldforge",
-      "alternateURLSchemes": [],
-      "defaultName": "FoldForge",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6853044060": {
-      "slug": "lifeloop",
-      "bundleID": "com.whachan.lifeloop",
-      "urlScheme": "lifeloop",
-      "alternateURLSchemes": [],
-      "defaultName": "LifeLoop",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6853044410": {
-      "slug": "cuepass",
-      "bundleID": "com.whachan.cuepass",
-      "urlScheme": "cuepass",
-      "alternateURLSchemes": [],
-      "defaultName": "CuePass",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": []
-    },
-    "6853154479": {
-      "slug": "borderledger",
-      "bundleID": "com.whachan.borderledger",
-      "urlScheme": null,
-      "alternateURLSchemes": [],
-      "defaultName": "BorderLedger",
-      "platforms": [
-        "ios"
-      ],
-      "live": false,
-      "minOS": "17.0",
-      "conflictGroups": []
-    }
-  },
-  "customCopy": {
-    "1332764696": {
-      "en": "5G & Wi-Fi speed test and diagnostics",
-      "zh-Hans": "5G 与千兆宽带测速、网络诊断工具",
-      "zh-Hant": "5G 與千兆寬頻測速、網路診斷工具",
-      "zh-Hant-HK": "5G 與千兆寬頻測速、網絡診斷工具",
-      "ja": "5G・Wi-Fi 回線速度テストと診断",
-      "ko": "5G 및 Wi-Fi 속도 측정과 네트워크 진단",
-      "de": "5G- & WLAN-Speedtest und Diagnose",
-      "fr": "Test de débit 5G et Wi-Fi",
-      "es": "Prueba de velocidad 5G y Wi-Fi",
-      "pt-PT": "Teste de velocidade 5G e Wi-Fi",
-      "ru": "Тест скорости 5G и Wi-Fi",
-      "ar": "اختبار سرعة 5G وWi-Fi وتشخيص الشبكة",
-      "id": "Tes kecepatan 5G & Wi-Fi",
-      "vi": "Kiểm tra tốc độ 5G & Wi-Fi",
-      "nl": "5G- en wifi-snelheidstest",
-      "fi": "5G- ja Wi-Fi-nopeustesti"
-    },
-    "1615177935": {
-      "en": "Wi-Fi security check and LAN scanner",
-      "zh-Hans": "Wi-Fi 防蹭网体检与局域网设备扫描",
-      "zh-Hant": "Wi-Fi 防蹭網體檢與區域網路掃描",
-      "zh-Hant-HK": "Wi-Fi 防蹭網體檢與局域網掃描",
-      "ja": "Wi-Fi セキュリティ診断とLANスキャン",
-      "ko": "Wi-Fi 보안 점검 및 LAN 기기 스캔",
-      "de": "WLAN-Sicherheitscheck & LAN-Scanner",
-      "fr": "Audit Wi-Fi et scanner réseau local",
-      "es": "Auditoría Wi-Fi y escáner de red local",
-      "pt-PT": "Verificação Wi-Fi e scanner LAN",
-      "ru": "Проверка Wi-Fi и сканер LAN",
-      "ar": "فحص أمان Wi-Fi وماسح الشبكة المحلية",
-      "id": "Cek keamanan Wi-Fi & pemindai LAN",
-      "vi": "Kiểm tra Wi-Fi và quét mạng LAN",
-      "nl": "Wifi-beveiligingscheck en LAN-scanner",
-      "fi": "Wi-Fi-tietoturva ja LAN-skanneri"
-    },
-    "6777063645": {
-      "en": "Learn Cantonese · 28K Offline Dictionary",
-      "zh-Hans": "零基础学地道粤语 · 2.8万离线词典与发音",
-      "zh-Hant": "零基礎學道地粵語 · 2.8萬離線詞典發音",
-      "zh-Hant-HK": "學地道廣東話 · 2.8萬離線詞典與發音",
-      "ja": "広東語学習・2.8万語オフライン辞書と発音",
-      "ko": "광둥어 학습 · 2.8만 오프라인 사전과 발음",
-      "de": "Kantonesisch · 28T Offline-Wörterbuch",
-      "fr": "Cantonais · Dico hors ligne 28K mots",
-      "es": "Cantonés · Diccionario offline 28K",
-      "pt-PT": "Cantonês · Dicionário offline 28K",
-      "ru": "Кантонский · Офлайн-словарь 28 тыс.",
-      "ar": "تعلّم الكانتونية · قاموس أوفلاين 28 ألف",
-      "id": "Belajar Kanton · Kamus Offline 28K",
-      "vi": "Học tiếng Quảng Đông · Từ điển 28K",
-      "nl": "Kantonees · 28K offline woordenboek",
-      "fi": "Kantoninkiina · 28K offline-sanakirja"
-    },
-    "6759790914": {
-      "en": "Track cost per day for smarter spending",
-      "zh-Hans": "记录资产日均成本，理性消费",
-      "zh-Hant": "記錄資產日均成本，理性消費",
-      "zh-Hant-HK": "記錄物品日均成本，精明消費",
-      "ja": "日割りコストを記録し、賢く消費",
-      "ko": "일일 비용 기록으로 현명한 소비",
-      "de": "Tageskosten erfassen, klüger kaufen",
-      "fr": "Suivez le coût par jour de vos biens",
-      "es": "Mide el coste diario de tus compras",
-      "pt-PT": "Controle o custo diário dos bens",
-      "ru": "Учёт стоимости в день для покупок",
-      "ar": "تتبّع التكلفة اليومية لإنفاق أذكى",
-      "id": "Catat biaya harian, belanja bijak",
-      "vi": "Tính chi phí mỗi ngày để chi tiêu",
-      "nl": "Volg dagkosten voor slimmer kopen",
-      "fi": "Seuraa päiväkustannusta fiksusti"
-    },
-    "1458077707": {
-      "en": "Fast offline voice translation",
-      "zh-Hans": "离线语音翻译，多语种即时互译",
-      "zh-Hant": "離線語音翻譯，多語種即時互譯",
-      "zh-Hant-HK": "離線語音翻譯，多語言即時互譯",
-      "ja": "オフライン音声翻訳、多言語を即翻訳",
-      "ko": "오프라인 음성 번역, 다국어 즉시 통역",
-      "de": "Schnelle Offline-Sprachübersetzung",
-      "fr": "Traduction vocale hors ligne rapide",
-      "es": "Traducción de voz sin conexión",
-      "pt-PT": "Tradução de voz offline rápida",
-      "ru": "Быстрый офлайн-перевод речи",
-      "ar": "ترجمة صوتية فورية دون إنترنت",
-      "id": "Terjemahan suara offline cepat",
-      "vi": "Dịch giọng nói ngoại tuyến nhanh",
-      "nl": "Snelle offline spraakvertaling",
-      "fi": "Nopea offline-puhekäännös"
-    },
-    "6843205181": {
-      "en": "Smart photo & video cleanup to free space",
-      "zh-Hans": "智能清理相册视频，释放存储空间",
-      "zh-Hant": "智慧清理相簿影片，釋放儲存空間",
-      "zh-Hant-HK": "智能清理相簿影片，釋放手機空間",
-      "ja": "写真と動画を賢く整理し空き容量確保",
-      "ko": "사진과 동영상 스마트 정리로 공간 확보",
-      "de": "Fotos & Videos smart bereinigen",
-      "fr": "Nettoyage malin photos et vidéos",
-      "es": "Limpia fotos y vídeos para liberar",
-      "pt-PT": "Limpe fotos e vídeos com rapidez",
-      "ru": "Умная очистка фото и видео",
-      "ar": "تنظيف ذكي للصور والفيديو",
-      "id": "Bersihkan foto & video, hemat ruang",
-      "vi": "Dọn ảnh và video thông minh",
-      "nl": "Slim foto's en video's opschonen",
-      "fi": "Siivoa kuvat ja videot älykkäästi"
-    },
-    "6850175430": {
-      "en": "Smart TV remote & screen casting over Wi-Fi",
-      "zh-Hans": "家庭 Wi-Fi 电视遥控与无线投屏",
-      "zh-Hant": "家庭 Wi-Fi 電視遙控與無線投影",
-      "zh-Hant-HK": "家用 Wi-Fi 電視遙控與無線投屏",
-      "ja": "Wi-FiスマートTVリモコンと画面投影",
-      "ko": "Wi-Fi 스마트 TV 리모컨과 화면 미러링",
-      "de": "Smart-TV-Fernbedienung & Cast per WLAN",
-      "fr": "Télécommande TV et écran miroir Wi-Fi",
-      "es": "Control Smart TV y pantalla por Wi-Fi",
-      "pt-PT": "Comando Smart TV e espelhamento Wi-Fi",
-      "ru": "Пульт Smart TV и трансляция по Wi-Fi",
-      "ar": "تحكّم بالتلفاز وبث الشاشة عبر Wi-Fi",
-      "id": "Remote Smart TV & cast layar Wi-Fi",
-      "vi": "Điều khiển TV & chiếu màn hình Wi-Fi",
-      "nl": "Smart-tv bedienen & casten via wifi",
-      "fi": "Ohjaa äly-TV:tä ja peilaa Wi-Fi:llä"
-    },
-    "6852867304": {
-      "en": "Daily logic puzzle with crisp grid rules",
-      "zh-Hans": "每日逻辑谜题，轻巧耐玩的网格推理",
-      "zh-Hant": "每日邏輯謎題，輕巧耐玩的網格推理",
-      "zh-Hant-HK": "每日邏輯謎題，輕巧耐玩的網格推理",
-      "ja": "毎日楽しめるロジックグリッドパズル",
-      "ko": "매일 즐기는 깔끔한 논리 그리드 퍼즐",
-      "de": "Tägliches Logikrätsel im klaren Raster",
-      "fr": "Casse-tête logique quotidien sur grille",
-      "es": "Puzle lógico diario en cuadrícula",
-      "pt-PT": "Puzzle lógico diário em grelha",
-      "ru": "Ежедневная логическая головоломка",
-      "ar": "لغز منطقي يومي على شبكة واضحة",
-      "id": "Teka-teki logika harian yang seru",
-      "vi": "Câu đố logic mỗi ngày thú vị",
-      "nl": "Dagelijkse logische rasterpuzzel",
-      "fi": "Päivittäinen looginen ruudukkopulma"
-    }
-  },
-  "rankingPolicy": {
-    "enabled": true,
-    "maxMetricAgeDays": 14,
-    "minDownloads": 50,
-    "strategy": "arpd",
-    "windowDays": 30,
-    "zeroRevenueBelowColdStart": true
-  },
-  "metrics": {
-    "apps": {
-      "1332764696": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 0.0601,
-            "firstTimeDownloads": 1920,
-            "netProceedsUSD": 115.47,
-            "paidUnits": 18,
-            "refundUnits": 4,
-            "trialUnits": 214
+  "metrics" : {
+    "apps" : {
+      "1332764696" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 0.053999999999999999,
+            "firstTimeDownloads" : 1929,
+            "netProceedsUSD" : 104.20999999999999,
+            "paidUnits" : 19,
+            "refundUnits" : 5,
+            "trialUnits" : 218
           },
-          "DEFAULT": {
-            "arpdUSD": 0.0131,
-            "firstTimeDownloads": 439,
-            "netProceedsUSD": 5.75,
-            "paidUnits": 3,
-            "refundUnits": 0,
-            "trialUnits": 18
+          "DEFAULT" : {
+            "arpdUSD" : 0.012999999999999999,
+            "firstTimeDownloads" : 443,
+            "netProceedsUSD" : 5.75,
+            "paidUnits" : 3,
+            "refundUnits" : 0,
+            "trialUnits" : 18
           },
-          "HK": {
-            "arpdUSD": 0.1115,
-            "firstTimeDownloads": 1519,
-            "netProceedsUSD": 169.29,
-            "paidUnits": 15,
-            "refundUnits": 1,
-            "trialUnits": 123
+          "HK" : {
+            "arpdUSD" : 0.11210000000000001,
+            "firstTimeDownloads" : 1510,
+            "netProceedsUSD" : 169.28999999999999,
+            "paidUnits" : 15,
+            "refundUnits" : 1,
+            "trialUnits" : 124
           },
-          "TW": {
-            "arpdUSD": 0.1899,
-            "firstTimeDownloads": 1691,
-            "netProceedsUSD": 321.13,
-            "paidUnits": 26,
-            "refundUnits": 1,
-            "trialUnits": 115
+          "TW" : {
+            "arpdUSD" : 0.1888,
+            "firstTimeDownloads" : 1705,
+            "netProceedsUSD" : 321.87,
+            "paidUnits" : 27,
+            "refundUnits" : 1,
+            "trialUnits" : 121
           }
         },
-        "global": {
-          "arpdUSD": 0.1098,
-          "firstTimeDownloads": 5569,
-          "netProceedsUSD": 611.63,
-          "paidUnits": 62,
-          "refundUnits": 6,
-          "trialUnits": 470
+        "global" : {
+          "arpdUSD" : 0.1076,
+          "firstTimeDownloads" : 5587,
+          "netProceedsUSD" : 601.12,
+          "paidUnits" : 64,
+          "refundUnits" : 7,
+          "trialUnits" : 481
         }
       },
-      "1458077707": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 7,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+      "1458077707" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 7,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "DEFAULT": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 24,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "DEFAULT" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 25,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "HK": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 1,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "HK" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 1,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "TW": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 3,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "TW" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 3,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           }
         },
-        "global": {
-          "arpdUSD": 0,
-          "firstTimeDownloads": 35,
-          "netProceedsUSD": 0,
-          "paidUnits": 0,
-          "refundUnits": 0,
-          "trialUnits": 0
+        "global" : {
+          "arpdUSD" : 0,
+          "firstTimeDownloads" : 36,
+          "netProceedsUSD" : 0,
+          "paidUnits" : 0,
+          "refundUnits" : 0,
+          "trialUnits" : 0
         }
       },
-      "1615177935": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 17,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 2
+      "1615177935" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 17,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 2
           },
-          "DEFAULT": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 44,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 1
+          "DEFAULT" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 43,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 1
           },
-          "HK": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "HK" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "TW": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 4,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "TW" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 3,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           }
         },
-        "global": {
-          "arpdUSD": 0,
-          "firstTimeDownloads": 65,
-          "netProceedsUSD": 0,
-          "paidUnits": 0,
-          "refundUnits": 0,
-          "trialUnits": 3
+        "global" : {
+          "arpdUSD" : 0,
+          "firstTimeDownloads" : 63,
+          "netProceedsUSD" : 0,
+          "paidUnits" : 0,
+          "refundUnits" : 0,
+          "trialUnits" : 3
         }
       },
-      "6759790914": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 1.1011,
-            "firstTimeDownloads": 2,
-            "netProceedsUSD": 2.2,
-            "paidUnits": 1,
-            "refundUnits": 0,
-            "trialUnits": 1
+      "6759790914" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 1.1011,
+            "firstTimeDownloads" : 2,
+            "netProceedsUSD" : 2.2000000000000002,
+            "paidUnits" : 1,
+            "refundUnits" : 0,
+            "trialUnits" : 1
           },
-          "DEFAULT": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 6,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "DEFAULT" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 6,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "HK": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 1,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "HK" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 1,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "TW": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 2,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "TW" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 2,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           }
         },
-        "global": {
-          "arpdUSD": 0.2002,
-          "firstTimeDownloads": 11,
-          "netProceedsUSD": 2.2,
-          "paidUnits": 1,
-          "refundUnits": 0,
-          "trialUnits": 1
+        "global" : {
+          "arpdUSD" : 0.20019999999999999,
+          "firstTimeDownloads" : 11,
+          "netProceedsUSD" : 2.2000000000000002,
+          "paidUnits" : 1,
+          "refundUnits" : 0,
+          "trialUnits" : 1
         }
       },
-      "6777063645": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 0.2244,
-            "firstTimeDownloads": 181,
-            "netProceedsUSD": 40.61,
-            "paidUnits": 5,
-            "refundUnits": 1,
-            "trialUnits": 11
+      "6777063645" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 0.31430000000000002,
+            "firstTimeDownloads" : 179,
+            "netProceedsUSD" : 56.259999999999998,
+            "paidUnits" : 6,
+            "refundUnits" : 1,
+            "trialUnits" : 11
           },
-          "DEFAULT": {
-            "arpdUSD": 0.2123,
-            "firstTimeDownloads": 40,
-            "netProceedsUSD": 8.49,
-            "paidUnits": 1,
-            "refundUnits": 0,
-            "trialUnits": 1
+          "DEFAULT" : {
+            "arpdUSD" : 0.2021,
+            "firstTimeDownloads" : 42,
+            "netProceedsUSD" : 8.4900000000000002,
+            "paidUnits" : 1,
+            "refundUnits" : 0,
+            "trialUnits" : 1
           },
-          "HK": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 11,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "HK" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 10,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "TW": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 3,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "TW" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 5,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           }
         },
-        "global": {
-          "arpdUSD": 0.2089,
-          "firstTimeDownloads": 235,
-          "netProceedsUSD": 49.1,
-          "paidUnits": 6,
-          "refundUnits": 1,
-          "trialUnits": 12
+        "global" : {
+          "arpdUSD" : 0.27439999999999998,
+          "firstTimeDownloads" : 236,
+          "netProceedsUSD" : 64.75,
+          "paidUnits" : 7,
+          "refundUnits" : 1,
+          "trialUnits" : 12
         }
       },
-      "6850175430": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+      "6850175430" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "DEFAULT": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 15,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 1
+          "DEFAULT" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 16,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 1
           },
-          "HK": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "HK" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "TW": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "TW" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           }
         },
-        "global": {
-          "arpdUSD": 0,
-          "firstTimeDownloads": 15,
-          "netProceedsUSD": 0,
-          "paidUnits": 0,
-          "refundUnits": 0,
-          "trialUnits": 1
+        "global" : {
+          "arpdUSD" : 0,
+          "firstTimeDownloads" : 16,
+          "netProceedsUSD" : 0,
+          "paidUnits" : 0,
+          "refundUnits" : 0,
+          "trialUnits" : 1
         }
       },
-      "6852867304": {
-        "buckets": {
-          "CN": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+      "6852867304" : {
+        "buckets" : {
+          "CN" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "DEFAULT": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "DEFAULT" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "HK": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "HK" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           },
-          "TW": {
-            "arpdUSD": 0,
-            "firstTimeDownloads": 0,
-            "netProceedsUSD": 0,
-            "paidUnits": 0,
-            "refundUnits": 0,
-            "trialUnits": 0
+          "TW" : {
+            "arpdUSD" : 0,
+            "firstTimeDownloads" : 0,
+            "netProceedsUSD" : 0,
+            "paidUnits" : 0,
+            "refundUnits" : 0,
+            "trialUnits" : 0
           }
         },
-        "global": {
-          "arpdUSD": 0,
-          "firstTimeDownloads": 0,
-          "netProceedsUSD": 0,
-          "paidUnits": 0,
-          "refundUnits": 0,
-          "trialUnits": 0
+        "global" : {
+          "arpdUSD" : 0,
+          "firstTimeDownloads" : 0,
+          "netProceedsUSD" : 0,
+          "paidUnits" : 0,
+          "refundUnits" : 0,
+          "trialUnits" : 0
         }
       }
     },
-    "endDate": "2026-12-28",
-    "fxBase": "USD",
-    "source": "asc_sales_summary",
-    "startDate": "2026-11-29",
-    "updatedAt": "2026-12-30T15:35:27Z",
-    "windowDays": 30
-  }
+    "endDate" : "2026-12-29",
+    "fxBase" : "USD",
+    "source" : "asc_sales_summary",
+    "startDate" : "2026-11-30",
+    "updatedAt" : "2026-12-31T01:03:27Z",
+    "windowDays" : 30
+  },
+  "overlayPolicy" : {
+    "delayAfterResultSeconds" : 1.8,
+    "eligibleAudiences" : [
+      "subscribed",
+      "quotaExhausted",
+      "paywallSkipped"
+    ],
+    "enabled" : true,
+    "globalCooldownDays" : 1,
+    "minAppSessions" : 1,
+    "perAppDismissCooldownDays" : 7
+  },
+  "providerToken" : "119095555",
+  "rankingPolicy" : {
+    "enabled" : true,
+    "maxMetricAgeDays" : 14,
+    "minDownloads" : 50,
+    "strategy" : "arpd",
+    "windowDays" : 30,
+    "zeroRevenueBelowColdStart" : true
+  },
+  "schemaVersion" : 2,
+  "updatedAt" : "2026-12-30T08:00:00Z"
 }
