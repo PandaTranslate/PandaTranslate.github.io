@@ -484,52 +484,52 @@
       "1332764696" : {
         "buckets" : {
           "CN" : {
-            "arpdUSD" : 0.053999999999999999,
-            "firstTimeDownloads" : 1929,
-            "netProceedsUSD" : 104.20999999999999,
-            "paidUnits" : 19,
+            "arpdUSD" : 0.053199999999999997,
+            "firstTimeDownloads" : 1946,
+            "netProceedsUSD" : 103.48,
+            "paidUnits" : 20,
             "refundUnits" : 5,
-            "trialUnits" : 218
+            "trialUnits" : 216
           },
           "DEFAULT" : {
-            "arpdUSD" : 0.012999999999999999,
-            "firstTimeDownloads" : 443,
+            "arpdUSD" : 0.0129,
+            "firstTimeDownloads" : 444,
             "netProceedsUSD" : 5.75,
             "paidUnits" : 3,
             "refundUnits" : 0,
-            "trialUnits" : 18
+            "trialUnits" : 21
           },
           "HK" : {
-            "arpdUSD" : 0.11210000000000001,
-            "firstTimeDownloads" : 1510,
+            "arpdUSD" : 0.11269999999999999,
+            "firstTimeDownloads" : 1502,
             "netProceedsUSD" : 169.28999999999999,
             "paidUnits" : 15,
             "refundUnits" : 1,
             "trialUnits" : 124
           },
           "TW" : {
-            "arpdUSD" : 0.1888,
-            "firstTimeDownloads" : 1705,
-            "netProceedsUSD" : 321.87,
-            "paidUnits" : 27,
+            "arpdUSD" : 0.2006,
+            "firstTimeDownloads" : 1704,
+            "netProceedsUSD" : 341.83999999999997,
+            "paidUnits" : 29,
             "refundUnits" : 1,
-            "trialUnits" : 121
+            "trialUnits" : 119
           }
         },
         "global" : {
-          "arpdUSD" : 0.1076,
-          "firstTimeDownloads" : 5587,
-          "netProceedsUSD" : 601.12,
-          "paidUnits" : 64,
+          "arpdUSD" : 0.1109,
+          "firstTimeDownloads" : 5596,
+          "netProceedsUSD" : 620.35000000000002,
+          "paidUnits" : 67,
           "refundUnits" : 7,
-          "trialUnits" : 481
+          "trialUnits" : 480
         }
       },
       "1458077707" : {
         "buckets" : {
           "CN" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 7,
+            "firstTimeDownloads" : 8,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
@@ -537,7 +537,7 @@
           },
           "DEFAULT" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 25,
+            "firstTimeDownloads" : 27,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
@@ -553,7 +553,7 @@
           },
           "TW" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 3,
+            "firstTimeDownloads" : 4,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
@@ -562,7 +562,7 @@
         },
         "global" : {
           "arpdUSD" : 0,
-          "firstTimeDownloads" : 36,
+          "firstTimeDownloads" : 40,
           "netProceedsUSD" : 0,
           "paidUnits" : 0,
           "refundUnits" : 0,
@@ -589,11 +589,11 @@
           },
           "HK" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 0,
+            "firstTimeDownloads" : 1,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
-            "trialUnits" : 0
+            "trialUnits" : 1
           },
           "TW" : {
             "arpdUSD" : 0,
@@ -606,18 +606,18 @@
         },
         "global" : {
           "arpdUSD" : 0,
-          "firstTimeDownloads" : 63,
+          "firstTimeDownloads" : 64,
           "netProceedsUSD" : 0,
           "paidUnits" : 0,
           "refundUnits" : 0,
-          "trialUnits" : 3
+          "trialUnits" : 4
         }
       },
       "6759790914" : {
         "buckets" : {
           "CN" : {
-            "arpdUSD" : 1.1011,
-            "firstTimeDownloads" : 2,
+            "arpdUSD" : 0.73409999999999997,
+            "firstTimeDownloads" : 3,
             "netProceedsUSD" : 2.2000000000000002,
             "paidUnits" : 1,
             "refundUnits" : 0,
@@ -625,11 +625,11 @@
           },
           "DEFAULT" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 6,
+            "firstTimeDownloads" : 8,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
-            "trialUnits" : 0
+            "trialUnits" : 1
           },
           "HK" : {
             "arpdUSD" : 0,
@@ -649,27 +649,27 @@
           }
         },
         "global" : {
-          "arpdUSD" : 0.20019999999999999,
-          "firstTimeDownloads" : 11,
+          "arpdUSD" : 0.1573,
+          "firstTimeDownloads" : 14,
           "netProceedsUSD" : 2.2000000000000002,
           "paidUnits" : 1,
           "refundUnits" : 0,
-          "trialUnits" : 1
+          "trialUnits" : 2
         }
       },
       "6777063645" : {
         "buckets" : {
           "CN" : {
-            "arpdUSD" : 0.31430000000000002,
-            "firstTimeDownloads" : 179,
-            "netProceedsUSD" : 56.259999999999998,
-            "paidUnits" : 6,
+            "arpdUSD" : 0.31669999999999998,
+            "firstTimeDownloads" : 180,
+            "netProceedsUSD" : 57,
+            "paidUnits" : 7,
             "refundUnits" : 1,
-            "trialUnits" : 11
+            "trialUnits" : 10
           },
           "DEFAULT" : {
-            "arpdUSD" : 0.2021,
-            "firstTimeDownloads" : 42,
+            "arpdUSD" : 0.193,
+            "firstTimeDownloads" : 44,
             "netProceedsUSD" : 8.4900000000000002,
             "paidUnits" : 1,
             "refundUnits" : 0,
@@ -693,19 +693,19 @@
           }
         },
         "global" : {
-          "arpdUSD" : 0.27439999999999998,
-          "firstTimeDownloads" : 236,
-          "netProceedsUSD" : 64.75,
-          "paidUnits" : 7,
+          "arpdUSD" : 0.27400000000000002,
+          "firstTimeDownloads" : 239,
+          "netProceedsUSD" : 65.489999999999995,
+          "paidUnits" : 8,
           "refundUnits" : 1,
-          "trialUnits" : 12
+          "trialUnits" : 11
         }
       },
       "6850175430" : {
         "buckets" : {
           "CN" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 0,
+            "firstTimeDownloads" : 1,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
@@ -713,7 +713,7 @@
           },
           "DEFAULT" : {
             "arpdUSD" : 0,
-            "firstTimeDownloads" : 16,
+            "firstTimeDownloads" : 19,
             "netProceedsUSD" : 0,
             "paidUnits" : 0,
             "refundUnits" : 0,
@@ -738,7 +738,7 @@
         },
         "global" : {
           "arpdUSD" : 0,
-          "firstTimeDownloads" : 16,
+          "firstTimeDownloads" : 20,
           "netProceedsUSD" : 0,
           "paidUnits" : 0,
           "refundUnits" : 0,
@@ -790,11 +790,11 @@
         }
       }
     },
-    "endDate" : "2026-12-29",
+    "endDate" : "2026-12-31",
     "fxBase" : "USD",
     "source" : "asc_sales_summary",
-    "startDate" : "2026-11-30",
-    "updatedAt" : "2026-12-31T01:03:27Z",
+    "startDate" : "2026-12-02",
+    "updatedAt" : "2027-01-02T01:05:59Z",
     "windowDays" : 30
   },
   "overlayPolicy" : {
