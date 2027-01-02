@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Support and FAQ for CuePass iOS v1.1.0 (com.whachan.cuepass): 13 themed word packs (2,808 entries across 6 languages), CuePass Pro options, v1.0 legacy player protection, restore purchases, subscription cancellation, and non-tracking analytics." />
   <title>Support — CuePass</title>
   <style>
     :root {
@@ -285,15 +286,15 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">CUEPASS &middot; iOS (iPhone) v1.0.0</span>
+        <span class="brand-badge">CUEPASS &middot; iOS (iPhone) v1.1.0</span>
         <h1>CuePass Support</h1>
-        <p class="subtitle">Three offline pass-and-play party games on one iPhone &mdash; built for instant group nights anywhere.</p>
+        <p class="subtitle">Three offline pass-and-play party games on one iPhone, now with 13 themed word packs (2,808 entries across 6 languages) in v1.1.0.</p>
 
         <div class="callout-ok">
-          <strong>Offline, Free &amp; Private:</strong> CuePass v1.0.0 (<code>com.whachan.cuepass</code>) requires no account, contains no ads, no trackers, no in-app purchases, and requests no sensitive permissions. All 60 built-in word packs and custom packs stay strictly on your device.
+          <strong>Offline Core Gameplay &amp; Privacy First:</strong> CuePass v1.1.0 (<code>com.whachan.cuepass</code>) runs all games, 13 built-in word packs, custom packs, and match records locally on your device. No account, no ads, no ATT/IDFA, no cross-app tracking, and IDFV collection is disabled. Optional <strong>CuePass Pro</strong> is available via StoreKit 2, and non-tracking anonymous diagnostics are handled by <code>FirebaseAnalyticsCore</code>.
         </div>
 
-        <h2>Three Party Games + Custom Packs</h2>
+        <h2>Three Party Games + 13 Word Packs</h2>
         <div class="feature-grid">
           <div class="feature-card">
             <h3>Word Spy</h3>
@@ -301,45 +302,59 @@
           </div>
           <div class="feature-card">
             <h3>Spectrum Dial</h3>
-            <p>Peek at the secret target zone between two opposite prompts, give one spoken clue, then let the group drag the dial needle and score 2, 3, or 4 points based on degree offset.</p>
+            <p>Peek at the secret target zone between two opposite prompts, give one spoken clue, then let the group drag the dial needle and score 2, 3, or 4 points based on degree offset. CuePass Pro unlocks unlimited rerolls.</p>
           </div>
           <div class="feature-card">
             <h3>Tilt &amp; Forbidden Charades</h3>
             <p>Play hands-free forehead tilt guessing using real-time gravity (with zero permission prompts and large on-screen fallback buttons), or switch to Forbidden Words mode with 3 banned clues.</p>
           </div>
           <div class="feature-card">
-            <h3>Custom Packs &amp; Share Links</h3>
-            <p>Create your own word packs and share them offline with friends via <code>cuepass://pack</code> deep links encoded directly on-device &mdash; zero servers required.</p>
+            <h3>13 Word Packs &amp; Share Links</h3>
+            <p>2,808 entries across 6 languages, including 3 new v1.1.0 packs: Late-Night Icebreakers, Party Meme Chaos, and Awkward Moments. Share custom packs offline via <code>cuepass://pack</code> links.</p>
           </div>
         </div>
 
         <h2>Frequently Asked Questions</h2>
 
         <details class="faq-item" open>
+          <summary>What is included in CuePass Pro?</summary>
+          <div class="faq-body">
+            <p>CuePass Pro is available as either a <strong>Lifetime Unlock</strong> (one-time non-consumable purchase) or a <strong>Weekly Pass</strong> (auto-renewable weekly subscription, no free trial). It unlocks all 13 themed word packs across 6 languages, unlimited custom word pack creation and <code>cuepass://pack</code> export sharing, and unlimited Spectrum Dial rerolls. Importing packs shared by others is permanently free for all users.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>I used CuePass v1.0. Do I keep my word packs?</summary>
+          <div class="faq-body">
+            <p>Yes. Existing <strong>v1.0</strong> players keep all 10 existing built-in word packs permanently free. New players receive 4 free word packs plus 1 free trial match for each of the 6 classic word packs, and importing shared custom packs is permanently free.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I restore purchases or cancel a Weekly Pass subscription?</summary>
+          <div class="faq-body">
+            <p>To restore a Lifetime Unlock or active Weekly Pass on the same Apple Account, tap <strong>Restore Purchases</strong> inside the App. To manage or cancel an auto-renewable Weekly Pass, open <strong>Settings &gt; Apple Account &gt; Subscriptions</strong> on your iPhone and cancel at least <strong>24 hours</strong> before the end of the current period. Refunds are handled by Apple under App Store policies.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
           <summary>Does CuePass require an internet connection?</summary>
           <div class="faq-body">
-            <p>No. All 10 themed word packs per language (360 cards per language across 6 languages), game engines, and summary posters work 100% offline. Ideal for flights, cabins, cafes, and gatherings with weak signal.</p>
+            <p>No. All 13 themed word packs (2,808 entries across 6 languages), game engines, custom pack import/export links, and summary posters work offline. Ideal for flights, cabins, cafes, and gatherings with weak signal.</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Does Tilt Charades ask for Motion permission?</summary>
+          <summary>What permissions does CuePass request?</summary>
           <div class="faq-body">
-            <p>No. CuePass reads live gravity orientation via Apple <code>CoreMotion</code> strictly in memory, which requires no system permission prompt. You can also tap the large on-screen Correct / Pass buttons anytime.</p>
+            <p>Tilt Charades reads live gravity orientation via Apple <code>CoreMotion</code> strictly in memory with no permission prompt, and on-screen buttons are always available. When you explicitly save a summary poster to Photos, CuePass requests write-only Photo Library access (<code>NSPhotoLibraryAddUsageDescription</code>). CuePass does not read your photos and requests no Camera, Microphone, Location, or ATT permissions.</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>How do offline pack sharing links (<code>cuepass://pack</code>) work?</summary>
+          <summary>What analytics data does v1.1.0 collect?</summary>
           <div class="faq-body">
-            <p>Custom packs are compressed with zlib and encoded as Base64URL directly inside the link. When someone taps the link on an iPhone with CuePass installed, the app validates and imports the pack locally without touching any server.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Are there any ads, accounts, or in-app purchases in v1.0.0?</summary>
-          <div class="faq-body">
-            <p>No. CuePass v1.0.0 is completely free with no accounts, no ads, no tracking SDKs, and no in-app purchases. All 10 word packs in every language and custom pack tools are unlocked.</p>
+            <p>CuePass v1.1.0 uses Google Firebase Analytics (<code>FirebaseAnalyticsCore</code>) with ad storage, ad user data, ad personalization signals, and IDFV collection disabled. It collects only two types of anonymous data not linked to your identity and not used for tracking: <strong>Product Interaction</strong> and <strong>Other Diagnostic Data</strong> (from <code>FirebaseInstallations</code>). See our <a href="./CuePass-privacy.html">Privacy Policy</a>, the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy docs</a>.</p>
           </div>
         </details>
 
@@ -357,20 +372,20 @@
           <p><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com?subject=CuePass%20Support">ChanWha1990@gmail.com</a> (also valid for support and App Review correspondence)</p>
           <p><strong>Developer:</strong> WHA CHAN &middot; <strong>Bundle ID:</strong> <code>com.whachan.cuepass</code></p>
         </div>
-        <p class="app-meta">When reporting an issue, please include your app version, iOS version, device model, and the game mode involved.</p>
+        <p class="app-meta">When reporting an issue, please include your app version (e.g. v1.1.0), iOS version, device model, and the game mode involved.</p>
       </article>
 
       <!-- SIMPLIFIED CHINESE -->
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
-        <span class="brand-badge">CUEPASS · 传机派对 · iOS（iPhone） v1.0.0</span>
+        <span class="brand-badge">CUEPASS · 传机派对 · iOS（iPhone） v1.1.0</span>
         <h1>传机派对 支持与帮助</h1>
-        <p class="subtitle">一部手机、纯离线即可开局的三合一聚会桌游。</p>
+        <p class="subtitle">一部手机、离线开局的三合一聚会桌游，v1.1.0 升级至 13 套主题词包（6 语种共 2,808 条）。</p>
 
         <div class="callout-ok">
-          <strong>纯离线、免费且保护隐私：</strong>CuePass（传机派对）v1.0.0（<code>com.whachan.cuepass</code>）无需注册账号，零广告、零追踪、零内购、零敏感系统权限。全部 60 个内置词包与自定义词包均保存在设备本地。
+          <strong>核心离线运行与隐私保护：</strong>CuePass（传机派对）v1.1.0（<code>com.whachan.cuepass</code>）的全部游戏、13 套内置词包、自定义词包与对局记录均保存在设备本地。无需注册账号、无广告、无 ATT/IDFA、无跨应用追踪且未开启 IDFV 采集。可选 <strong>CuePass Pro</strong> 通过 StoreKit 2 结算，非追踪匿名统计由 <code>FirebaseAnalyticsCore</code> 提供。
         </div>
 
-        <h2>三大派对玩法与自定义词包</h2>
+        <h2>三大派对玩法与 13 套主题词包</h2>
         <div class="feature-grid">
           <div class="feature-card">
             <h3>潜伏词局</h3>
@@ -378,45 +393,59 @@
           </div>
           <div class="feature-card">
             <h3>同频表盘</h3>
-            <p>在两个对立概念之间查看秘密目标区，用一句话提示队友，转动指针猜角揭晓偏差度数并赢取 2 / 3 / 4 分徽章。</p>
+            <p>在两个对立概念之间查看秘密目标区，用一句话提示队友，转动指针猜角揭晓偏差度数并赢取 2 / 3 / 4 分徽章。CuePass Pro 支持光谱转盘无限重抽。</p>
           </div>
           <div class="feature-card">
             <h3>体感与禁语快答</h3>
             <p>横屏举机通过实时重力感应前倾答对、后仰跳过（无需任何权限弹窗，并配底部大按钮兜底），也可切换为带 3 个禁词的禁语快答模式。</p>
           </div>
           <div class="feature-card">
-            <h3>自定义词包与离线分享</h3>
-            <p>创建专属词包并生成 <code>cuepass://pack</code> 离线分享链接，本地编解码直传好友，全程无需联网或云端服务器。</p>
+            <h3>13 套词包与离线分享</h3>
+            <p>6 语种共 2,808 条词条，v1.1.0 新增「深夜情感破冰」「聚会嗨玩梗局」「社死名场面」三套词包。支持 <code>cuepass://pack</code> 本地离线分享链接。</p>
           </div>
         </div>
 
         <h2>常见问题</h2>
 
         <details class="faq-item" open>
+          <summary>CuePass Pro 包含哪些购买方案与权益？</summary>
+          <div class="faq-body">
+            <p>CuePass Pro 提供<strong>永久买断</strong>（一次性非消耗型购买）与<strong>周卡</strong>（自动续订周订阅，无免费试用）两种方案，解锁全部 13 套主题词包（6 语种共 2,808 条）、无限自定义词包创建与 <code>cuepass://pack</code> 导出分享，以及光谱转盘无限重抽。导入他人分享词包对所有用户永久免费。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>我是 v1.0 老玩家，升级后还能免费使用原来的词包吗？</summary>
+          <div class="faq-body">
+            <p>可以。<strong>v1.0</strong> 老玩家保留全部 10 套既有内置词包永久免费。新玩家享有 4 套免费词包以及 6 套经典词包各 1 局免费试玩；导入他人分享词包永久免费。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何恢复购买或取消周卡自动续订？</summary>
+          <div class="faq-body">
+            <p>使用原购买时的 Apple Account，在应用内点击<strong>「恢复购买」</strong>即可恢复永久买断及有效周卡订阅。如需管理或取消自动续订，请前往设备<strong>「设置 &gt; Apple Account &gt; 订阅」</strong>，并在当前周期结束前<strong>至少 24 小时</strong>取消。退款统一由 Apple 按 App Store 政策处理。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
           <summary>游玩传机派对需要联网吗？</summary>
           <div class="faq-body">
-            <p>不需要。6 种语言各 10 个主题词包（每语种 360 张卡牌）、三大游戏引擎与零剧透战绩海报均 100% 离线运行，适合聚餐、露营、航班及信号不佳的场景。</p>
+            <p>核心游玩不需要联网。全部 13 套主题词包（6 语种共 2,808 条）、三大游戏引擎、自定义词包链接编解码与战绩海报均在本地离线运行，适合聚餐、露营、航班及信号不佳的场景。</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>体感快答会弹出运动权限提示吗？</summary>
+          <summary>应用会请求哪些系统权限？</summary>
           <div class="faq-body">
-            <p>不会。应用仅在内存中读取 Apple <code>CoreMotion</code> 实时重力方向，不会触发任何系统权限弹窗；您也可随时使用屏幕上的大尺寸答对/跳过按钮。</p>
+            <p>体感快答仅在内存中读取 Apple <code>CoreMotion</code> 实时重力方向，不会触发系统权限弹窗，并配屏幕大按钮兜底。仅当您主动将战绩海报保存到相册时，才会请求仅写入相册权限（<code>NSPhotoLibraryAddUsageDescription</code>），不读取您既有照片；不请求相机、麦克风、定位或 ATT 权限。</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary><code>cuepass://pack</code> 离线词包链接如何工作？</summary>
+          <summary>v1.1.0 是否包含统计 SDK？是否用于追踪？</summary>
           <div class="faq-body">
-            <p>自定义词包会在设备本地经 zlib 压缩与 Base64URL 编码写入链接。好友在已安装 CuePass 的 iPhone 上打开链接后，应用会在本地校验并导入词包，不经过任何服务器。</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>v1.0.0 版本是否有广告、账号或内购？</summary>
-          <div class="faq-body">
-            <p>没有。CuePass v1.0.0 完全免费，不含账号、广告、追踪 SDK 或应用内购买。全部语言内置词包及自定义词包功能均已开放。</p>
+            <p>v1.1.0 集成 Google Firebase Analytics（<code>FirebaseAnalyticsCore</code>），已关闭广告存储、广告用户数据、个性化广告信号与 IDFV 采集，仅收集两类<strong>不关联用户身份、不用于追踪</strong>的匿名数据：<strong>产品交互数据（Product Interaction）</strong>与<strong>其他诊断数据（Other Diagnostic Data，来自 <code>FirebaseInstallations</code>）</strong>。详情可查阅 <a href="./CuePass-privacy.html">隐私政策</a>、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a> 及 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全说明</a>。</p>
           </div>
         </details>
 
@@ -434,11 +463,11 @@
           <p><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com?subject=CuePass%20Support">ChanWha1990@gmail.com</a>（同样有效，可用于支持反馈与审核沟通）</p>
           <p><strong>开发者：</strong>WHA CHAN &middot; <strong>Bundle ID：</strong><code>com.whachan.cuepass</code></p>
         </div>
-        <p class="app-meta">反馈问题时，如能附上应用版本、iOS 版本、设备型号与具体玩法模式，将有助于更快定位处理。</p>
+        <p class="app-meta">反馈问题时，如能附上应用版本（如 v1.1.0）、iOS 版本、设备型号与具体玩法模式，将有助于更快定位处理。</p>
       </article>
 
       <div class="footer-links">
-        <span>&copy; 2026 WHA CHAN &middot; CuePass</span>
+        <span>&copy; 2027 WHA CHAN &middot; CuePass &middot; v1.1.0 &middot; 2027-01-02</span>
         <span>
           <a href="./CuePass-privacy.html">Privacy Policy / 隐私政策</a> &middot;
           <a href="./CuePass-terms.html">Terms of Use / 使用条款</a>
@@ -449,6 +478,7 @@
   <script>
     (function () {
       var btns = document.querySelectorAll('.lang-btn');
+      var metaDesc = document.querySelector('meta[name="description"]');
       var sections = {
         en: document.getElementById('lang-en'),
         zh: document.getElementById('lang-zh')
@@ -456,7 +486,12 @@
       function setLang(lang) {
         if (!sections[lang]) lang = 'en';
         document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-        document.title = lang === 'zh' ? '支持与帮助 — CuePass（传机派对）' : 'Support — CuePass';
+        document.title = lang === 'zh' ? '支持与帮助 — CuePass（传机派对） v1.1.0' : 'Support — CuePass v1.1.0';
+        if (metaDesc) {
+          metaDesc.setAttribute('content', lang === 'zh'
+            ? 'CuePass（传机派对）v1.1.0 支持与帮助：13 套主题词包（6 语种共 2,808 条）、CuePass Pro 方案、v1.0 老玩家权益、恢复购买、取消订阅与非追踪匿名统计说明。'
+            : 'Support and FAQ for CuePass iOS v1.1.0 (com.whachan.cuepass): 13 themed word packs (2,808 entries across 6 languages), CuePass Pro options, v1.0 legacy player protection, restore purchases, subscription cancellation, and non-tracking analytics.');
+        }
         Object.keys(sections).forEach(function (k) {
           sections[k].classList.toggle('active', k === lang);
         });

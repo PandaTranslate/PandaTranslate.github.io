@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Privacy Policy for CuePass iOS v1.1.0 (com.whachan.cuepass): offline gameplay and local storage, FirebaseAnalyticsCore non-tracking diagnostics, StoreKit 2 purchases, and optional photo-library save permission." />
   <title>Privacy Policy — CuePass</title>
   <style>
     :root {
@@ -210,47 +211,47 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">CUEPASS</span>
+        <span class="brand-badge">CUEPASS &middot; v1.1.0</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0.0 &middot; App: CuePass (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.cuepass</code> &middot; Developer: WHA CHAN</p>
+        <p class="meta">Effective Date: 2027-01-02 &middot; Version: v1.1.0 &middot; App: CuePass (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.cuepass</code> &middot; Developer: WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>Data Not Collected:</strong> CuePass is a 100% offline pass-and-play party game app featuring three local games (Word Spy, Spectrum Dial, and Tilt &amp; Forbidden Charades). All built-in word packs, custom packs, match records, and preferences remain strictly on your device. We require no account, operate no servers, show no ads, contain no tracking SDKs, offer no in-app purchases in v1.0.0, and request no sensitive system permissions.
+          <strong>Privacy Summary:</strong> CuePass core gameplay (Word Spy, Spectrum Dial, and Tilt &amp; Forbidden Charades), all 13 built-in themed word packs across 6 languages (2,808 entries total), custom word packs, and match records run offline and stay locally on your device via SwiftData and <code>UserDefaults</code>. We require no account, display no ads, do not request ATT, do not use IDFA, perform no cross-app tracking, and disable IDFV collection. For app analytics and experience improvement, v1.1.0 uses Google Firebase Analytics (<code>FirebaseAnalyticsCore</code>) to collect only two types of anonymous data not linked to your identity and not used for tracking: <strong>Product Interaction</strong> and <strong>Other Diagnostic Data</strong> (via <code>FirebaseInstallations</code>).
         </div>
 
-        <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
-        <p>CuePass operates entirely on your iPhone with zero developer-operated backend or cloud services:</p>
+        <h2>1. Offline Gameplay &amp; Local Storage</h2>
+        <p>CuePass runs its core party game engine locally on your iPhone without developer-operated game servers or user accounts:</p>
         <ul>
-          <li><strong>Built-In Word Packs:</strong> All 60 built-in themed word packs (10 packs across 6 languages, 360 cards per language) are bundled inside the app. No internet connection is required to browse or play.</li>
-          <li><strong>Local Data Storage (SwiftData &amp; UserDefaults):</strong> Your custom word packs, used-card history, completed session counters, selected pack language, haptics, and sound toggles are stored locally on your device using Apple SwiftData and standard <code>UserDefaults</code> (declared under <code>CA92.1</code> in <code>PrivacyInfo.xcprivacy</code>). Nothing is transmitted to our servers.</li>
+          <li><strong>Built-In Word Packs:</strong> All 13 built-in themed word packs across 6 languages (2,808 entries total) are bundled inside the app. No internet connection is required to browse or play.</li>
+          <li><strong>Local Data Storage (SwiftData &amp; UserDefaults):</strong> Your custom word packs, used-card history, completed session counters, selected pack language, haptics, and sound toggles are stored locally on your device using Apple SwiftData and standard <code>UserDefaults</code> (declared under <code>CA92.1</code> in <code>PrivacyInfo.xcprivacy</code>). Gameplay content and custom packs are never uploaded to developer servers.</li>
           <li><strong>Deleting Your Data:</strong> You can reset used-card history inside Settings, delete custom packs individually, or uninstall CuePass to permanently remove all locally stored data.</li>
         </ul>
 
-        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
-        <p>Consistent with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <h2>2. Anonymous Analytics &amp; Non-Tracking Disclosure</h2>
+        <p>CuePass v1.1.0 integrates <strong>Google Firebase Analytics</strong> (<code>FirebaseAnalyticsCore</code>) strictly for aggregate app analytics and experience improvement. Advertising storage, ad user data, ad personalization signals, and IDFV collection are all explicitly disabled.</p>
         <ul>
-          <li><strong>No Account Registration:</strong> No sign-in, email address, phone number, or user profile is required or collected.</li>
-          <li><strong>Zero Cloud Uploads:</strong> Gameplay sessions, custom packs, player names entered during a local round, identifiers, and diagnostics are never uploaded to external servers.</li>
-          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> CuePass includes zero third-party advertising networks, zero analytics or crash-reporting SDKs, zero third-party dependencies, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
+          <li><strong>Data Collected (Not Linked to You, Not Used for Tracking):</strong>
+            <ul>
+              <li><strong>Product Interaction:</strong> Anonymous feature usage events (such as game mode launches, pack selections, and UI flow completions) used solely to understand aggregate feature quality.</li>
+              <li><strong>Other Diagnostic Data:</strong> Basic installation and diagnostic metadata generated by <code>FirebaseInstallations</code> to support reliable analytics delivery and stability checks.</li>
+            </ul>
+          </li>
+          <li><strong>No Accounts, No Ads, No Tracking:</strong> We do not collect names, email addresses, phone numbers, player nicknames typed during rounds, or custom pack text. CuePass shows no third-party ads, does not use IDFA, does not request App Tracking Transparency (ATT), disables IDFV collection, and does not track you across apps or websites.</li>
+          <li><strong>Third-Party Policies:</strong> Data processed by Firebase is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security documentation</a>.</li>
         </ul>
 
-        <h2>3. Motion Sensor &amp; Zero Sensitive Permissions</h2>
-        <p>During Tilt Charades rounds, CuePass reads real-time device gravity orientation using Apple <code>CoreMotion</code> strictly in memory to detect nod-up (pass) and nod-down (correct) gestures. Motion readings are never recorded, stored, or transmitted, and <code>CoreMotion</code> gravity updates do not trigger any iOS permission prompt. On-screen buttons are always available as an alternative.</p>
-        <p>CuePass v1.0.0 does <strong>not</strong> request or declare any sensitive permission prompts, including:</p>
-        <ul>
-          <li>Camera or Microphone</li>
-          <li>Photo Library (read or write)</li>
-          <li>Location services</li>
-          <li>Contacts or Calendars</li>
-          <li>Push or local Notifications</li>
-          <li>Motion &amp; Fitness history permission (<code>NSMotionUsageDescription</code>)</li>
-          <li>App Tracking Transparency (ATT)</li>
-        </ul>
+        <h2>3. In-App Purchases (StoreKit 2)</h2>
+        <p>Optional <code>CuePass Pro</code> purchases (Lifetime Unlock and Weekly Pass auto-renewable subscription) are processed exclusively by Apple through the App Store using <strong>StoreKit 2</strong>. WHA CHAN does not receive, process, or store your payment card details, billing address, or other personal financial information.</p>
 
-        <h2>4. Offline Pack Sharing Links (<code>cuepass://pack</code>)</h2>
-        <p>Custom word packs can be shared via local <code>cuepass://pack?v=1&amp;d=...</code> links. The app compresses and encodes the pack payload directly on your device using zlib and Base64URL — no server upload, remote fetch, or cloud link shortener is involved. Incoming links are strictly validated (scheme, version, size, decompression cap, and entry limits) on your device before importing, and malformed payloads are rejected locally without crashing.</p>
+        <h2>4. Motion Sensor &amp; System Permissions</h2>
+        <p>During Tilt Charades rounds, CuePass reads real-time device gravity orientation using Apple <code>CoreMotion</code> strictly in memory to detect nod-up (pass) and nod-down (correct) gestures. Motion readings are never recorded, stored, or transmitted, and gravity updates do not trigger an iOS permission prompt. On-screen buttons remain available as an alternative.</p>
+        <p>When you explicitly choose to save a match summary poster to your Photos, CuePass requests write-only Photo Library access via <code>NSPhotoLibraryAddUsageDescription</code>. CuePass does not read or browse your existing photo library.</p>
+        <p>CuePass v1.1.0 does <strong>not</strong> request Camera, Microphone, Location, Contacts, Calendars, Push Notifications, Motion &amp; Fitness history (<code>NSMotionUsageDescription</code>), or App Tracking Transparency (ATT) permissions.</p>
 
-        <h2>5. User-Initiated External Actions</h2>
+        <h2>5. Offline Pack Sharing Links (<code>cuepass://pack</code>)</h2>
+        <p>Custom word packs can be shared via local <code>cuepass://pack?v=1&amp;d=...</code> links. The app compresses and encodes the pack payload directly on your device using zlib and Base64URL without server uploads, remote fetches, or cloud link shorteners. Incoming links are decoded and strictly validated (scheme, version, size, decompression cap, and entry limits) locally on your device before importing; malformed payloads are rejected without crashing.</p>
+
+        <h2>6. User-Initiated External Actions</h2>
         <p>CuePass performs external actions only when you explicitly tap a control:</p>
         <ul>
           <li><strong>Share Summary Poster or Pack Link:</strong> Invokes the standard iOS share sheet. You decide whether and where to share.</li>
@@ -258,11 +259,8 @@
           <li><strong>Support Emails:</strong> Sent only if you actively email us via your mail app. Your email address and message are used solely to respond to your inquiry and are never sold or shared.</li>
         </ul>
 
-        <h2>6. Free v1.0.0 Release (No In-App Purchases)</h2>
-        <p>CuePass v1.0.0 contains <strong>no</strong> in-app purchases, <strong>no</strong> subscriptions, and <strong>no</strong> paywall. All 10 built-in word packs per language, custom pack editing, and offline link sharing are completely unlocked and free to use in v1.0.0.</p>
-
         <h2>7. Children's Privacy</h2>
-        <p>CuePass collects no personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
+        <p>CuePass does not knowingly collect personal information from children under 13 (or the applicable minimum age in your jurisdiction). All analytics signals are anonymous, non-advertising, and not linked to user identity.</p>
 
         <h2>8. Policy Updates &amp; Contact</h2>
         <p>We may update this Privacy Policy to reflect future releases or legal requirements, revising the effective date above. For privacy inquiries, please contact:</p>
@@ -275,47 +273,47 @@
 
       <!-- SIMPLIFIED CHINESE -->
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
-        <span class="brand-badge">CUEPASS · 传机派对</span>
+        <span class="brand-badge">CUEPASS · 传机派对 · v1.1.0</span>
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0.0 &middot; 应用：CuePass / 传机派对（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.cuepass</code> &middot; 开发者：WHA CHAN</p>
+        <p class="meta">生效日期：2027-01-02 &middot; 版本：v1.1.0 &middot; 应用：CuePass / 传机派对（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.cuepass</code> &middot; 开发者：WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>不收集用户数据：</strong>CuePass（传机派对）是一款纯离线运行的同机传递聚会桌游应用，内置潜伏词局、同频表盘与体感/禁语快答三大玩法。全部内置词包、自定义词包、对局记录与偏好设置均仅保存在您的设备本地。本应用无需注册账号、不设开发者服务器、零广告、零追踪、v1.0.0 零应用内购买，且不请求任何敏感系统权限。
+          <strong>隐私摘要：</strong>CuePass（传机派对）核心玩法（潜伏词局、同频表盘、体感/禁语快答）、全部 13 套内置词包（6 语种共 2,808 条）、自定义词包与对局记录均在设备本地离线运行与存储（SwiftData / <code>UserDefaults</code>）。本应用无需注册账号、无广告、无 ATT/IDFA、无跨应用追踪，且未开启 IDFV 采集。自 v1.1.0 起，本应用集成 <strong>Google Firebase Analytics（<code>FirebaseAnalyticsCore</code>）</strong>（已关闭广告存储、广告用户数据、个性化广告信号与 IDFV），仅用于应用分析与体验优化，收集两类<strong>不关联用户身份、不用于追踪</strong>的匿名数据：<strong>产品交互数据（Product Interaction）</strong>与<strong>其他诊断数据（Other Diagnostic Data，来自 <code>FirebaseInstallations</code>）</strong>。
         </div>
 
-        <h2>1. 纯离线架构与本地存储</h2>
-        <p>CuePass（传机派对）完全在您的 iPhone 本地运行，不设任何开发者后端或云端服务：</p>
+        <h2>1. 本地离线运行与数据存储</h2>
+        <p>CuePass（传机派对）的核心聚会游戏引擎完全在您的 iPhone 本地运行，不设开发者游戏服务器或用户账号体系：</p>
         <ul>
-          <li><strong>内置词包：</strong>全部 60 个主题词包（6 种语言，每种语言 10 个词包共 360 张卡牌）均随应用内置，全程无需联网即可浏览和游玩。</li>
-          <li><strong>本地数据存储（SwiftData 与 UserDefaults）：</strong>您创建的自定义词包、已抽卡牌记录、已完成对局统计、词包语言及触觉/音效开关均仅通过 Apple SwiftData 与标准 <code>UserDefaults</code>（已在 <code>PrivacyInfo.xcprivacy</code> 中声明 <code>CA92.1</code>）保存在设备本地，绝不上传至任何服务器。</li>
+          <li><strong>内置词包：</strong>全部 13 套内置主题词包（6 语种共 2,808 条词条）均随应用内置，无需联网即可浏览与游玩。</li>
+          <li><strong>本地数据存储（SwiftData 与 UserDefaults）：</strong>您创建的自定义词包、已抽卡牌记录、已完成对局统计、词包语言及触觉/音效开关均仅通过 Apple SwiftData 与标准 <code>UserDefaults</code>（已在 <code>PrivacyInfo.xcprivacy</code> 中声明 <code>CA92.1</code>）保存在设备本地，对局内容与自定义词包不会上传至开发者服务器。</li>
           <li><strong>清除本地数据：</strong>您可在设置中重置已用卡牌记录、删除单个自定义词包，或直接卸载本应用以永久清除全部本地数据。</li>
         </ul>
 
-        <h2>2. 不收集数据与零追踪</h2>
-        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <h2>2. 匿名统计与非追踪说明</h2>
+        <p>CuePass v1.1.0 集成第三方分析 SDK <strong>Google Firebase Analytics（<code>FirebaseAnalyticsCore</code>）</strong>，仅用于应用分析与体验优化。我们已在配置中关闭广告存储、广告用户数据、个性化广告信号及 IDFV 采集。</p>
         <ul>
-          <li><strong>零账号注册：</strong>无需登录，不要求也不收集姓名、电子邮箱或手机号。</li>
-          <li><strong>零云端上传：</strong>对局过程、自定义词包、局内输入的玩家昵称、设备标识符或诊断信息均不会上传至任何外部服务器。</li>
-          <li><strong>零广告、零统计、零追踪：</strong>本应用不含任何第三方广告 SDK、行为分析 SDK、崩溃上报 SDK 或第三方依赖库，不使用 IDFA，不请求 ATT（应用追踪透明度）追踪权限。</li>
+          <li><strong>仅收集以下两类不关联用户身份、不用于追踪的匿名数据：</strong>
+            <ul>
+              <li><strong>产品交互数据（Product Interaction）：</strong>匿名功能使用交互统计（如玩法启动、词包选择及界面流程完成情况），用于了解整体功能质量并优化体验。</li>
+              <li><strong>其他诊断数据（Other Diagnostic Data）：</strong>由 <code>FirebaseInstallations</code> 生成的基础安装与诊断元数据，仅用于保障分析服务的稳定投递与基础排查。</li>
+            </ul>
+          </li>
+          <li><strong>无账号、无广告、无追踪：</strong>我们不收集姓名、邮箱、手机号、对局中输入的玩家昵称或自定义词包文本。本应用不包含任何第三方广告，不使用 IDFA，不请求 ATT（应用追踪透明度）权限，未开启 IDFV 采集，不进行任何跨应用追踪。</li>
+          <li><strong>第三方隐私政策：</strong>Firebase 相关数据处理遵循 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a> 与 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全说明</a>。</li>
         </ul>
 
-        <h2>3. 重力感应与零敏感系统权限</h2>
-        <p>在体感快答回合中，CuePass 仅在内存中通过 Apple <code>CoreMotion</code> 读取实时设备重力方向，用于识别前倾（答对）与后仰（跳过）动作。相关传感器数值不会被记录、保存或上传，且不触发任何 iOS 系统权限弹窗；界面同时提供大尺寸屏幕按钮作为兜底操作。</p>
-        <p>CuePass v1.0.0 不声明、不请求任何敏感系统权限，包括但不限于：</p>
-        <ul>
-          <li>相机与麦克风权限</li>
-          <li>相册权限（读写均不请求）</li>
-          <li>定位权限</li>
-          <li>通讯录与日历权限</li>
-          <li>推送或本地通知权限</li>
-          <li>运动与健身历史权限（无 <code>NSMotionUsageDescription</code>）</li>
-          <li>应用追踪透明度（ATT）权限</li>
-        </ul>
+        <h2>3. 应用内购买（StoreKit 2）</h2>
+        <p>可选的 <code>CuePass Pro</code> 应用内购买（永久买断与周卡自动续订订阅）由 Apple App Store（<strong>StoreKit 2</strong>）直接处理。开发者 WHA CHAN 不会获取、处理或存储您的支付卡号、账单地址等任何个人财务信息。</p>
 
-        <h2>4. 离线词包分享链接（<code>cuepass://pack</code>）</h2>
-        <p>自定义词包通过本地 <code>cuepass://pack?v=1&amp;d=...</code> 链接分享。应用直接在设备本地使用 zlib 压缩与 Base64URL 编码生成或解析词包数据，不经过任何中转服务器或云端短链服务。导入时会在本地严格校验协议头、版本号、负载体积、解压上限与词条约束，异常链接将被安全拒绝而不会崩溃。</p>
+        <h2>4. 重力感应与系统权限</h2>
+        <p>在体感快答回合中，CuePass 仅在内存中通过 Apple <code>CoreMotion</code> 读取实时设备重力方向，用于识别前倾（答对）与后仰（跳过）动作。相关传感器数值不会被记录、保存或上传，且不触发 iOS 系统权限弹窗；界面同时提供大尺寸屏幕按钮作为兜底操作。</p>
+        <p>仅在您主动点击“保存海报到相册”时，应用才会通过 <code>NSPhotoLibraryAddUsageDescription</code> 请求<strong>仅写入相册</strong>权限；本应用不会读取或访问您相册中的既有照片。</p>
+        <p>CuePass v1.1.0 不声明、不请求相机、麦克风、定位、通讯录、日历、通知、运动与健身历史（<code>NSMotionUsageDescription</code>）或应用追踪透明度（ATT）权限。</p>
 
-        <h2>5. 用户主动触发的外部操作</h2>
+        <h2>5. 离线词包分享链接（<code>cuepass://pack</code>）</h2>
+        <p>自定义词包通过本地 <code>cuepass://pack?v=1&amp;d=...</code> 链接分享。应用直接在设备本地使用 zlib 压缩与 Base64URL 编码生成或解析词包数据，不经过任何中转服务器或云端短链服务。导入时会在本地解码并严格校验协议头、版本号、负载体积、解压上限与词条约束，异常链接将被安全拒绝而不会崩溃。</p>
+
+        <h2>6. 用户主动触发的外部操作</h2>
         <p>仅在您明确点击相关入口时，应用才会调用以下系统或外部功能：</p>
         <ul>
           <li><strong>分享战绩海报或词包链接：</strong>调用 iOS 系统分享面板，是否发送及发送对象完全由您决定。</li>
@@ -323,11 +321,8 @@
           <li><strong>支持邮件：</strong>仅在您主动通过邮件客户端向我们发信时产生。您的邮箱地址与内容仅用于回复您的咨询，绝不出售或共享给第三方。</li>
         </ul>
 
-        <h2>6. v1.0.0 纯净无内购说明</h2>
-        <p>CuePass（传机派对）v1.0.0 版本<strong>不包含任何应用内购买、订阅收费项或付费墙</strong>，全部语种内置词包、自定义词包编辑与离线链接分享均完全开放免费使用。</p>
-
         <h2>7. 儿童隐私</h2>
-        <p>CuePass 不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
+        <p>CuePass 不会主动收集 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）的个人信息。前述匿名分析数据不含广告标识，也不关联具体用户身份。</p>
 
         <h2>8. 政策更新与联系方式</h2>
         <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如对本隐私政策有疑问，请联系：</p>
@@ -339,7 +334,7 @@
       </article>
 
       <div class="footer-links">
-        <span>&copy; 2026 WHA CHAN &middot; CuePass</span>
+        <span>&copy; 2027 WHA CHAN &middot; CuePass &middot; v1.1.0 &middot; 2027-01-02</span>
         <span>
           <a href="./CuePass-terms.html">Terms of Use / 使用条款</a> &middot;
           <a href="./CuePass-support.html">Support / 支持</a>
@@ -350,6 +345,7 @@
   <script>
     (function () {
       var btns = document.querySelectorAll('.lang-btn');
+      var metaDesc = document.querySelector('meta[name="description"]');
       var sections = {
         en: document.getElementById('lang-en'),
         zh: document.getElementById('lang-zh')
@@ -357,7 +353,12 @@
       function setLang(lang) {
         if (!sections[lang]) lang = 'en';
         document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-        document.title = lang === 'zh' ? '隐私政策 — CuePass（传机派对）' : 'Privacy Policy — CuePass';
+        document.title = lang === 'zh' ? '隐私政策 — CuePass（传机派对） v1.1.0' : 'Privacy Policy — CuePass v1.1.0';
+        if (metaDesc) {
+          metaDesc.setAttribute('content', lang === 'zh'
+            ? 'CuePass（传机派对）v1.1.0 隐私政策：本地离线玩法与存储、FirebaseAnalyticsCore 非追踪匿名统计、StoreKit 2 内购与按需保存海报权限说明。'
+            : 'Privacy Policy for CuePass iOS v1.1.0 (com.whachan.cuepass): offline gameplay and local storage, FirebaseAnalyticsCore non-tracking diagnostics, StoreKit 2 purchases, and optional photo-library save permission.');
+        }
         Object.keys(sections).forEach(function (k) {
           sections[k].classList.toggle('active', k === lang);
         });

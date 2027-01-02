@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Privacy Policy for LifeLoop iOS v1.1.0 (com.whachan.lifeloop): offline life simulation and local storage, FirebaseAnalyticsCore non-tracking diagnostics, and StoreKit 2 in-app purchases." />
   <title>Privacy Policy — LifeLoop</title>
   <style>
     :root {
@@ -213,42 +214,42 @@
 
       <!-- ENGLISH -->
       <article id="lang-en" class="lang-section active" lang="en">
-        <span class="brand-badge">LIFELOOP</span>
+        <span class="brand-badge">LIFELOOP &middot; v1.1.0</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: 2026-12-28 &middot; Version: v1.0 &middot; App: LifeLoop (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.lifeloop</code> &middot; Developer: WHA CHAN</p>
+        <p class="meta">Effective Date: 2027-01-02 &middot; Version: v1.1.0 &middot; App: LifeLoop (iOS / iPhone) &middot; Bundle ID: <code>com.whachan.lifeloop</code> &middot; Developer: WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>Data Not Collected:</strong> LifeLoop is a fully offline text-based life choice simulation app. All scenarios, branching events, legacy talents, achievements, and seed challenges run locally on your device. All progress and preferences are stored strictly on your device using Apple SwiftData and UserDefaults. We require no account, operate no cloud servers, collect zero personal data, request zero sensitive permissions, include zero advertising or analytics SDKs, and do not track you across apps or websites.
+          <strong>Privacy Summary:</strong> LifeLoop core life simulation, all 7 scenarios, 142 branching events, 15 legacy talents, 30 achievements, and saved timelines run offline and remain locally on your device via Apple SwiftData and <code>UserDefaults</code>. We require no account, display no ads, do not request ATT, do not use IDFA, perform no cross-app tracking, and disable IDFV collection. For app analytics and experience improvement, v1.1.0 uses Google Firebase Analytics (<code>FirebaseAnalyticsCore</code>) to collect only two types of anonymous data not linked to your identity and not used for tracking: <strong>Product Interaction</strong> and <strong>Other Diagnostic Data</strong> (via <code>FirebaseInstallations</code>).
         </div>
 
-        <h2>1. Fully Offline Architecture &amp; Local Storage</h2>
-        <p>LifeLoop operates completely offline without developer-operated backend or cloud servers:</p>
+        <h2>1. Offline Simulation &amp; Local Storage</h2>
+        <p>LifeLoop runs its core narrative simulation engine completely locally on your iPhone without developer-operated game servers or user accounts:</p>
         <ul>
-          <li><strong>On-Device Simulation Engine:</strong> All 5 life scenarios, 15 legacy talents, 30 achievements, and 126 branching events across 6 languages are bundled inside the app and simulated deterministically on your device. No internet connection is required to play.</li>
-          <li><strong>Local Data Storage (SwiftData &amp; UserDefaults):</strong> Your active timeline state, completed life summaries, legacy points, unlocked talents, achievements, and settings (content language, appearance mode, and haptic feedback) are stored exclusively on your device via Apple's SwiftData framework and local UserDefaults (declared under PrivacyInfo reason <code>CA92.1</code>). Nothing is uploaded to our servers or synced to a developer cloud.</li>
-          <li><strong>Deleting Your Data:</strong> Because all data resides solely on your device, uninstalling LifeLoop permanently removes all locally stored life histories, legacy progress, and preferences.</li>
+          <li><strong>On-Device Simulation Engine:</strong> All 7 life scenarios, 142 branching events across 6 languages, 15 legacy talents, and 30 achievements are bundled inside the app and simulated deterministically on your device. No internet connection is required to play.</li>
+          <li><strong>Local Data Storage (SwiftData &amp; UserDefaults):</strong> Your active timeline state, completed life summaries, custom Creator Mode character names and initial four-attribute setups, legacy points, unlocked talents, achievements, rewind ticket balance, and settings (content language, appearance mode, and haptic feedback) are stored exclusively on your device via Apple SwiftData and <code>UserDefaults</code> (declared under PrivacyInfo reason <code>CA92.1</code>). Gameplay saves are never uploaded to developer servers.</li>
+          <li><strong>Deleting Your Data:</strong> Because saved progress resides locally on your device, uninstalling LifeLoop permanently removes all locally stored life histories, legacy progress, and preferences.</li>
         </ul>
 
-        <h2>2. Data Not Collected &amp; Zero Tracking</h2>
-        <p>In alignment with Apple App Store Privacy Nutrition Labels (<strong>Data Not Collected</strong>):</p>
+        <h2>2. Anonymous Analytics &amp; Non-Tracking Disclosure</h2>
+        <p>LifeLoop v1.1.0 integrates <strong>Google Firebase Analytics</strong> (<code>FirebaseAnalyticsCore</code>) strictly for aggregate app analytics and experience improvement. Advertising storage, ad user data, ad personalization signals, and IDFV collection are all explicitly disabled.</p>
         <ul>
-          <li><strong>No Account Registration:</strong> You do not need to create an account, sign in, or provide an email address, phone number, or name to use LifeLoop.</li>
-          <li><strong>Zero Cloud Uploads:</strong> LifeLoop never uploads story choices, gameplay progress, identifiers, or device diagnostics to any external server.</li>
-          <li><strong>Zero Advertising, Analytics &amp; Tracking:</strong> LifeLoop contains zero third-party advertising networks, zero behavioral analytics or crash-reporting SDKs, zero third-party dependencies, no IDFA usage, and no App Tracking Transparency (ATT) tracking.</li>
+          <li><strong>Data Collected (Not Linked to You, Not Used for Tracking):</strong>
+            <ul>
+              <li><strong>Product Interaction:</strong> Anonymous feature usage events (such as scenario starts, mode selections, and UI flow completions) used solely to understand aggregate feature quality.</li>
+              <li><strong>Other Diagnostic Data:</strong> Basic installation and diagnostic metadata generated by <code>FirebaseInstallations</code> to support reliable analytics delivery and stability checks.</li>
+            </ul>
+          </li>
+          <li><strong>No Accounts, No Ads, No Tracking:</strong> We do not collect names, email addresses, phone numbers, custom character names, or story choices. LifeLoop displays no third-party ads, does not use IDFA, does not request App Tracking Transparency (ATT), disables IDFV collection, and does not track you across apps or websites.</li>
+          <li><strong>Third-Party Policies:</strong> Data processed by Firebase is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security documentation</a>.</li>
         </ul>
 
-        <h2>3. Zero Sensitive System Permissions</h2>
-        <p>LifeLoop v1.0 does not request or access any sensitive iOS system permissions. Specifically, it does <strong>not</strong> request:</p>
-        <ul>
-          <li>Location services</li>
-          <li>Camera or Microphone</li>
-          <li>Photo Library (read or write)</li>
-          <li>Contacts or Calendars</li>
-          <li>Push or local Notifications</li>
-          <li>App Tracking Transparency (ATT)</li>
-        </ul>
+        <h2>3. In-App Purchases (StoreKit 2)</h2>
+        <p>Optional in-app purchases in LifeLoop v1.1.0—including <strong>LifeLoop Pass</strong> (auto-renewable Yearly Pass subscription and one-time Lifetime Pass) and consumable <strong>Rewind Tickets</strong> (5-pack / 20-pack)—are processed exclusively by Apple through the App Store using <strong>StoreKit 2</strong>. WHA CHAN does not receive, process, or store your payment card details, billing address, or other personal financial information.</p>
 
-        <h2>4. User-Initiated External Actions</h2>
+        <h2>4. System Permissions</h2>
+        <p>LifeLoop v1.1.0 does not request or access sensitive iOS system permissions. Specifically, it does <strong>not</strong> request Location services, Camera, Microphone, Photo Library (read or write), Contacts, Calendars, Push or local Notifications, or App Tracking Transparency (ATT).</p>
+
+        <h2>5. User-Initiated External Actions</h2>
         <p>LifeLoop initiates external actions only when you explicitly tap a link, share control, or seed challenge URL:</p>
         <ul>
           <li><strong>Epitaph Poster &amp; Seed Challenge Sharing:</strong> Tapping Share renders a 9:16 epitaph summary card locally and invokes the standard iOS share sheet with optional text or a deterministic <code>lifeloop://seed?s=...&amp;p=...</code> link. You control if and where you share it.</li>
@@ -256,59 +257,56 @@
           <li><strong>More Apps &amp; Support Links:</strong> Opening "More Apps" displays a static local list of other apps from WHA CHAN; tapping an item opens the Apple App Store on your device. Support emails are sent only if you explicitly choose to contact us using your email app.</li>
         </ul>
 
-        <h2>5. In-App Purchases &amp; Future Versions</h2>
-        <p>LifeLoop v1.0 contains <strong>no</strong> in-app purchases, <strong>no</strong> paid subscriptions, and <strong>no</strong> paywall. All 5 scenarios, 15 legacy talents, 30 achievements, and gameplay features available in v1.0 are completely free.</p>
-        <p>If future versions introduce optional in-app purchases or subscriptions, all transactions will be processed exclusively by Apple through the App Store (StoreKit). WHA CHAN will never receive or store your payment card or billing details, and this Privacy Policy will be updated accordingly before such features are released.</p>
-
         <h2>6. Children's Privacy</h2>
-        <p>LifeLoop does not collect personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).</p>
+        <p>LifeLoop does not knowingly collect personal information from children under 13 (or the applicable minimum age in your jurisdiction). All analytics signals are anonymous, non-advertising, and not linked to user identity.</p>
 
         <h2>7. Policy Updates &amp; Contact</h2>
         <p>We may update this Privacy Policy to reflect future app updates or legal requirements, and will update the effective date above accordingly. For any privacy questions, please contact:</p>
         <ul>
           <li><strong>Developer:</strong> WHA CHAN</li>
-          <li><strong>Contact Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Support Email:</strong> <a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>Developer Contact (App Store):</strong> <a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
         </ul>
       </article>
 
       <!-- SIMPLIFIED CHINESE -->
       <article id="lang-zh" class="lang-section" lang="zh-Hans">
-        <span class="brand-badge">LIFELOOP · 人生重开录</span>
+        <span class="brand-badge">LIFELOOP · 人生重开录 · v1.1.0</span>
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026-12-28 &middot; 版本：v1.0 &middot; 应用：LifeLoop / 人生重开录（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.lifeloop</code> &middot; 开发者：WHA CHAN</p>
+        <p class="meta">生效日期：2027-01-02 &middot; 版本：v1.1.0 &middot; 应用：LifeLoop / 人生重开录（iOS / iPhone）&middot; Bundle ID：<code>com.whachan.lifeloop</code> &middot; 开发者：WHA CHAN</p>
 
         <div class="callout-ok">
-          <strong>不收集用户数据：</strong>LifeLoop（人生重开录）是一款纯离线运行的文字人生抉择模拟应用。全部剧本、分支事件、传承天赋、成就与同命挑战均在设备本地运行，全部存档与偏好设置仅通过 Apple SwiftData 与 UserDefaults 保存在您的设备本地。本应用无需注册账号、不设开发者云端服务器、不上传任何数据、不请求任何敏感系统权限、不含任何广告或统计追踪 SDK，也不进行跨应用追踪。
+          <strong>隐私摘要：</strong>LifeLoop（人生重开录）核心人生模拟、7 套剧本、142 个分支事件、15 个天赋、30 项成就与存档均在设备本地离线运行与存储（SwiftData / <code>UserDefaults</code>）。本应用无需注册账号、无广告、无 ATT/IDFA、无跨应用追踪，且已关闭 IDFV 采集。自 v1.1.0 起，本应用集成 <strong>Google Firebase Analytics（<code>FirebaseAnalyticsCore</code>）</strong>（已关闭广告存储、广告用户数据、个性化广告信号与 IDFV），仅用于应用分析与体验优化，收集两类<strong>不关联用户身份、不用于追踪</strong>的匿名数据：<strong>产品交互数据（Product Interaction）</strong>与<strong>其他诊断数据（Other Diagnostic Data，来自 <code>FirebaseInstallations</code>）</strong>。
         </div>
 
-        <h2>1. 纯离线运行与本地存储</h2>
-        <p>LifeLoop（人生重开录）完全在您的设备本地运行，不设任何开发者后端或云端服务器：</p>
+        <h2>1. 本地离线运行与数据存储</h2>
+        <p>LifeLoop（人生重开录）的核心文字模拟引擎完全在您的 iPhone 本地运行，不设开发者游戏服务器或用户账号体系：</p>
         <ul>
-          <li><strong>设备端模拟引擎：</strong>内置 5 套人生剧本、15 项传承天赋、30 项成就以及 6 种语言的 126 个分支事件，均随安装包本地携带并在设备端确定性演算，全程无需联网。</li>
-          <li><strong>本地数据存储（SwiftData 与 UserDefaults）：</strong>您进行中的人生时间轴、已完结的墓志铭归档、传承点、已解锁天赋、成就及偏好设置（内容语言、外观模式与触觉反馈）均仅通过 Apple SwiftData 与本地 UserDefaults（PrivacyInfo 已按 <code>CA92.1</code> 声明）保存在您的设备本地，绝不上传至任何服务器或开发者云端。</li>
-          <li><strong>清除本地数据：</strong>由于所有数据仅存储在您的设备本地，直接卸载本应用即可永久清除全部本地存档、传承记录与偏好设置。</li>
+          <li><strong>设备端模拟引擎：</strong>内置 7 套剧本、142 个分支事件（覆盖 6 种语言）、15 个天赋与 30 项成就，均随安装包本地携带并在设备端确定性演算，核心游玩全程无需联网。</li>
+          <li><strong>本地数据存储（SwiftData 与 UserDefaults）：</strong>您进行中的人生时间轴、已完结墓志铭归档、造物主开局自定义的角色姓名与初始四维属性、传承点、已解锁天赋、成就、时光倒流券余量及偏好设置（内容语言、外观模式与触觉反馈）均仅通过 Apple SwiftData 与本地 <code>UserDefaults</code>（PrivacyInfo 已按 <code>CA92.1</code> 声明）保存在您的设备本地，存档内容不会上传至开发者服务器。</li>
+          <li><strong>清除本地数据：</strong>由于存档仅存储在您的设备本地，直接卸载本应用即可永久清除全部本地人生记录、传承进度与偏好设置。</li>
         </ul>
 
-        <h2>2. 不收集数据与零追踪</h2>
-        <p>与 Apple App Store 隐私营养标签（<strong>不收集数据 / Data Not Collected</strong>）保持一致：</p>
+        <h2>2. 匿名统计与非追踪说明</h2>
+        <p>LifeLoop v1.1.0 集成第三方分析 SDK <strong>Google Firebase Analytics（<code>FirebaseAnalyticsCore</code>）</strong>，仅用于应用分析与体验优化。我们已在配置中关闭广告存储、广告用户数据、个性化广告信号及 IDFV 采集。</p>
         <ul>
-          <li><strong>零账号注册：</strong>使用 LifeLoop（人生重开录）无需注册账号，无需登录，无需提供姓名、邮箱或手机号。</li>
-          <li><strong>零云端上传：</strong>本应用不会向任何外部服务器上传您的抉择记录、游玩进度、设备标识符或诊断日志。</li>
-          <li><strong>零广告与零追踪：</strong>本应用不包含任何第三方广告 SDK、行为统计 SDK、崩溃上报追踪器或第三方依赖库，不请求 ATT（应用追踪透明度）权限，也不获取或使用 IDFA。</li>
+          <li><strong>仅收集以下两类不关联用户身份、不用于追踪的匿名数据：</strong>
+            <ul>
+              <li><strong>产品交互数据（Product Interaction）：</strong>匿名功能使用交互统计（如剧本启动、模式选择与界面流程完成情况），用于了解整体功能质量并优化体验。</li>
+              <li><strong>其他诊断数据（Other Diagnostic Data）：</strong>由 <code>FirebaseInstallations</code> 生成的基础安装与诊断元数据，仅用于保障分析服务的稳定投递与基础排查。</li>
+            </ul>
+          </li>
+          <li><strong>无账号、无广告、无追踪：</strong>我们不收集姓名、邮箱、手机号、自定义角色姓名或剧情抉择记录。本应用不包含任何第三方广告，不使用 IDFA，不请求 ATT（应用追踪透明度）权限，已关闭 IDFV 采集，不进行任何跨应用追踪。</li>
+          <li><strong>第三方隐私政策：</strong>Firebase 相关数据处理遵循 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a> 与 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全说明</a>。</li>
         </ul>
 
-        <h2>3. 零敏感系统权限</h2>
-        <p>LifeLoop（人生重开录）v1.0 不请求、不访问任何敏感 iOS 系统权限，包括但不限于：</p>
-        <ul>
-          <li>定位权限</li>
-          <li>相机与麦克风权限</li>
-          <li>相册权限（读写均不请求）</li>
-          <li>通讯录与日历权限</li>
-          <li>推送或本地通知权限</li>
-          <li>应用追踪透明度（ATT）权限</li>
-        </ul>
+        <h2>3. 应用内购买（StoreKit 2）</h2>
+        <p>LifeLoop v1.1.0 中的可选应用内购买（包含 <strong>LifeLoop Pass</strong> 年卡自动续订订阅、永久买断，以及消耗型时光倒流券 5 张 / 20 张）统一由 Apple App Store（<strong>StoreKit 2</strong>）处理。开发者 WHA CHAN 不会获取、处理或保存您的支付卡号、账单地址等任何个人财务信息。</p>
 
-        <h2>4. 用户主动触发的外部操作</h2>
+        <h2>4. 系统权限说明</h2>
+        <p>LifeLoop（人生重开录）v1.1.0 不请求、不访问敏感 iOS 系统权限，包括但不限于定位、相机、麦克风、相册（读写均不请求）、通讯录、日历、推送或本地通知，以及应用追踪透明度（ATT）权限。</p>
+
+        <h2>5. 用户主动触发的外部操作</h2>
         <p>仅在您明确点击相关入口或同命挑战链接时，本应用才会执行以下操作：</p>
         <ul>
           <li><strong>墓志铭海报与挑战链接分享：</strong>点击“分享”将在本地渲染 9:16 墓志铭卡片，并调用 iOS 系统分享面板分享图片、文字摘要或 <code>lifeloop://seed?s=...&amp;p=...</code> 确定性挑战链接，是否发送及发送对象完全由您控制。</li>
@@ -316,23 +314,20 @@
           <li><strong>更多作品与支持邮件：</strong>点击“更多作品”仅展示内置的静态同开发者应用列表，无后台联网拉取；仅在您点击具体条目时才跳转到 Apple App Store。支持邮件仅在您主动通过邮件应用发信时产生，您的邮箱与内容仅用于回复支持咨询。</li>
         </ul>
 
-        <h2>5. 无内购说明与后续版本变更</h2>
-        <p>LifeLoop（人生重开录）v1.0 版本<strong>不包含任何应用内购买、订阅收费项或付费墙</strong>，当前版本的 5 套剧本、15 项传承天赋、30 项成就及全部玩法均免费体验。</p>
-        <p>若后续版本引入可选的应用内购买或自动续费订阅功能，相关交易将统一由 Apple App Store（StoreKit）处理，开发者不会接收或保存您的银行卡号或账单信息，本隐私政策亦会在新功能上线时同步更新。</p>
-
         <h2>6. 儿童隐私</h2>
-        <p>LifeLoop（人生重开录）不收集任何用户的个人信息，包括 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）。</p>
+        <p>LifeLoop（人生重开录）不会主动收集 13 周岁以下儿童（或您所在司法管辖区规定的最低法定年龄以下未成年人）的个人信息。前述匿名分析数据不含广告标识，也不关联具体用户身份。</p>
 
         <h2>7. 政策更新与联系方式</h2>
         <p>我们可能随应用版本迭代或法规要求更新本隐私政策，并同步修订顶部生效日期。如您对本隐私政策有任何疑问，请联系：</p>
         <ul>
           <li><strong>开发者：</strong>WHA CHAN</li>
-          <li><strong>联系邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>支持邮箱：</strong><a href="mailto:speedbaby@foxmail.com">speedbaby@foxmail.com</a></li>
+          <li><strong>开发者联系邮箱（App Store）：</strong><a href="mailto:ChanWha1990@gmail.com">ChanWha1990@gmail.com</a></li>
         </ul>
       </article>
 
       <div class="footer-links">
-        <span>&copy; 2026 WHA CHAN &middot; LifeLoop</span>
+        <span>&copy; 2027 WHA CHAN &middot; LifeLoop &middot; v1.1.0 &middot; 2027-01-02</span>
         <span>
           <a href="./LifeLoop-terms.html">Terms of Use / 使用条款</a> &middot;
           <a href="./LifeLoop-support.html">Support / 支持</a>
@@ -343,6 +338,7 @@
   <script>
     (function () {
       var btns = document.querySelectorAll('.lang-btn');
+      var metaDesc = document.querySelector('meta[name="description"]');
       var sections = {
         en: document.getElementById('lang-en'),
         zh: document.getElementById('lang-zh')
@@ -350,7 +346,12 @@
       function setLang(lang) {
         if (!sections[lang]) lang = 'en';
         document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-        document.title = lang === 'zh' ? '隐私政策 — LifeLoop（人生重开录）' : 'Privacy Policy — LifeLoop';
+        document.title = lang === 'zh' ? '隐私政策 — LifeLoop（人生重开录） v1.1.0' : 'Privacy Policy — LifeLoop v1.1.0';
+        if (metaDesc) {
+          metaDesc.setAttribute('content', lang === 'zh'
+            ? 'LifeLoop（人生重开录）v1.1.0 隐私政策：本地离线人生模拟与存储、FirebaseAnalyticsCore 非追踪匿名统计与 StoreKit 2 应用内购买说明。'
+            : 'Privacy Policy for LifeLoop iOS v1.1.0 (com.whachan.lifeloop): offline life simulation and local storage, FirebaseAnalyticsCore non-tracking diagnostics, and StoreKit 2 in-app purchases.');
+        }
         Object.keys(sections).forEach(function (k) {
           sections[k].classList.toggle('active', k === lang);
         });
